@@ -1,0 +1,8 @@
+# OpenUncensored/Qwen4-35B-A3B-Uncensored Q4_K_M GGUF on llama-server b12973
+# (local docker trial on the 5090, per_layer_token_embd kept on CPU).
+name: qwen4-35b-a3b-uncensored
+base_url: http://127.0.0.1:8081/v1
+model: qwen4-35b-a3b-uncensored
+api_key: none
+params:
+  temperature: 0.2

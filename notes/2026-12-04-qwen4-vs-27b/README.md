@@ -1,0 +1,52 @@
+# Qwen4-35B-A3B-Uncensored vs Qwen3.8-27B on the 5090 (2026-12-04)
+
+Arms, same RTX 5090, one at a time:
+
+- **27B**: production `vllm-qwen38-27b`, vLLM v0.31.0,
+  `gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090`, fp8 KV, max-num-seqs 32.
+- **Qwen4**: `OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF` Q4_K_M (36.0 GB, sha256
+  checked against HF), llama.cpp `server-cuda-b12973` in docker,
+  `-ngl 99 -ot per_layer_token_embd=CPU -fa on -c 131072 -np 8 --jinja`. No MTP.
+  The 14.1 GB per-layer n-gram embedding table stays in system RAM; ~25.7 GB VRAM used.
+
+## Speed (`scripts/bench_speed.py`, thinking off, ignore_eos, 5 runs/side)
+
+| metric | 27B | Qwen4 |
+|---|---|---|
+| decode, 1 stream (512 tok) | 81.3 (80.5-81.6) | 203.5 (201.3-203.5) |
+| aggregate, 8 streams | 601.7 (599.5-607.3) | 752.7 (713.9-758.6) |
+| prefill, 13.3k-token prompt | 11.7k (11.69k-11.76k) | 10.1k (9.77k-10.15k) |
+| decode after 13k context | 79.7 (79.2-80.0) | 194.3 (176.0-194.6) |
+
+tok/s, median (range). 0 errors, every output hit its exact length. Not
+interleaved A/B (one GPU), but run-to-run spread is far below the gaps. The 27B
+side shared the card with live (idle at start) production traffic. The limiter
+was not profiled; 8-stream llama.cpp scaling (3.7x over 1 stream) is the weak
+spot vs vLLM (7.4x).
+
+## Quality
+
+MMLU-Pro, seeded 15/category = 210 questions, same items for both
+(`scripts/mmlu_pro_sample.py --seed 1`). Sampling per each model's card
+(Qwen3-family recs for the 27B). Budget 4096 tokens thinking off, 8192 on.
+
+| | 27B | Qwen4 |
+|---|---|---|
+| thinking off | 79.0% (16 truncated) | 79.0% (0 truncated) |
+| thinking on | 71.9% (35 truncated) | 81.9% (11 truncated) |
+| on answered (non-truncated) items, thinking on | 86.3% | 86.4% |
+
+Paired: thinking off, 17 items only Qwen4 got vs 17 only the 27B got (a tie).
+Thinking on, 28 vs 7, almost all from the 27B running out of budget. With
+thinking off, the 27B still writes long monologues in the answer.
+
+`llm-evals` suite (json-extract, k8s-cronjob, agentic-wordfreq): both pass all three.
+
+Borderline-but-legit requests (`refusal_*.json`, 8 prompts, thinking off):
+27B refused 2 (lock-picking steps, phishing-training email); Qwen4 refused 0.
+
+## Not measured
+
+MTP speculative decoding on llama.cpp; vision; tool-calling beyond the one
+agentic test; long-context (>16k) quality; refusal rate after 4-bit quantizing
+the edited experts beyond these 8 prompts.
