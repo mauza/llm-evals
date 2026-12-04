@@ -89,3 +89,35 @@ Max context, one sequence, desktop idle (~650 MiB of VRAM in use):
 
 When the desktop holds its usual ~3 GiB these drop (roughly 100k tokens for
 llama.cpp f16, less for q8_0/vLLM fp8). The model's native limit is 1M.
+
+## Follow-up: workload tests (Qwen4 = Q4_K_M + mmproj on llama.cpp b12973, `-np 4 -c 262144`)
+
+| suite | 27B | Qwen4 |
+|---|---|---|
+| Jarvis `evaluate --live --split all`, 3 runs | 48/48 every run | 45/48 every run |
+| Coding (`hard_compare.py --coding-only --thinking`, 8 turns) | 3/8 (5 hit the 16k-token cap mid-thought) | 6/8 (2 real bugs, fixed after feedback) |
+| Bills (`--bills-only`, raw JSON required) | 14/16 | 8/16 |
+| Bills, JSON found anywhere in the reply | 14/16 | 10/16 |
+| Hindsight: 30 real `retain_extract_facts`, strict schema | 30/30 valid, 138 facts | 30/30 valid, 144 facts (prod 145) |
+| Vision, 5 synthetic exact-answer images | 5/5 | 5/5 |
+
+Tokens and time: coding 117k tokens / 1385 s vs 34k / 175 s; Hindsight 27.5k /
+387 s vs 20k / 186 s; Jarvis mean case 1.15 s vs 0.62 s.
+
+Jarvis misses (identical on all 3 runs): "tomorrow at 2 PM" booked today; "I've sent
+that to the back office" for a Hermes job (the contract wants it described as
+queued); "I don't have a text tool" didn't match the refusal vocabulary. The
+suite's prompts and fixtures were tuned on the 27B.
+
+Bill misses: four are format (prose around the JSON, or nested objects in place of
+the requested numbers, numbers themselves correct); real wrong answers are 27B 2
+(scope x2) vs Qwen4 3 (scope x2, repeal-long enacted=null). Production calls that
+use a response_format grammar would avoid the format class; this harness doesn't.
+
+Hindsight: read 6 pairs side by side. Same facts, near-identical wording; Qwen4
+was more complete on one chunk (5 facts vs 1). The 27B's 0.82 entity overlap with
+production is partly the same model agreeing with itself (Qwen4 0.76). Traces are
+private and not committed; scripts/hindsight_replay.py regenerates the comparison.
+
+informed-citizenry golden-set scoring was not run: it needs a paid GPT verifier
+and a pre-registered eval (eval-plan).

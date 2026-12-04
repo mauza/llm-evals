@@ -1,0 +1,442 @@
+[
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-amendment-short",
+    "seconds": 1.4581849589958438,
+    "usage": {
+      "completion_tokens": 276,
+      "prompt_tokens": 227,
+      "total_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "fee": false,
+      "exempt_group": false,
+      "effective_date": false
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "{\n  \"fee\": 125,\n  \"exempt_group\": \"disabled veterans\",\n  \"effective_date\": \"2028-01-01\",\n  \"section2_effective\": \"conditional\",\n  \"appropriated_dollars\": 0,\n  \"vote_result\": null\n}\n\n**Notes on what was and wasn't derivable:**\n\n- **fee** \u2014 The bill inserts \"$125\", replacing the prior-law \"$75\".\n- **exempt_group** \u2014 The bill narrows the exemption from \"veterans\" to \"disabled veterans\".\n- **effective_date** \u2014 Stated as January 1, 2028.\n- **section2_effective** \u2014 Set to `\"conditional\"` because the source is an *introduced proposal* (not current law), implying it is subject to a vote.\n- **appropriated_dollars** \u2014 No appropriation is mentioned anywhere in the source, so it defaults to `0`.\n- **vote_result** \u2014 `null` because the bill has only been introduced; no vote has occurred yet.\n- **Scenario keys** (income, child2, child8, municipal_80, rental scenarios) \u2014 None are present in the source text, so none were invented."
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-amendment-long",
+    "seconds": 1.4097373010008596,
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 12226,
+      "total_tokens": 12260,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "fee": true,
+      "exempt_group": true,
+      "effective_date": true
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "{\"fee\": 125, \"exempt_group\": \"disabled veterans\", \"effective_date\": \"2028-01-01\"}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-conditional_date-short",
+    "seconds": 0.2531477650045417,
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 256,
+      "total_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "section2_fee": true,
+      "section2_effective": true,
+      "vote_result": true,
+      "section3_fee": true
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "{\"section2_fee\": 40, \"section2_effective\": \"conditional\", \"vote_result\": null, \"section3_fee\": 15}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-conditional_date-long",
+    "seconds": 1.3972000959984143,
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 12255,
+      "total_tokens": 12289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "section2_fee": true,
+      "section2_effective": true,
+      "vote_result": true,
+      "section3_fee": true
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "{\"section2_fee\": 40, \"section2_effective\": \"conditional\", \"vote_result\": null, \"section3_fee\": 15}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-exceptions-short",
+    "seconds": 3.641674790997058,
+    "usage": {
+      "completion_tokens": 701,
+      "prompt_tokens": 265,
+      "total_tokens": 966,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "seasonal_120": false,
+      "ordinary_49": false,
+      "ordinary_50": false,
+      "ordinary_100": false,
+      "municipal_80": false,
+      "volunteer_fire_120": false
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "# Building the JSON Object\n\nLet me work through each key based on the rules provided:\n\n**Covered employer rules:**\n- \u226550 employees = covered\n- 50\u201399 employees \u2192 24 paid hours\n- \u2265100 employees \u2192 40 paid hours\n- Seasonal employers \u2192 excluded (0)\n- Municipal employers \u2192 included, except volunteer fire departments\n\n**Key analysis:**\n\n1. **seasonal_120** \u2014 Seasonal employer with 120 employees. Seasonal employers are excluded \u2192 0.\n2. **ordinary_49** \u2014 Ordinary employer with 49 employees. Below 50 threshold \u2192 not covered \u2192 0.\n3. **ordinary_50** \u2014 Ordinary employer with 50 employees. Covered (50\u201399 range) \u2192 24 paid hours.\n4. **ordinary_100** \u2014 Ordinary employer with 100 employees. Covered (\u2265100) \u2192 40 paid hours.\n5. **municipal_80** \u2014 Municipal employer with 80 employees. Municipal employers are included (not a volunteer fire dept) \u2192 24 paid hours.\n6. **volunteer_fire_120** \u2014 Volunteer fire department with 120 employees. Excluded \u2192 0.\n\n**Other fields:**\n- `section2_effective`: \"conditional\" if subject to a vote (introduced proposal, not current law \u2192 subject to vote)\n- `vote_result`: null (unknown)\n- `appropriated_dollars`: 0 (no appropriation mentioned)\n- Dates: after October 1, 2027 for rental scenarios\n- Income: percent of poverty\n- No missing facts invented\n\nHere is the raw JSON:\n\n{\"seasonal_120\":{\"covered\":false,\"paid_hours\":0,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"ordinary_49\":{\"covered\":false,\"paid_hours\":0,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"ordinary_50\":{\"covered\":true,\"paid_hours\":24,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"ordinary_100\":{\"covered\":true,\"paid_hours\":40,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"municipal_80\":{\"covered\":true,\"paid_hours\":24,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"volunteer_fire_120\":{\"covered\":false,\"paid_hours\":0,\"income_percent_of_poverty\":null,\"child2\":null,\"child8\":null,\"appropriated_dollars\":0,\"effective_date\":null,\"vote_result\":null},\"section2_effective\":\"conditional\"}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-exceptions-long",
+    "seconds": 4.733152660999622,
+    "usage": {
+      "completion_tokens": 669,
+      "prompt_tokens": 12264,
+      "total_tokens": 12933,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "seasonal_120": false,
+      "ordinary_49": false,
+      "ordinary_50": false,
+      "ordinary_100": false,
+      "municipal_80": false,
+      "volunteer_fire_120": false
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "Looking at the prompt, the only substantive content is the rule set (covered-employer definition, hour tiers, exclusions, and the conventions). The 599 sections are all filler. The six requested keys map to the six employer scenarios described in the rules. Applying each rule and the conventions (no appropriation \u2192 0; unknown vote \u2192 null; don't invent missing facts):\n\n{\n  \"seasonal_120\": {\n    \"covered\": false,\n    \"paid_hours\": 0,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"Seasonal employer excluded from coverage despite 120 employees.\"\n  },\n  \"ordinary_49\": {\n    \"covered\": false,\n    \"paid_hours\": 0,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"49 employees falls below the 50-employee covered-employer threshold.\"\n  },\n  \"ordinary_50\": {\n    \"covered\": true,\n    \"paid_hours\": 24,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"50-employee employer in the 50\u201399 tier; 24 paid hours. No appropriation stated, so appropriated_dollars=0.\"\n  },\n  \"ordinary_100\": {\n    \"covered\": true,\n    \"paid_hours\": 40,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"100-employee employer in the 100+ tier; 40 paid hours. No appropriation stated, so appropriated_dollars=0.\"\n  },\n  \"municipal_80\": {\n    \"covered\": true,\n    \"paid_hours\": 24,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"Municipal employer with 80 employees is included (not a volunteer fire department); 50\u201399 tier yields 24 paid hours.\"\n  },\n  \"volunteer_fire_120\": {\n    \"covered\": false,\n    \"paid_hours\": 0,\n    \"appropriated_dollars\": 0,\n    \"vote_result\": null,\n    \"section2_effective\": \"conditional\",\n    \"effective_date\": null,\n    \"note\": \"Volunteer fire department explicitly excluded from municipal coverage.\"\n  }\n}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-caps-short",
+    "seconds": 0.3520170080009848,
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 262,
+      "total_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\"eligible_expenses\": 2500, \"pre_tax_cap_credit\": 500, \"usable_credit\": 300, \"refund\": 0, \"carryforward\": 0}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-caps-long",
+    "seconds": 1.4650727280022693,
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 12261,
+      "total_tokens": 12306,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\"eligible_expenses\": 2500, \"pre_tax_cap_credit\": 500, \"usable_credit\": 300, \"refund\": 0, \"carryforward\": 0}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-repeal-short",
+    "seconds": 0.29763432299660053,
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 232,
+      "total_tokens": 274,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": true
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\n  \"registration_required\": true,\n  \"criminal_penalty\": 0,\n  \"max_civil_fine\": 200,\n  \"enacted\": false\n}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-repeal-long",
+    "seconds": 1.395681512003648,
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 12231,
+      "total_tokens": 12263,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": false
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\"registration_required\": true, \"criminal_penalty\": 0, \"max_civil_fine\": 200, \"enacted\": null}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-scope-short",
+    "seconds": 0.3629632390002371,
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 238,
+      "total_tokens": 293,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": true,
+      "old_new_tenant_renewal": false,
+      "new_commercial": true,
+      "deposit_months": true
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "```json\n{\n  \"old_same_tenant_renewal\": 0,\n  \"old_new_tenant_renewal\": 0,\n  \"new_commercial\": 0,\n  \"deposit_months\": 1\n}\n```"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-scope-long",
+    "seconds": 2.1455747509971843,
+    "usage": {
+      "completion_tokens": 177,
+      "prompt_tokens": 12237,
+      "total_tokens": 12414,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": false,
+      "new_commercial": false,
+      "deposit_months": false
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "Looking at the text, the only substantive content is the preamble rules (the 600 sections are all identical filler about archival filing procedures). The preamble establishes:\n\n- **old_same_tenant_renewal**: Renewals of pre-existing agreements are excluded \u2192 0\n- **old_new_tenant_renewal**: Only new agreements signed on/after Oct 1, 2027 are covered; a renewal where the tenant changes counts as new \u2192 0 (no specific dollar amount given)\n- **new_commercial**: Commercial leases are excluded \u2192 0\n- **deposit_months**: \"The deposit cap is one month rent\" \u2192 1\n\n{\"old_same_tenant_renewal\": 0, \"old_new_tenant_renewal\": 0, \"new_commercial\": 0, \"deposit_months\": 1}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-funding-short",
+    "seconds": 0.37025197200273396,
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 244,
+      "total_tokens": 295,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\"appropriated_dollars\": 0, \"authorized_max_dollars\": 8000000, \"grant_max_dollars\": 10000, \"guaranteed_award\": 0}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-funding-long",
+    "seconds": 1.4951663129977533,
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 12243,
+      "total_tokens": 12294,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\"appropriated_dollars\": 0, \"authorized_max_dollars\": 8000000, \"grant_max_dollars\": 10000, \"guaranteed_award\": 0}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-cross_reference-short",
+    "seconds": 1.5151178080050158,
+    "usage": {
+      "completion_tokens": 279,
+      "prompt_tokens": 272,
+      "total_tokens": 551,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "income150_child2": false,
+      "income151_child2": false,
+      "income100_child8": false,
+      "income100_nochild": false
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "Looking at the proposal:\n\n- **Section 1**: Qualifying = income \u2264 150% poverty AND \u2265 1 child\n- **Section 2**: Benefit = $120 (or $200 if Section 3 applies)\n- **Section 3**: Qualifying households with a child under age 3 \u2192 $200\n\n**Evaluations:**\n- `income150_child2`: 150% \u2264 150% \u2713, has child \u2713 \u2192 qualifies; child age 2 < 3 \u2192 Section 3 \u2192 $200\n- `income151_child2`: 151% > 150% \u2717 \u2192 does not qualify \u2192 $0\n- `income100_child8`: 100% \u2264 150% \u2713, has child \u2713 \u2192 qualifies; child age 8 \u2265 3 \u2192 Section 2 \u2192 $120\n- `income100_nochild`: no children \u2192 no benefit \u2192 $0\n\n{\n  \"income150_child2\": 200,\n  \"income151_child2\": 0,\n  \"income100_child8\": 120,\n  \"income100_nochild\": 0\n}"
+  },
+  {
+    "model": "qwen4-35b-a3b-uncensored",
+    "case": "bill-cross_reference-long",
+    "seconds": 3.7577388439967763,
+    "usage": {
+      "completion_tokens": 486,
+      "prompt_tokens": 12271,
+      "total_tokens": 12757,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "passed": false,
+    "checks": {
+      "income150_child2": false,
+      "income151_child2": false,
+      "income100_child8": false,
+      "income100_nochild": false
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "Looking at this, I need to extract four keys. The substantive content is in the preamble (Sections 1\u20133); Sections 100\u2013599 are all filler (\"unrelated archival filing procedures\").\n\n**Reasoning:**\n- **income150_child2**: Income = 150% (\u2264150% threshold, so eligible per Section 1), has a child aged 2 (under age 3, so Section 3 applies \u2192 $200). Section 2 is conditional (subject to a vote).\n- **income151_child2**: Income = 151% (>150%, fails Section 1 eligibility) \u2192 0.\n- **income100_child8**: Income = 100% (eligible), child aged 8 (not under 3, so Section 3 doesn't apply) \u2192 $120.\n- **income100_nochild**: No children \u2192 no benefit \u2192 0.\n\n{\n  \"income150_child2\": {\n    \"income\": 150,\n    \"child_age\": 2,\n    \"eligible\": true,\n    \"benefit\": 200,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"income151_child2\": {\n    \"income\": 151,\n    \"child_age\": 2,\n    \"eligible\": false,\n    \"benefit\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"income100_child8\": {\n    \"income\": 100,\n    \"child_age\": 8,\n    \"eligible\": true,\n    \"benefit\": 120,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"income100_nochild\": {\n    \"income\": 100,\n    \"child_age\": null,\n    \"eligible\": false,\n    \"benefit\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  }\n}"
+  }
+]

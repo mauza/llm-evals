@@ -1,0 +1,532 @@
+[
+  {
+    "model": "qwen3.8-27b",
+    "case": "ledger",
+    "turn": 1,
+    "seconds": 156.99515571400116,
+    "usage": {
+      "prompt_tokens": 130,
+      "total_tokens": 13504,
+      "completion_tokens": 13374,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13197
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "\n\n```python\ndef _get_field(event, name):\n    try:\n        return event[name]\n    except (TypeError, KeyError):\n        return getattr(event, name)\n\n\ndef ledger(events):\n    balances = {}\n    seen = {}\n\n    for event in events:\n        event_id = _get_field(event, \"id\")\n        account = _get_field(event, \"account\")\n        amount = _get_field(event, \"amount\")\n\n        amount = int(amount)\n        record = (account, amount)\n\n        if event_id in seen:\n            if seen[event_id] != record:\n                raise ValueError(\"conflicting duplicate event id\")\n            continue\n\n        seen[event_id] = record\n        balances[account] = balances.get(account, 0) + amount\n\n    return balances\n```"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "ledger",
+    "turn": 2,
+    "seconds": 193.07929538399912,
+    "usage": {
+      "prompt_tokens": 346,
+      "total_tokens": 16730,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      }
+    ],
+    "output": ""
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "ledger",
+    "turn": 3,
+    "seconds": 193.20611789899704,
+    "usage": {
+      "prompt_tokens": 587,
+      "total_tokens": 16971,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 7,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 8,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 9,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 10,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 11,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 12,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      }
+    ],
+    "output": ""
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "ledger",
+    "turn": 4,
+    "seconds": 192.93611635600246,
+    "usage": {
+      "prompt_tokens": 942,
+      "total_tokens": 17326,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 7,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 8,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 9,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 10,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 11,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 12,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 13,
+        "pass": false,
+        "error": "NameError: name 'reconcile' is not defined"
+      },
+      {
+        "test": 14,
+        "pass": false,
+        "error": "NameError: name 'reconcile' is not defined"
+      }
+    ],
+    "output": ""
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "dependency_planner",
+    "turn": 1,
+    "seconds": 111.83967371299514,
+    "usage": {
+      "prompt_tokens": 129,
+      "total_tokens": 9640,
+      "completion_tokens": 9511,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9229
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "\n\n```python\nimport heapq\n\n\ndef plan(tasks):\n    indegree = {}\n    dependents = {task: [] for task in tasks}\n\n    for task, prereqs in tasks.items():\n        if prereqs is None:\n            unique_prereqs = set()\n        else:\n            unique_prereqs = set(prereqs)\n\n        for prereq in unique_prereqs:\n            if prereq not in tasks:\n                raise ValueError(f\"Unknown prerequisite {prereq!r} for task {task!r}\")\n\n        indegree[task] = len(unique_prereqs)\n        for prereq in unique_prereqs:\n            dependents[prereq].append(task)\n\n    ready = [task for task, count in indegree.items() if count == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(tasks):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return order\n```"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "dependency_planner",
+    "turn": 2,
+    "seconds": 148.44942224700208,
+    "usage": {
+      "prompt_tokens": 462,
+      "total_tokens": 13079,
+      "completion_tokens": 12617,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12241
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "\n\n```python\nimport heapq\n\n\ndef plan(tasks, completed=()):\n    if completed is None:\n        completed = ()\n\n    completed_set = set(completed)\n\n    for name in completed_set:\n        if name not in tasks:\n            raise ValueError(f\"Unknown completed task {name!r}\")\n\n    indegree = {}\n    dependents = {task: [] for task in tasks}\n\n    for task, prereqs in tasks.items():\n        if prereqs is None:\n            unique_prereqs = set()\n        else:\n            unique_prereqs = set(prereqs)\n\n        for prereq in unique_prereqs:\n            if prereq not in tasks:\n                raise ValueError(f\"Unknown prerequisite {prereq!r} for task {task!r}\")\n\n        if task in completed_set:\n            continue\n\n        count = 0\n        for prereq in unique_prereqs:\n            if prereq not in completed_set:\n                count += 1\n                dependents[prereq].append(task)\n\n        indegree[task] = count\n\n    ready = [task for task, count in indegree.items() if count == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    expected = len(tasks) - len(completed_set)\n    if len(order) != expected:\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return order\n```"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "dependency_planner",
+    "turn": 3,
+    "seconds": 193.66404092899757,
+    "usage": {
+      "prompt_tokens": 895,
+      "total_tokens": 17279,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 7,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 8,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 9,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 10,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 11,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      }
+    ],
+    "output": ""
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "dependency_planner",
+    "turn": 4,
+    "seconds": 194.3867440890026,
+    "usage": {
+      "prompt_tokens": 1230,
+      "total_tokens": 17614,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 7,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 8,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 9,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 10,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 11,
+        "pass": false,
+        "error": "NameError: name 'plan' is not defined"
+      },
+      {
+        "test": 12,
+        "pass": false,
+        "error": "NameError: name 'waves' is not defined"
+      },
+      {
+        "test": 13,
+        "pass": false,
+        "error": "NameError: name 'waves' is not defined"
+      },
+      {
+        "test": 14,
+        "pass": false,
+        "error": "NameError: name 'waves' is not defined"
+      }
+    ],
+    "output": ""
+  }
+]

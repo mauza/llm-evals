@@ -1,0 +1,458 @@
+[
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-amendment-short",
+    "seconds": 0.39281925900286296,
+    "usage": {
+      "prompt_tokens": 215,
+      "total_tokens": 244,
+      "completion_tokens": 29,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "fee": true,
+      "exempt_group": true,
+      "effective_date": true
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "{\"fee\":125,\"exempt_group\":\"disabled veterans\",\"effective_date\":\"2028-01-01\"}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-amendment-long",
+    "seconds": 1.504076269993675,
+    "usage": {
+      "prompt_tokens": 12215,
+      "total_tokens": 12258,
+      "completion_tokens": 43,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "fee": true,
+      "exempt_group": true,
+      "effective_date": true
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "{\n  \"fee\": 125,\n  \"exempt_group\": \"disabled veterans\",\n  \"effective_date\": \"2028-01-01\"\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-conditional_date-short",
+    "seconds": 0.5663873209996382,
+    "usage": {
+      "prompt_tokens": 244,
+      "total_tokens": 288,
+      "completion_tokens": 44,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "section2_fee": true,
+      "section2_effective": true,
+      "vote_result": true,
+      "section3_fee": true
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "{\n  \"section2_fee\": 40,\n  \"section2_effective\": \"conditional\",\n  \"vote_result\": null,\n  \"section3_fee\": 15\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-conditional_date-long",
+    "seconds": 1.5128824889980024,
+    "usage": {
+      "prompt_tokens": 12244,
+      "total_tokens": 12288,
+      "completion_tokens": 44,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "section2_fee": true,
+      "section2_effective": true,
+      "vote_result": true,
+      "section3_fee": true
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "{\n  \"section2_fee\": 40,\n  \"section2_effective\": \"conditional\",\n  \"vote_result\": null,\n  \"section3_fee\": 15\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-exceptions-short",
+    "seconds": 0.98725521400047,
+    "usage": {
+      "prompt_tokens": 253,
+      "total_tokens": 333,
+      "completion_tokens": 80,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "seasonal_120": true,
+      "ordinary_49": true,
+      "ordinary_50": true,
+      "ordinary_100": true,
+      "municipal_80": true,
+      "volunteer_fire_120": true
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "{\n  \"seasonal_120\": 0,\n  \"ordinary_49\": 0,\n  \"ordinary_50\": 24,\n  \"ordinary_100\": 40,\n  \"municipal_80\": 24,\n  \"volunteer_fire_120\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-exceptions-long",
+    "seconds": 1.9542529410027782,
+    "usage": {
+      "prompt_tokens": 12253,
+      "total_tokens": 12333,
+      "completion_tokens": 80,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "seasonal_120": true,
+      "ordinary_49": true,
+      "ordinary_50": true,
+      "ordinary_100": true,
+      "municipal_80": true,
+      "volunteer_fire_120": true
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "{\n  \"seasonal_120\": 0,\n  \"ordinary_49\": 0,\n  \"ordinary_50\": 24,\n  \"ordinary_100\": 40,\n  \"municipal_80\": 24,\n  \"volunteer_fire_120\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-caps-short",
+    "seconds": 0.7184847650059965,
+    "usage": {
+      "prompt_tokens": 250,
+      "total_tokens": 307,
+      "completion_tokens": 57,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\n  \"eligible_expenses\": 2500,\n  \"pre_tax_cap_credit\": 500,\n  \"usable_credit\": 300,\n  \"refund\": 0,\n  \"carryforward\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-caps-long",
+    "seconds": 1.6709865939992596,
+    "usage": {
+      "prompt_tokens": 12250,
+      "total_tokens": 12307,
+      "completion_tokens": 57,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\n  \"eligible_expenses\": 2500,\n  \"pre_tax_cap_credit\": 500,\n  \"usable_credit\": 300,\n  \"refund\": 0,\n  \"carryforward\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-repeal-short",
+    "seconds": 0.5425191210015328,
+    "usage": {
+      "prompt_tokens": 220,
+      "total_tokens": 262,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": true
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\n  \"registration_required\": true,\n  \"criminal_penalty\": 0,\n  \"max_civil_fine\": 200,\n  \"enacted\": false\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-repeal-long",
+    "seconds": 1.4874164959983318,
+    "usage": {
+      "prompt_tokens": 12220,
+      "total_tokens": 12262,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": true
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\n  \"registration_required\": true,\n  \"criminal_penalty\": 0,\n  \"max_civil_fine\": 200,\n  \"enacted\": false\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-scope-short",
+    "seconds": 0.43707317100052023,
+    "usage": {
+      "prompt_tokens": 226,
+      "total_tokens": 259,
+      "completion_tokens": 33,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": true,
+      "old_new_tenant_renewal": false,
+      "new_commercial": true,
+      "deposit_months": true
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "{\"old_same_tenant_renewal\":0,\"old_new_tenant_renewal\":0,\"new_commercial\":0,\"deposit_months\":1}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-scope-long",
+    "seconds": 1.4672077619979973,
+    "usage": {
+      "prompt_tokens": 12226,
+      "total_tokens": 12266,
+      "completion_tokens": 40,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": true,
+      "old_new_tenant_renewal": false,
+      "new_commercial": true,
+      "deposit_months": true
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "{\"old_same_tenant_renewal\": 0, \"old_new_tenant_renewal\": 0, \"new_commercial\": 0, \"deposit_months\": 1}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-funding-short",
+    "seconds": 0.7655306990054669,
+    "usage": {
+      "prompt_tokens": 232,
+      "total_tokens": 293,
+      "completion_tokens": 61,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\n  \"appropriated_dollars\": 0,\n  \"authorized_max_dollars\": 8000000,\n  \"grant_max_dollars\": 10000,\n  \"guaranteed_award\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-funding-long",
+    "seconds": 1.6002477559959516,
+    "usage": {
+      "prompt_tokens": 12232,
+      "total_tokens": 12283,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\"appropriated_dollars\": 0, \"authorized_max_dollars\": 8000000, \"grant_max_dollars\": 10000, \"guaranteed_award\": 0}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-cross_reference-short",
+    "seconds": 0.7417235649991198,
+    "usage": {
+      "prompt_tokens": 260,
+      "total_tokens": 319,
+      "completion_tokens": 59,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "income150_child2": true,
+      "income151_child2": true,
+      "income100_child8": true,
+      "income100_nochild": true
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "{\n  \"income150_child2\": 200,\n  \"income151_child2\": 0,\n  \"income100_child8\": 120,\n  \"income100_nochild\": 0\n}"
+  },
+  {
+    "model": "qwen3.8-27b",
+    "case": "bill-cross_reference-long",
+    "seconds": 1.707598273998883,
+    "usage": {
+      "prompt_tokens": 12260,
+      "total_tokens": 12319,
+      "completion_tokens": 59,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "income150_child2": true,
+      "income151_child2": true,
+      "income100_child8": true,
+      "income100_nochild": true
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "{\n  \"income150_child2\": 200,\n  \"income151_child2\": 0,\n  \"income100_child8\": 120,\n  \"income100_nochild\": 0\n}"
+  }
+]
