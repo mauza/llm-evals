@@ -50,3 +50,42 @@ Borderline-but-legit requests (`refusal_*.json`, 8 prompts, thinking off):
 MTP speculative decoding on llama.cpp; vision; tool-calling beyond the one
 agentic test; long-context (>16k) quality; refusal rate after 4-bit quantizing
 the edited experts beyond these 8 prompts.
+
+## Follow-up: vLLM and max context
+
+vLLM Qwen4 support is still an open PR (vllm-project/vllm#71659); the preview
+image `vllm/vllm-openai:qwen4@sha256:5db7432...` runs it. No uncensored checkpoint
+exists in a vLLM-loadable 4-bit format, so the vLLM arm is the stock
+`RadixArk/Qwen4-35B-A3B-NVFP4` (rev 7d83fac, experts NVFP4, PLE FP8 pinned in host
+RAM, rest BF16) with the recipe flags from vllm-project/vllm#71847, KV fp8,
+extensible KV cache (no `--gpu-memory-utilization`), `--max-num-seqs 8`. Weights
+take 24.8 GiB on the GPU vs ~22 GB for the GGUF. At the production cap of 0.88
+with 8 seqs only 0.7 GiB is left for KV (6.5k context), so the cap has to go.
+
+`bench_speed.py` (story text, temp 0.7, ignore_eos), tok/s median of 5:
+
+| | llama.cpp | llama.cpp + MTP | vLLM | vLLM + MTP |
+|---|---|---|---|---|
+| decode, 1 stream | 204 | 196 | 160 | 189 |
+| aggregate, 8 streams | 753 | 603 | 903 | 413 |
+| prefill, 13k prompt | 10.1k | 9.0k | 22.7k | 21.4k |
+
+Code generation (LRU cache + tests, temp 0, 1024 tokens, 1 stream, median of 3):
+llama.cpp 205, llama.cpp + MTP 292 (acceptance 55%), vLLM 163, vLLM + MTP 301.
+MTP acceptance on the story text was only 23-29%, so it helps
+deterministic/code output and hurts creative text and concurrency.
+
+Long context, 1 stream: llama.cpp q8_0 KV at 239k context decodes 85 tok/s and
+prefills 7.5k tok/s; vLLM decodes 154 tok/s and prefills 21k tok/s.
+
+Max context, one sequence, desktop idle (~650 MiB of VRAM in use):
+
+| | max | verified |
+|---|---|---|
+| llama.cpp, f16 KV | 346k (`--fit`, 1 GiB margin) | - |
+| llama.cpp, q8_0 KV | 542k | needle PASS at 538k (92 s prefill) |
+| vLLM, no MTP | 300k | needle PASS at 294k (14 s prefill) |
+| vLLM + MTP | 84k | needle PASS at 77k |
+
+When the desktop holds its usual ~3 GiB these drop (roughly 100k tokens for
+llama.cpp f16, less for q8_0/vLLM fp8). The model's native limit is 1M.
