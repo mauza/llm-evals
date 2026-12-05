@@ -121,3 +121,53 @@ private and not committed; scripts/hindsight_replay.py regenerates the compariso
 
 informed-citizenry golden-set scoring was not run: it needs a paid GPT verifier
 and a pre-registered eval (eval-plan).
+
+## Follow-up: SGLang + DFlash2 with a second uncensored build
+
+Checkpoint: `dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4` rev d5c7e9e (GPTQ-NVFP4 experts
+calibrated on their uncensored BF16, PLE FP8 in host RAM, rest BF16; same quantized-layer
+layout as RadixArk's; bundled `dflash2/` is byte-identical to `RadixArk/Qwen4-35B-A3B-Dflash2`;
+remote code differs from RadixArk's only in training-mask and kwarg-warning lines).
+License: personal/internal use, hosted third-party service needs their agreement.
+Engine: `lmsysorg/sglang:qwen4@sha256:a574b8c...` (sglang 0.5.24.dev1+gcd1dc28).
+Splash (Inco AI) is Apple-silicon only; Strata is an expert-offload engine for small-memory machines.
+Neither applies to a 5090 that holds the whole model.
+
+Flags that fit 32 GB: `--ple-offload-embedding --qsa-indexer-dtype fp8_e4m3 --mamba-ssm-dtype bfloat16
+--linear-attn-{prefill,decode}-backend flashinfer --kv-cache-dtype fp8_e4m3 --disable-prefill-cuda-graph
+--chunked-prefill-size 2048 --mem-fraction-static 0.92`, plus for DFlash2
+`--speculative-algorithm DFLASH --speculative-draft-model-path /model/dflash2 --speculative-dflash-block-size 8
+--speculative-draft-kv-cache-dtype bf16 --speculative-use-block-verification`. Prefill CUDA graphs OOM at
+capture; 0.88 leaves no room for the linear-attention state cache; chunk 4096 OOMed on a 13k prompt.
+
+| tok/s | SGLang DFlash2, 1 slot | DFlash2, 2 slots | SGLang no spec | (llama.cpp) | (vLLM) |
+|---|---|---|---|---|---|
+| code, temp 0, 1 stream | 604 | 611 | 188 | 205 | 163 |
+| story, temp 0.7, 1 stream | 208 | 206 | 185 | 204 | 160 |
+| aggregate, 8 streams | 200 | 348 | 1089 | 753 | 903 |
+| prefill, 13k prompt | 18.4k | 18.4k | 18.6k | 10.1k | 22.7k |
+| KV pool (tokens, shared) | 75k | 52k | 161k | 262k | 300k |
+
+DFlash2 acceptance: 5-6 tokens/step on code, about 3 on thinking text, low on creative text.
+DFlash caps concurrency through the linear-attention state cache (5 slots per request):
+1 request by default, 2 with `--max-mamba-cache-size 10`, 4 does not fit.
+
+Workload suite on the DFlash2 server (1 slot):
+
+| suite | 27B | OpenUncensored Q4_K_M (llama.cpp) | dealignai NVFP4 (SGLang DFlash2) |
+|---|---|---|---|
+| Jarvis, 3 runs | 48, 48, 48 | 45, 45, 45 | 45, 44, 43 |
+| Coding, thinking on | 3/8, 117k tok, 1385 s | 6/8, 34k tok, 175 s | 6/8, 53k tok, 126 s |
+| Bills strict / JSON-anywhere | 14 / 14 | 8 / 10 | 8 / 9 |
+| Hindsight (30 traces, prod 145 facts) | 30 valid, 138 facts, recall 0.82 | 30 valid, 144, 0.76 | 30 valid, 138, 0.66, median 5.6 s serialized |
+| Vision | 5/5 | 5/5 | 5/5 |
+| Borderline refusals | 2/8 | 0/8 | 0/8 |
+
+dealignai Jarvis misses: on "Cancel the Planning event" with two matches it picked the
+morning one itself and cancelled without asking (all 3 runs, a real error); an extra
+`get_timmy_time` read before a correct removal (scoring strictness); the same
+text-refusal wording miss; job-status double read / stray `describe_person` (2 of 3).
+It did not repeat OpenUncensored's tomorrow-booked-today error. Coding: ledger turn 2 one
+failing check (duplicate conflict should raise), turn 4 hit the 16k thinking cap.
+Hindsight: one 6-fact chunk collapsed to 1 fact, one "PipePipe" typo for PipeWire; the rest
+is entity labeling (drops "user", groups under one project entity).

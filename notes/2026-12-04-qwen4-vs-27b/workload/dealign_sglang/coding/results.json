@@ -1,0 +1,494 @@
+[
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "ledger",
+    "turn": 1,
+    "seconds": 6.818699552008184,
+    "usage": {
+      "prompt_tokens": 104,
+      "total_tokens": 2723,
+      "completion_tokens": 2619,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 1797,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1797
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Ledger aggregation utilities.\n\nThis module provides :func:`ledger`, which folds a stream of ledger events\ninto per-account balances.\n\nRules\n-----\n* Every event is a mapping with the keys ``\"id\"``, ``\"account\"`` and\n  ``\"amount\"`` (``amount`` is an integer number of cents, may be negative).\n* ``id`` and ``account`` are strings.\n* An event whose ``id`` was already seen is a duplicate:\n    - if the duplicate carries *identical* data (same account and amount) it\n      is ignored (idempotent replay),\n    - if it carries *conflicting* data a :class:`ValueError` is raised.\n* The input is never mutated: events are only read, never modified, and the\n  returned mapping is a freshly built object.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Mapping\nfrom typing import Any, Dict, Tuple\n\n__all__ = [\"ledger\"]\n\n_REQUIRED_FIELDS: Tuple[str, ...] = (\"id\", \"account\", \"amount\")\n\n\ndef _validate_event(event: Any, index: int) -> Tuple[str, str, int]:\n    \"\"\"Validate a single event and return its ``(id, account, amount)`` triple.\"\"\"\n    if not isinstance(event, Mapping):\n        raise ValueError(\n            f\"event at index {index} must be a mapping, \"\n            f\"got {type(event).__name__}\"\n        )\n\n    missing = [field for field in _REQUIRED_FIELDS if field not in event]\n    if missing:\n        raise ValueError(\n            f\"event at index {index} is missing required field(s): \"\n            f\"{', '.join(missing)}\"\n        )\n\n    event_id = event[\"id\"]\n    account = event[\"account\"]\n    amount = event[\"amount\"]\n\n    if not isinstance(event_id, str):\n        raise ValueError(\n            f\"event at index {index} has a non-string id: {event_id!r}\"\n        )\n    if not isinstance(account, str):\n        raise ValueError(\n            f\"event at index {index} has a non-string account: {account!r}\"\n        )\n    if isinstance(amount, bool) or not isinstance(amount, int):\n        raise ValueError(\n            f\"event at index {index} has a non-integer amount: {amount!r}\"\n        )\n\n    return event_id, account, amount\n\n\ndef ledger(events: Iterable[Mapping[str, Any]]) -> Dict[str, int]:\n    \"\"\"Return a mapping of ``account`` -> integer balance in cents.\n\n    Duplicate event ids with identical data are ignored; conflicting\n    duplicates raise :class:`ValueError`.  The ``events`` iterable and the\n    event mappings it contains are never mutated.\n    \"\"\"\n    balances: Dict[str, int] = {}\n    seen: Dict[str, Tuple[str, int]] = {}\n\n    for index, event in enumerate(events):\n        event_id, account, amount = _validate_event(event, index)\n\n        previous = seen.get(event_id)\n        if previous is not None:\n            previous_account, previous_amount = previous\n            if previous_account != account or previous_amount != amount:\n                raise ValueError(\n                    f\"conflicting duplicate id {event_id!r}: \"\n                    f\"previously (account={previous_account!r}, \"\n                    f\"amount={previous_amount}) but got \"\n                    f\"(account={account!r}, amount={amount})\"\n                )\n            # Identical replay -> ignore, balance already applied.\n            continue\n\n        seen[event_id] = (account, amount)\n        balances[account] = balances.get(account, 0) + amount\n\n    return balances\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "ledger",
+    "turn": 2,
+    "seconds": 39.585626710992074,
+    "usage": {
+      "prompt_tokens": 969,
+      "total_tokens": 17341,
+      "completion_tokens": 16372,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 15171,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15171
+      }
+    },
+    "finish": "stop",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "AssertionError: expected ValueError"
+      }
+    ],
+    "output": "```python\n\"\"\"Ledger aggregation utilities.\n\nThis module provides :func:`ledger`, which folds a stream of ledger events\ninto per-account balances, optionally starting from a set of opening balances.\n\nRules\n-----\n* Every event is a mapping with the keys ``\"id\"``, ``\"account\"`` and\n  ``\"amount\"`` (``amount`` is an integer number of cents, may be negative).\n* ``id`` and ``account`` are strings.\n* An event whose ``id`` was already seen is a duplicate:\n    - if the duplicate carries *identical* data (same account and amount) it\n      is ignored (idempotent replay),\n    - if it carries *conflicting* data a :class:`ValueError` is raised.\n* ``opening`` (if provided) is a mapping of account -> integer balance in\n  cents.  It is copied into the result; the input mapping is never mutated.\n* Boolean amounts are rejected (``bool`` is a subclass of ``int``).\n* Events are applied in input order.\n* After all events are applied, any account whose resulting balance is\n  negative causes a :class:`ValueError`.\n* The input ``events`` and ``opening`` are never mutated.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Mapping\nfrom typing import Any, Dict, Optional, Tuple\n\n__all__ = [\"ledger\"]\n\n_REQUIRED_FIELDS: Tuple[str, ...] = (\"id\", \"account\", \"amount\")\n\n\ndef _validate_event(event: Any, index: int) -> Tuple[str, str, int]:\n    \"\"\"Validate a single event and return its ``(id, account, amount)`` triple.\"\"\"\n    if not isinstance(event, Mapping):\n        raise ValueError(\n            f\"event at index {index} must be a mapping, \"\n            f\"got {type(event).__name__}\"\n        )\n\n    missing = [field for field in _REQUIRED_FIELDS if field not in event]\n    if missing:\n        raise ValueError(\n            f\"event at index {index} is missing required field(s): \"\n            f\"{', '.join(missing)}\"\n        )\n\n    event_id = event[\"id\"]\n    account = event[\"account\"]\n    amount = event[\"amount\"]\n\n    if not isinstance(event_id, str):\n        raise ValueError(\n            f\"event at index {index} has a non-string id: {event_id!r}\"\n        )\n    if not isinstance(account, str):\n        raise ValueError(\n            f\"event at index {index} has a non-string account: {account!r}\"\n        )\n    if isinstance(amount, bool) or not isinstance(amount, int):\n        raise ValueError(\n            f\"event at index {index} has a non-integer amount: {amount!r}\"\n        )\n\n    return event_id, account, amount\n\n\ndef ledger(\n    events: Iterable[Mapping[str, Any]],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, int]:\n    \"\"\"Return a mapping of ``account`` -> integer balance in cents.\n\n    Parameters\n    ----------\n    events:\n        An iterable of event mappings.  Each event must have ``\"id\"``,\n        ``\"account\"`` and ``\"amount\"`` keys.\n    opening:\n        An optional mapping of account -> starting balance in cents.  If\n        provided, it is copied into the result.  If ``None``, no opening\n        balances are used.\n\n    Returns\n    -------\n    dict\n        A new mapping of account -> integer balance.\n\n    Raises\n    ------\n    ValueError\n        If an event is malformed, if a duplicate id has conflicting data,\n        if an amount is a bool, or if any resulting balance is negative.\n    \"\"\"\n    balances: Dict[str, int] = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise ValueError(\"opening must be a mapping or None\")\n        for account, amount in opening.items():\n            if not isinstance(account, str):\n                raise ValueError(\n                    f\"opening account must be a string: {account!r}\"\n                )\n            if isinstance(amount, bool) or not isinstance(amount, int):\n                raise ValueError(\n                    f\"opening balance for {account!r} must be an integer, \"\n                    f\"not bool: {amount!r}\"\n                )\n            balances[account] = amount\n\n    seen: Dict[str, Tuple[str, int]] = {}\n    for index, event in enumerate(events):\n        event_id, account, amount = _validate_event(event, index)\n\n        previous = seen.get(event_id)\n        if previous is not None:\n            previous_account, previous_amount = previous\n            if previous_account != account or previous_amount != amount:\n                raise ValueError(\n                    f\"conflicting duplicate id {event_id!r}: \"\n                    f\"previously (account={previous_account!r}, \"\n                    f\"amount={previous_amount}) but got \"\n                    f\"(account={account!r}, amount={amount})\"\n                )\n            continue\n\n        seen[event_id] = (account, amount)\n        balances[account] = balances.get(account, 0) + amount\n\n    for account, balance in balances.items():\n        if balance < 0:\n            raise ValueError(\n                f\"negative resulting balance for account {account!r}: {balance}\"\n            )\n\n    return balances\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "ledger",
+    "turn": 3,
+    "seconds": 13.950333738001063,
+    "usage": {
+      "prompt_tokens": 2281,
+      "total_tokens": 7777,
+      "completion_tokens": 5496,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 3739,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3739
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Ledger aggregation utilities.\n\nThis module provides :func:`ledger`, which folds a stream of ledger events\ninto per-account balances, optionally starting from opening balances.\n\nRules\n-----\n* Every event is a mapping with an ``\"id\"`` and an ``\"account\"`` (both\n  strings) plus exactly one of ``\"amount\"`` (integer cents, may be negative)\n  or ``\"reversal_of\"`` (string id of an earlier ordinary event).  Having both\n  or neither raises :class:`ValueError`.\n* An event whose ``id`` was already seen is a duplicate:\n    - identical data (same account and same amount/reversal_of) is ignored,\n    - conflicting data raises :class:`ValueError`.\n* A reversal undoes the amount of the referenced ordinary event, which must\n  appear earlier in this batch, be an ordinary (amount) event, and be on the\n  same account.  Each ordinary event may be reversed at most once.\n* ``opening`` (if provided) is a mapping of account -> integer balance in\n  cents; it is copied, never mutated.\n* Boolean amounts are rejected (``bool`` subclasses ``int``).\n* Events are applied in input order; any resulting negative balance (after\n  each event, or in the final result) raises :class:`ValueError`.\n* Accounts with a zero balance are retained in the result.\n* Inputs are never mutated.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom collections.abc import Iterable, Mapping\nfrom typing import Any, Dict, Optional, Set, Tuple\n\n__all__ = [\"ledger\"]\n\n\ndef ledger(\n    events: Iterable[Mapping[str, Any]],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, int]:\n    \"\"\"Return a mapping of ``account`` -> integer balance in cents.\n\n    Parameters\n    ----------\n    events:\n        Iterable of event mappings.  Each event has ``\"id\"`` and\n        ``\"account\"`` (strings) and exactly one of ``\"amount\"`` (int cents)\n        or ``\"reversal_of\"`` (string id of an earlier ordinary event).\n    opening:\n        Optional mapping of account -> starting balance in cents.  Copied\n        into the result; never mutated.\n\n    Returns\n    -------\n    dict\n        A new mapping of account -> integer balance.  Zero-balance accounts\n        are retained.\n\n    Raises\n    ------\n    ValueError\n        On malformed events, bool amounts, conflicting duplicate ids,\n        invalid reversals (unknown/later/non-ordinary/different-account/\n        already-reversed targets), or any negative resulting balance.\n    \"\"\"\n    balances: Dict[str, int] = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise ValueError(\"opening must be a mapping or None\")\n        for account, amount in opening.items():\n            if not isinstance(account, str):\n                raise ValueError(f\"opening account must be a string: {account!r}\")\n            if isinstance(amount, bool) or not isinstance(amount, int):\n                raise ValueError(\n                    f\"opening balance for {account!r} must be an integer, \"\n                    f\"not bool: {amount!r}\"\n                )\n            balances[account] = amount\n\n    seen: Dict[str, Tuple[str, str, Any]] = {}  # id -> (account, kind, value)\n    ordinary: Dict[str, Tuple[str, int]] = {}   # id -> (account, amount)\n    reversed_targets: Set[str] = set()\n\n    for index, event in enumerate(events):\n        if not isinstance(event, Mapping):\n            raise ValueError(\n                f\"event at index {index} must be a mapping, \"\n                f\"got {type(event).__name__}\"\n            )\n\n        for field in (\"id\", \"account\"):\n            if field not in event:\n                raise ValueError(\n                    f\"event at index {index} is missing required field(s): {field}\"\n                )\n\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n\n        if not isinstance(event_id, str):\n            raise ValueError(\n                f\"event at index {index} has a non-string id: {event_id!r}\"\n            )\n        if not isinstance(account, str):\n            raise ValueError(\n                f\"event at index {index} has a non-string account: {account!r}\"\n            )\n\n        has_amount = \"amount\" in event\n        has_reversal = \"reversal_of\" in event\n        if has_amount and has_reversal:\n            raise ValueError(\n                f\"event at index {index} has both 'amount' and 'reversal_of'; \"\n                \"exactly one is required\"\n            )\n        if not has_amount and not has_reversal:\n            raise ValueError(\n                f\"event at index {index} has neither 'amount' nor 'reversal_of'; \"\n                \"exactly one is required\"\n            )\n\n        if has_amount:\n            amount = event[\"amount\"]\n            if isinstance(amount, bool) or not isinstance(amount, int):\n                raise ValueError(\n                    f\"event at index {index} has a non-integer amount: {amount!r}\"\n                )\n            data: Tuple[str, str, Any] = (account, \"amount\", amount)\n        else:\n            target = event[\"reversal_of\"]\n            if not isinstance(target, str):\n                raise ValueError(\n                    f\"event at index {index} has a non-string reversal_of: \"\n                    f\"{target!r}\"\n                )\n            data = (account, \"reversal_of\", target)\n\n        previous = seen.get(event_id)\n        if previous is not None:\n            if previous != data:\n                raise ValueError(\n                    f\"conflicting duplicate id {event_id!r}: \"\n                    f\"previously {previous!r} but got {data!r}\"\n                )\n            continue  # identical replay -> ignore\n        seen[event_id] = data\n\n        if has_amount:\n            ordinary[event_id] = (account, amount)\n            balances[account] = balances.get(account, 0) + amount\n            if balances[account] < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account {account!r} \"\n                    f\"after event {event_id!r}: {balances[account]}\"\n                )\n        else:\n            if target not in seen:\n                raise ValueError(\n                    f\"reversal {event_id!r} references unknown or later event \"\n                    f\"{target!r}\"\n                )\n            if target not in ordinary:\n                raise ValueError(\n                    f\"reversal {event_id!r} must reference an ordinary event, \"\n                    f\"but {target!r} is not one\"\n                )\n            target_account, target_amount = ordinary[target]\n            if target_account != account:\n                raise ValueError(\n                    f\"reversal {event_id!r} must be on the same account as \"\n                    f\"the event it reverses ({target_account!r} != {account!r})\"\n                )\n            if target in reversed_targets:\n                raise ValueError(\n                    f\"ordinary event {target!r} has already been reversed\"\n                )\n            reversed_targets.add(target)\n            balances[account] = balances.get(account, 0) - target_amount\n            if balances[account] < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account {account!r} \"\n                    f\"after reversal {event_id!r}: {balances[account]}\"\n                )\n\n    for account, balance in balances.items():\n        if balance < 0:\n            raise ValueError(\n                f\"negative resulting balance for account {account!r}: {balance}\"\n            )\n\n    return balances\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "ledger",
+    "turn": 4,
+    "seconds": 38.76762788600172,
+    "usage": {
+      "prompt_tokens": 4098,
+      "total_tokens": 20482,
+      "completion_tokens": 16384,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 16384,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16384
+      }
+    },
+    "finish": "length",
+    "passed": false,
+    "checks": [
+      {
+        "test": 0,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 1,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 2,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 3,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 4,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 5,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 6,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 7,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 8,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 9,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 10,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 11,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 12,
+        "pass": false,
+        "error": "NameError: name 'ledger' is not defined"
+      },
+      {
+        "test": 13,
+        "pass": false,
+        "error": "NameError: name 'reconcile' is not defined"
+      },
+      {
+        "test": 14,
+        "pass": false,
+        "error": "NameError: name 'reconcile' is not defined"
+      }
+    ],
+    "output": ""
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "dependency_planner",
+    "turn": 1,
+    "seconds": 2.339614745011204,
+    "usage": {
+      "prompt_tokens": 103,
+      "total_tokens": 1187,
+      "completion_tokens": 1084,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 483
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nThis module provides :func:`plan`, which converts a mapping of tasks to their\nprerequisites into a valid execution order.\n\"\"\"\n\nimport heapq\n\n__all__ = [\"plan\"]\n\n\ndef plan(tasks):\n    \"\"\"Return a topological order of ``tasks``.\n\n    ``tasks`` maps a task name to the list of task names that must be\n    completed before it (its prerequisites).  The result is built greedily:\n    at every step the lexicographically smallest task whose prerequisites\n    have all been scheduled is chosen.\n\n    Args:\n        tasks: dict mapping task name -> list of prerequisite names.\n\n    Returns:\n        list: task names in a valid order (prerequisites come first).\n\n    Raises:\n        ValueError: if ``tasks`` is not a mapping, if a prerequisite is not a\n            known task, or if the prerequisites contain a cycle.\n\n    The input mapping is never mutated.\n    \"\"\"\n    if not isinstance(tasks, dict):\n        raise ValueError(\"tasks must be a dict of task -> prerequisites\")\n\n    known = set(tasks)\n\n    # Validate that every prerequisite refers to a known task.\n    for task, prereqs in tasks.items():\n        if isinstance(prereqs, str):\n            raise ValueError(\n                \"prerequisites for %r must be a list, got a string\" % (task,)\n            )\n        for prereq in prereqs:\n            if prereq not in known:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (prereq, task)\n                )\n\n    # Build the dependency graph (task -> tasks that depend on it).\n    dependents = {task: [] for task in tasks}\n    remaining = {task: 0 for task in tasks}\n\n    for task, prereqs in tasks.items():\n        seen = set()\n        for prereq in prereqs:\n            if prereq in seen:\n                continue  # ignore duplicate prerequisite entries\n            seen.add(prereq)\n            remaining[task] += 1\n            dependents[prereq].append(task)\n\n    # Start with every task that has no outstanding prerequisites.\n    ready = [task for task in tasks if remaining[task] == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for dependent in dependents[task]:\n            remaining[dependent] -= 1\n            if remaining[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(tasks):\n        raise ValueError(\"prerequisites contain a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "dependency_planner",
+    "turn": 2,
+    "seconds": 4.462687640014337,
+    "usage": {
+      "prompt_tokens": 759,
+      "total_tokens": 2632,
+      "completion_tokens": 1873,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 1031,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1031
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nThis module provides :func:`plan`, which converts a mapping of tasks to their\nprerequisites into a valid execution order, optionally skipping tasks that are\nalready completed.\n\"\"\"\n\nimport heapq\n\n__all__ = [\"plan\"]\n\n\ndef plan(tasks, completed=()):\n    \"\"\"Return a topological order of the not-yet-completed ``tasks``.\n\n    ``tasks`` maps a task name to the list of task names that must be\n    completed before it (its prerequisites).  The result is built greedily:\n    at every step the lexicographically smallest task whose prerequisites\n    have all been scheduled is chosen.\n\n    ``completed`` names tasks that are already satisfied.  Such tasks are\n    treated as externally done: they never appear in the returned order, they\n    count as satisfied prerequisites for their dependents, and their own\n    prerequisites are irrelevant.\n\n    Args:\n        tasks: dict mapping task name -> list of prerequisite names.\n        completed: iterable of task names that are already done.  Every name\n            must be a key of ``tasks``.\n\n    Returns:\n        list: names of the pending tasks in a valid order (each task appears\n        after all of its pending prerequisites).\n\n    Raises:\n        ValueError: if ``tasks`` is not a mapping, if a prerequisite is not a\n            known task, if a completed name is not a known task, or if the\n            pending prerequisites contain a cycle.\n\n    Neither ``tasks`` nor ``completed`` is mutated.\n    \"\"\"\n    if not isinstance(tasks, dict):\n        raise ValueError(\"tasks must be a dict of task -> prerequisites\")\n\n    if isinstance(completed, str):\n        raise ValueError(\"completed must be a collection of task names, not a string\")\n\n    known = set(tasks)\n\n    # Validate that every prerequisite refers to a known task.\n    for task, prereqs in tasks.items():\n        if isinstance(prereqs, str):\n            raise ValueError(\n                \"prerequisites for %r must be a list, got a string\" % (task,)\n            )\n        for prereq in prereqs:\n            if prereq not in known:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (prereq, task)\n                )\n\n    completed_set = set(completed)\n\n    # Validate that every completed name refers to a known task.\n    for name in sorted(completed_set - known):\n        raise ValueError(\"unknown completed task %r\" % (name,))\n\n    # Build the dependency graph over the pending tasks only.  Completed tasks\n    # are externally satisfied, so edges to/from them are dropped.\n    pending = [task for task in tasks if task not in completed_set]\n    dependents = {task: [] for task in pending}\n    remaining = {task: 0 for task in pending}\n\n    for task in pending:\n        seen = set()\n        for prereq in tasks[task]:\n            if prereq in seen or prereq in completed_set:\n                continue  # duplicates and completed prerequisites are ignored\n            seen.add(prereq)\n            remaining[task] += 1\n            dependents[prereq].append(task)\n\n    # Start with every pending task that has no outstanding prerequisites.\n    ready = [task for task in pending if remaining[task] == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for dependent in dependents[task]:\n            remaining[dependent] -= 1\n            if remaining[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(pending):\n        raise ValueError(\"prerequisites contain a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "dependency_planner",
+    "turn": 3,
+    "seconds": 13.53619326800981,
+    "usage": {
+      "prompt_tokens": 1662,
+      "total_tokens": 7120,
+      "completion_tokens": 5458,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 4294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4294
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nThis module provides :func:`plan`, which converts a mapping of tasks to their\nprerequisites into a valid execution order.  Already-completed tasks can be\nskipped, and the result can be restricted to a set of requested targets.\n\"\"\"\n\nimport heapq\n\n__all__ = [\"plan\"]\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of the selected, not-yet-completed tasks.\n\n    ``tasks`` maps a task name to the list of task names that must be\n    completed before it (its prerequisites).  The order is built greedily:\n    at every step the lexicographically smallest task whose prerequisites\n    have all been scheduled is chosen.\n\n    ``completed`` names tasks that are already satisfied.  Such tasks never\n    appear in the returned order, they count as satisfied prerequisites for\n    their dependents, and their own prerequisites are irrelevant.\n\n    ``targets`` restricts the result.  When ``None`` (the default), every\n    unfinished task is scheduled.  Otherwise only the requested targets and\n    their transitive unfinished prerequisites are scheduled; cycles among\n    tasks outside that closure are ignored.  An empty ``targets`` yields an\n    empty order.\n\n    Args:\n        tasks: dict mapping task name -> list of prerequisite names.\n        completed: iterable of task names that are already done.  Every name\n            must be a key of ``tasks``.\n        targets: iterable of task names to schedule, or ``None`` for all\n            unfinished tasks.  Every name must be a key of ``tasks``.\n\n    Returns:\n        list: names of the selected pending tasks in a valid order, each\n        appearing after all of its selected prerequisites.\n\n    Raises:\n        ValueError: if ``tasks`` is not a mapping, if any prerequisite in\n            ``tasks`` is unknown, if a completed or target name is unknown,\n            or if the selected tasks contain a prerequisite cycle.\n\n    Neither ``tasks``, ``completed`` nor ``targets`` is mutated.\n    \"\"\"\n    if not isinstance(tasks, dict):\n        raise ValueError(\"tasks must be a dict of task -> prerequisites\")\n\n    if isinstance(completed, str):\n        raise ValueError(\n            \"completed must be a collection of task names, not a string\"\n        )\n\n    known = set(tasks)\n\n    # Validate prerequisites throughout the whole task map, even for tasks\n    # that are completed or outside the requested closure.\n    for task, prereqs in tasks.items():\n        if isinstance(prereqs, str):\n            raise ValueError(\n                \"prerequisites for %r must be a list, got a string\" % (task,)\n            )\n        for prereq in prereqs:\n            if prereq not in known:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (prereq, task)\n                )\n\n    completed_set = set(completed)\n    for name in sorted(completed_set - known):\n        raise ValueError(\"unknown completed task %r\" % (name,))\n\n    if targets is None:\n        # Schedule every unfinished task.\n        selected = {task for task in tasks if task not in completed_set}\n    else:\n        if isinstance(targets, str):\n            raise ValueError(\n                \"targets must be a collection of task names, not a string\"\n            )\n        target_set = set(targets)\n        for name in sorted(target_set - known):\n            raise ValueError(\"unknown target task %r\" % (name,))\n\n        # Closure of the unfinished targets under their unfinished\n        # prerequisites.  Completed tasks are externally satisfied, so they\n        # (and their prerequisites) drop out of the selection.\n        selected = set()\n        stack = [task for task in target_set if task not in completed_set]\n        while stack:\n            task = stack.pop()\n            if task in selected:\n                continue\n            selected.add(task)\n            for prereq in tasks[task]:\n                if prereq not in completed_set and prereq not in selected:\n                    stack.append(prereq)\n\n    # Build the dependency graph over the selected tasks only.\n    dependents = {task: [] for task in selected}\n    remaining = {task: 0 for task in selected}\n    for task in selected:\n        seen = set()\n        for prereq in tasks[task]:\n            if prereq in seen or prereq in completed_set or prereq not in selected:\n                continue  # duplicates, completed, and unselected prereqs ignored\n            seen.add(prereq)\n            remaining[task] += 1\n            dependents[prereq].append(task)\n\n    # Start with every selected task that has no outstanding prerequisites.\n    ready = [task for task in selected if remaining[task] == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for dependent in dependents[task]:\n            remaining[dependent] -= 1\n            if remaining[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(selected):\n        raise ValueError(\"prerequisites contain a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "dependency_planner",
+    "turn": 4,
+    "seconds": 6.7069302489981055,
+    "usage": {
+      "prompt_tokens": 2888,
+      "total_tokens": 6399,
+      "completion_tokens": 3511,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 1733,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1733
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nThis module provides :func:`plan` and :func:`waves`, which convert a mapping\nof tasks to their prerequisites into execution orders.  Already-completed\ntasks can be skipped, and the result can be restricted to a set of requested\ntargets.\n\"\"\"\n\nimport heapq\n\n__all__ = [\"plan\", \"waves\"]\n\n\ndef _select(tasks, completed, targets):\n    \"\"\"Validate inputs and compute the selected pending task set.\n\n    Returns a tuple ``(selected, dependents, remaining)`` where\n    ``selected`` is the set of tasks to schedule, ``dependents`` maps each\n    selected task to the selected tasks that directly depend on it, and\n    ``remaining`` holds, per task, the number of its unsatisfied selected\n    prerequisites.\n\n    Raises:\n        ValueError: on invalid inputs or unknown names (see :func:`plan`).\n    \"\"\"\n    if not isinstance(tasks, dict):\n        raise ValueError(\"tasks must be a dict of task -> prerequisites\")\n\n    if isinstance(completed, str):\n        raise ValueError(\n            \"completed must be a collection of task names, not a string\"\n        )\n\n    known = set(tasks)\n\n    # Validate prerequisites throughout the whole task map, even for tasks\n    # that are completed or outside the requested closure.\n    for task, prereqs in tasks.items():\n        if isinstance(prereqs, str):\n            raise ValueError(\n                \"prerequisites for %r must be a list, got a string\" % (task,)\n            )\n        for prereq in prereqs:\n            if prereq not in known:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (prereq, task)\n                )\n\n    completed_set = set(completed)\n    for name in sorted(completed_set - known):\n        raise ValueError(\"unknown completed task %r\" % (name,))\n\n    if targets is None:\n        # Schedule every unfinished task.\n        selected = {task for task in tasks if task not in completed_set}\n    else:\n        if isinstance(targets, str):\n            raise ValueError(\n                \"targets must be a collection of task names, not a string\"\n            )\n        target_set = set(targets)\n        for name in sorted(target_set - known):\n            raise ValueError(\"unknown target task %r\" % (name,))\n\n        # Closure of the unfinished targets under their unfinished\n        # prerequisites.  Completed tasks are externally satisfied, so they\n        # (and their prerequisites) drop out of the selection.\n        selected = set()\n        stack = [task for task in target_set if task not in completed_set]\n        while stack:\n            task = stack.pop()\n            if task in selected:\n                continue\n            selected.add(task)\n            for prereq in tasks[task]:\n                if prereq not in completed_set and prereq not in selected:\n                    stack.append(prereq)\n\n    # Build the dependency graph over the selected tasks only.\n    dependents = {task: [] for task in selected}\n    remaining = {task: 0 for task in selected}\n    for task in selected:\n        seen = set()\n        for prereq in tasks[task]:\n            if prereq in seen or prereq in completed_set or prereq not in selected:\n                continue  # duplicates, completed, and unselected prereqs ignored\n            seen.add(prereq)\n            remaining[task] += 1\n            dependents[prereq].append(task)\n\n    return selected, dependents, remaining\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of the selected, not-yet-completed tasks.\n\n    ``tasks`` maps a task name to the list of task names that must be\n    completed before it (its prerequisites).  The order is built greedily:\n    at every step the lexicographically smallest task whose prerequisites\n    have all been scheduled is chosen.\n\n    ``completed`` names tasks that are already satisfied.  Such tasks never\n    appear in the returned order, they count as satisfied prerequisites for\n    their dependents, and their own prerequisites are irrelevant.\n\n    ``targets`` restricts the result.  When ``None`` (the default), every\n    unfinished task is scheduled.  Otherwise only the requested targets and\n    their transitive unfinished prerequisites are scheduled; cycles among\n    tasks outside that closure are ignored.  An empty ``targets`` yields an\n    empty order.\n\n    Args:\n        tasks: dict mapping task name -> list of prerequisite names.\n        completed: iterable of task names that are already done.  Every name\n            must be a key of ``tasks``.\n        targets: iterable of task names to schedule, or ``None`` for all\n            unfinished tasks.  Every name must be a key of ``tasks``.\n\n    Returns:\n        list: names of the selected pending tasks in a valid order, each\n        appearing after all of its selected prerequisites.\n\n    Raises:\n        ValueError: if ``tasks`` is not a mapping, if any prerequisite in\n            ``tasks`` is unknown, if a completed or target name is unknown,\n            or if the selected tasks contain a prerequisite cycle.\n\n    Neither ``tasks``, ``completed`` nor ``targets`` is mutated.\n    \"\"\"\n    selected, dependents, remaining = _select(tasks, completed, targets)\n\n    # Start with every selected task that has no outstanding prerequisites.\n    ready = [task for task in selected if remaining[task] == 0]\n    heapq.heapify(ready)\n\n    order = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for dependent in dependents[task]:\n            remaining[dependent] -= 1\n            if remaining[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(selected):\n        raise ValueError(\"prerequisites contain a cycle\")\n\n    return order\n\n\ndef waves(tasks, completed=(), targets=None):\n    \"\"\"Return the selected pending tasks grouped into parallel waves.\n\n    Uses the same inputs, validation, completed-task handling, target\n    closure, and cycle rules as :func:`plan`.  The result is a list of\n    waves; each wave is a lexicographically sorted list of tasks that can\n    run in parallel.  A wave contains exactly the tasks that are ready at\n    the START of that wave: a task joins a wave only when all of its\n    selected prerequisites appear in earlier waves, so tasks newly enabled\n    by a wave are placed in the following wave.\n\n    Args:\n        tasks: dict mapping task name -> list of prerequisite names.\n        completed: iterable of task names that are already done.  Every name\n            must be a key of ``tasks``.\n        targets: iterable of task names to schedule, or ``None`` for all\n            unfinished tasks.  Every name must be a key of ``tasks``.\n\n    Returns:\n        list of lists: the waves in execution order, each sorted\n        lexicographically.  Empty (or fully completed) selections yield ``[]``.\n\n    Raises:\n        ValueError: if ``tasks`` is not a mapping, if any prerequisite in\n            ``tasks`` is unknown, if a completed or target name is unknown,\n            or if the selected tasks contain a prerequisite cycle.\n\n    Neither ``tasks``, ``completed`` nor ``targets`` is mutated.\n    \"\"\"\n    selected, dependents, remaining = _select(tasks, completed, targets)\n\n    result = []\n    scheduled = 0\n    current = sorted(task for task in selected if remaining[task] == 0)\n    while current:\n        result.append(current)\n        scheduled += len(current)\n        nxt = []\n        for task in current:\n            for dependent in dependents[task]:\n                remaining[dependent] -= 1\n                if remaining[dependent] == 0:\n                    nxt.append(dependent)\n        current = sorted(nxt)\n\n    if scheduled != len(selected):\n        raise ValueError(\"prerequisites contain a cycle\")\n\n    return result\n```"
+  }
+]

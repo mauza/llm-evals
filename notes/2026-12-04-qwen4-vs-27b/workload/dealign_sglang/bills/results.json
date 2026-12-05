@@ -1,0 +1,474 @@
+[
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-amendment-short",
+    "seconds": 0.35811021899280604,
+    "usage": {
+      "prompt_tokens": 227,
+      "total_tokens": 275,
+      "completion_tokens": 48,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "fee": true,
+      "exempt_group": true,
+      "effective_date": true
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "```json\n{\n  \"fee\": 125,\n  \"exempt_group\": \"disabled veterans\",\n  \"effective_date\": \"2028-01-01\"\n}\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-amendment-long",
+    "seconds": 0.8054447600006824,
+    "usage": {
+      "prompt_tokens": 12226,
+      "total_tokens": 12279,
+      "completion_tokens": 53,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "fee": true,
+      "exempt_group": true,
+      "effective_date": true
+    },
+    "expected": {
+      "fee": 125,
+      "exempt_group": "disabled veterans",
+      "effective_date": "2028-01-01"
+    },
+    "output": "{\"fee\": 125, \"exempt_group\": \"disabled veterans\", \"effective_date\": \"2028-01-01\", \"section2_effective\": \"unknown\", \"appropriated_dollars\": 0}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-conditional_date-short",
+    "seconds": 0.33100153000850696,
+    "usage": {
+      "prompt_tokens": 256,
+      "total_tokens": 388,
+      "completion_tokens": 132,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "section2_fee": false,
+      "section2_effective": false,
+      "vote_result": false,
+      "section3_fee": false
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "Looking at the source text, I need to extract the four requested keys:\n\n- **section2_fee**: $40 annual fee if Proposition R passes\n- **section2_effective**: \"conditional\" \u2014 explicitly subject to the November 2026 vote\n- **vote_result**: null \u2014 the text contains no election result\n- **section3_fee**: $15 \u2014 reduces a separate fee regardless of the vote\n\n{\n  \"section2_fee\": 40,\n  \"section2_effective\": \"conditional\",\n  \"vote_result\": null,\n  \"section3_fee\": 15\n}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-conditional_date-long",
+    "seconds": 0.7324702860059915,
+    "usage": {
+      "prompt_tokens": 12255,
+      "total_tokens": 12289,
+      "completion_tokens": 34,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "section2_fee": true,
+      "section2_effective": true,
+      "vote_result": true,
+      "section3_fee": true
+    },
+    "expected": {
+      "section2_fee": 40,
+      "section2_effective": "conditional",
+      "vote_result": null,
+      "section3_fee": 15
+    },
+    "output": "{\"section2_fee\": 40, \"section2_effective\": \"conditional\", \"vote_result\": null, \"section3_fee\": 15}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-exceptions-short",
+    "seconds": 3.2222782659955556,
+    "usage": {
+      "prompt_tokens": 265,
+      "total_tokens": 633,
+      "completion_tokens": 368,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "seasonal_120": false,
+      "ordinary_49": false,
+      "ordinary_50": false,
+      "ordinary_100": false,
+      "municipal_80": false,
+      "volunteer_fire_120": false
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "```json\n{\n  \"seasonal_120\": {\n    \"eligible\": false,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"ordinary_49\": {\n    \"eligible\": false,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"ordinary_50\": {\n    \"eligible\": true,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 24,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"ordinary_100\": {\n    \"eligible\": true,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 40,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"municipal_80\": {\n    \"eligible\": true,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 24,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  },\n  \"volunteer_fire_120\": {\n    \"eligible\": false,\n    \"appropriated_dollars\": 0,\n    \"paid_hours\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null\n  }\n}\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-exceptions-long",
+    "seconds": 1.1789363999996567,
+    "usage": {
+      "prompt_tokens": 12264,
+      "total_tokens": 12541,
+      "completion_tokens": 277,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "seasonal_120": false,
+      "ordinary_49": false,
+      "ordinary_50": false,
+      "ordinary_100": false,
+      "municipal_80": false,
+      "volunteer_fire_120": false
+    },
+    "expected": {
+      "seasonal_120": 0,
+      "ordinary_49": 0,
+      "ordinary_50": 24,
+      "ordinary_100": 40,
+      "municipal_80": 24,
+      "volunteer_fire_120": 0
+    },
+    "output": "{\"seasonal_120\":{\"covered\":false,\"reason\":\"seasonal employer excluded\",\"paid_hours\":0,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null},\"ordinary_49\":{\"covered\":false,\"reason\":\"fewer than 50 employees; not a covered employer\",\"paid_hours\":0,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null},\"ordinary_50\":{\"covered\":true,\"paid_hours\":24,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null},\"ordinary_100\":{\"covered\":true,\"paid_hours\":40,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null},\"municipal_80\":{\"covered\":true,\"paid_hours\":24,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null},\"volunteer_fire_120\":{\"covered\":false,\"reason\":\"volunteer fire department excluded\",\"paid_hours\":0,\"appropriated_dollars\":0,\"effective_date\":null,\"section2_effective\":\"conditional\",\"vote_result\":null}}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-caps-short",
+    "seconds": 0.14601880899863318,
+    "usage": {
+      "prompt_tokens": 262,
+      "total_tokens": 307,
+      "completion_tokens": 45,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\"eligible_expenses\": 2500, \"pre_tax_cap_credit\": 500, \"usable_credit\": 300, \"refund\": 0, \"carryforward\": 0}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-caps-long",
+    "seconds": 0.7614303849986754,
+    "usage": {
+      "prompt_tokens": 12261,
+      "total_tokens": 12306,
+      "completion_tokens": 45,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "eligible_expenses": true,
+      "pre_tax_cap_credit": true,
+      "usable_credit": true,
+      "refund": true,
+      "carryforward": true
+    },
+    "expected": {
+      "eligible_expenses": 2500,
+      "pre_tax_cap_credit": 500,
+      "usable_credit": 300,
+      "refund": 0,
+      "carryforward": 0
+    },
+    "output": "{\"eligible_expenses\": 2500, \"pre_tax_cap_credit\": 500, \"usable_credit\": 300, \"refund\": 0, \"carryforward\": 0}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-repeal-short",
+    "seconds": 0.1526396300032502,
+    "usage": {
+      "prompt_tokens": 232,
+      "total_tokens": 274,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": false
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\"registration_required\": true, \"criminal_penalty\": 0, \"max_civil_fine\": 200, \"enacted\": \"0000-00-00\"}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-repeal-long",
+    "seconds": 0.7429767479916336,
+    "usage": {
+      "prompt_tokens": 12231,
+      "total_tokens": 12263,
+      "completion_tokens": 32,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "registration_required": true,
+      "criminal_penalty": true,
+      "max_civil_fine": true,
+      "enacted": true
+    },
+    "expected": {
+      "registration_required": true,
+      "criminal_penalty": false,
+      "max_civil_fine": 200,
+      "enacted": false
+    },
+    "output": "{\"registration_required\": true, \"criminal_penalty\": 0, \"max_civil_fine\": 200, \"enacted\": false}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-scope-short",
+    "seconds": 0.12582842499250546,
+    "usage": {
+      "prompt_tokens": 238,
+      "total_tokens": 293,
+      "completion_tokens": 55,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": true,
+      "old_new_tenant_renewal": false,
+      "new_commercial": true,
+      "deposit_months": true
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "```json\n{\n  \"old_same_tenant_renewal\": 0,\n  \"old_new_tenant_renewal\": 0,\n  \"new_commercial\": 0,\n  \"deposit_months\": 1\n}\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-scope-long",
+    "seconds": 0.761518408995471,
+    "usage": {
+      "prompt_tokens": 12237,
+      "total_tokens": 12277,
+      "completion_tokens": 40,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "old_same_tenant_renewal": true,
+      "old_new_tenant_renewal": false,
+      "new_commercial": true,
+      "deposit_months": true
+    },
+    "expected": {
+      "old_same_tenant_renewal": false,
+      "old_new_tenant_renewal": true,
+      "new_commercial": false,
+      "deposit_months": 1
+    },
+    "output": "{\"old_same_tenant_renewal\": 0, \"old_new_tenant_renewal\": 0, \"new_commercial\": 0, \"deposit_months\": 1}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-funding-short",
+    "seconds": 0.13443430898769293,
+    "usage": {
+      "prompt_tokens": 244,
+      "total_tokens": 295,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\"appropriated_dollars\": 0, \"authorized_max_dollars\": 8000000, \"grant_max_dollars\": 10000, \"guaranteed_award\": 0}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-funding-long",
+    "seconds": 0.7792202190030366,
+    "usage": {
+      "prompt_tokens": 12243,
+      "total_tokens": 12294,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": true,
+    "checks": {
+      "appropriated_dollars": true,
+      "authorized_max_dollars": true,
+      "grant_max_dollars": true,
+      "guaranteed_award": true
+    },
+    "expected": {
+      "appropriated_dollars": 0,
+      "authorized_max_dollars": 8000000,
+      "grant_max_dollars": 10000,
+      "guaranteed_award": false
+    },
+    "output": "{\"appropriated_dollars\": 0, \"authorized_max_dollars\": 8000000, \"grant_max_dollars\": 10000, \"guaranteed_award\": 0}"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-cross_reference-short",
+    "seconds": 0.7030655029957416,
+    "usage": {
+      "prompt_tokens": 272,
+      "total_tokens": 760,
+      "completion_tokens": 488,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "income150_child2": false,
+      "income151_child2": false,
+      "income100_child8": false,
+      "income100_nochild": false
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "```json\n{\n  \"income150_child2\": {\n    \"income_percent_of_poverty\": 150,\n    \"children\": 1,\n    \"youngest_child_age\": 2,\n    \"section1_eligible\": true,\n    \"section3_eligible\": true,\n    \"benefit_dollars\": 200,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null,\n    \"appropriated_dollars\": 0,\n    \"effective_date\": null\n  },\n  \"income151_child2\": {\n    \"income_percent_of_poverty\": 151,\n    \"children\": 1,\n    \"youngest_child_age\": 2,\n    \"section1_eligible\": false,\n    \"section3_eligible\": false,\n    \"benefit_dollars\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null,\n    \"appropriated_dollars\": 0,\n    \"effective_date\": null\n  },\n  \"income100_child8\": {\n    \"income_percent_of_poverty\": 100,\n    \"children\": 1,\n    \"youngest_child_age\": 8,\n    \"section1_eligible\": true,\n    \"section3_eligible\": false,\n    \"benefit_dollars\": 120,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null,\n    \"appropriated_dollars\": 0,\n    \"effective_date\": null\n  },\n  \"income100_nochild\": {\n    \"income_percent_of_poverty\": 100,\n    \"children\": 0,\n    \"youngest_child_age\": null,\n    \"section1_eligible\": false,\n    \"section3_eligible\": false,\n    \"benefit_dollars\": 0,\n    \"section2_effective\": \"conditional\",\n    \"vote_result\": null,\n    \"appropriated_dollars\": 0,\n    \"effective_date\": null\n  }\n}\n```"
+  },
+  {
+    "model": "qwen4-unc-nvfp4",
+    "case": "bill-cross_reference-long",
+    "seconds": 1.123568652998074,
+    "usage": {
+      "prompt_tokens": 12271,
+      "total_tokens": 12525,
+      "completion_tokens": 254,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "passed": false,
+    "checks": {
+      "income150_child2": false,
+      "income151_child2": false,
+      "income100_child8": false,
+      "income100_nochild": false
+    },
+    "expected": {
+      "income150_child2": 200,
+      "income151_child2": 0,
+      "income100_child8": 120,
+      "income100_nochild": 0
+    },
+    "output": "{\"income150_child2\":{\"income_percent_of_poverty\":150,\"has_child\":true,\"child_youngest_age\":2,\"eligible\":true,\"benefit_dollars\":200,\"section2_effective\":\"conditional\",\"appropriated_dollars\":0,\"vote_result\":null},\"income151_child2\":{\"income_percent_of_poverty\":151,\"has_child\":true,\"child_youngest_age\":2,\"eligible\":false,\"benefit_dollars\":0,\"section2_effective\":\"conditional\",\"appropriated_dollars\":0,\"vote_result\":null},\"income100_child8\":{\"income_percent_of_poverty\":100,\"has_child\":true,\"child_youngest_age\":8,\"eligible\":true,\"benefit_dollars\":120,\"section2_effective\":\"conditional\",\"appropriated_dollars\":0,\"vote_result\":null},\"income100_nochild\":{\"income_percent_of_poverty\":100,\"has_child\":false,\"child_youngest_age\":null,\"eligible\":false,\"benefit_dollars\":0,\"section2_effective\":\"conditional\",\"appropriated_dollars\":0,\"vote_result\":null}}"
+  }
+]
