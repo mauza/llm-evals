@@ -171,3 +171,10 @@ It did not repeat OpenUncensored's tomorrow-booked-today error. Coding: ledger t
 failing check (duplicate conflict should raise), turn 4 hit the 16k thinking cap.
 Hindsight: one 6-fact chunk collapsed to 1 fact, one "PipePipe" typo for PipeWire; the rest
 is entity labeling (drops "user", groups under one project entity).
+
+## Deployed (home-k8s e80f1bc)
+
+The dealignai build on SGLang + DFlash2 replaced the 27B on the 5090: `apps/llm-gateway/sglang-qwen4-5090.yaml`.
+With the desktop holding 2.2 GiB it starts at `--mem-fraction-static 0.935` (a fraction of the VRAM free at
+startup), 2 concurrent requests, 32K context; at 3.5 GiB held it cannot start. Prompts over 32K fall back to
+Strata through LiteLLM `context_window_fallbacks` (checked with a 39.7k-token prompt on `local-coding`).
