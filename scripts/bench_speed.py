@@ -61,6 +61,8 @@ def prompt(n_words):
 
 
 def summarize(name, vals, unit):
+    if not vals:
+        return f"{name}: no successful runs"
     return f"{name}: median {statistics.median(vals):.1f} {unit}, range {min(vals):.1f}-{max(vals):.1f} (n={len(vals)})"
 
 
