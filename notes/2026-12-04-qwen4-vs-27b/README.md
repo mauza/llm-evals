@@ -178,3 +178,13 @@ The dealignai build on SGLang + DFlash2 replaced the 27B on the 5090: `apps/llm-
 With the desktop holding 2.2 GiB it starts at `--mem-fraction-static 0.935` (a fraction of the VRAM free at
 startup), 2 concurrent requests, 32K context; at 3.5 GiB held it cannot start. Prompts over 32K fall back to
 Strata through LiteLLM `context_window_fallbacks` (checked with a 39.7k-token prompt on `local-coding`).
+
+## Correction: 0.935 OOMs on long prompts (home-k8s a11c959)
+
+With the desktop holding ~1 GiB, 0.935 gives an 84k-token KV pool but leaves ~0.4 GiB free while
+serving, and a 10k-token prompt OOMed in the PLE embedding (`_add_ple_embedding`) and killed the
+scheduler; one 10k prompt passed, the next crashed. Prefill needs ~0.45 GiB over idle, flat from
+10k to 47k tokens. 0.92 gives a 54k pool and passed a 47k needle at 10% and 90% depth, 2x24k
+concurrent and a 47k prompt beside short requests, so production now runs `--context-length 49152
+--mem-fraction-static 0.92`. KV costs ~14 KB/token (fp8 target + bf16 draft), about 70k tokens per
+GiB, so every GiB the desktop gives back is context; the desktop now renders on the iGPU.
