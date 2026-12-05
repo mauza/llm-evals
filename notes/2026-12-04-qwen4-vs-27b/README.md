@@ -188,3 +188,23 @@ scheduler; one 10k prompt passed, the next crashed. Prefill needs ~0.45 GiB over
 concurrent and a 47k prompt beside short requests, so production now runs `--context-length 49152
 --mem-fraction-static 0.92`. KV costs ~14 KB/token (fp8 target + bf16 draft), about 70k tokens per
 GiB, so every GiB the desktop gives back is context; the desktop now renders on the iGPU.
+
+## 256K context without DFlash2 (home-k8s e601230, fd0ef50)
+
+Paged experts (`--enable-paged-experts`) would move experts to host RAM, but in this build it needs
+the Marlin W4A16 MoE runner and allows only the built-in NEXTN draft, not DFlash2, and it pins all
+~18 GB of experts in host RAM. Dropping DFlash2 instead freed enough VRAM with no offload: the draft
+weights (1.1 GiB) and its bf16 draft KV go, and KV falls to ~9.6 KB/token (fp8; only 10 of 40
+layers are full attention), about 105k tokens per GiB.
+
+The linear-attention state cache sets concurrency. Each request holds 5 state slots (radix
+`extra_buffer`), ~34 MB each, about 3.3k tokens of KV pool per slot. Auto-sizing took 46 slots and
+left a 167k pool; `--max-mamba-cache-size 8` gave 285k but silently capped
+`max_running_requests` at 1 (logged as "capped ... by the mamba state cache"). Production runs 15
+slots: 3 requests, 263,808-token pool, `--context-length 262144`, mem 0.92.
+
+Through the gateway: needles at 220k tokens pass at 10% and 90% depth (16 s / 13 s), 2x99k
+concurrent both pass in 11 s, and a 198k prompt passes in 14 s. A short request sent during that
+prefill waited for it (14 s); the following ones took 0.1 s. Local measurements without spec: decode
+~188 tok/s on code and 185 on prose (DFlash2: 604 and 208), 175 tok/s at 198k context, prefill
+~18k tok/s, peak 31.8 of 32.6 GB.
