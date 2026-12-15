@@ -239,3 +239,33 @@ the Service names go in `server.allowed-host` (home-k8s ccd1403).
 MacBook Pro M3 Max 64 GB, Splash: abliterated OpenUncensored Q4_K_M on 1.7.6 decoded 79.3
 (8 streams 188, prefill 1.34k); stock `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` on 1.8.2 decodes 82.2
 (190, 1.36k). Story text gives DFlash2 little to accept; the M3 Max is bandwidth-bound.
+
+## A/B: old production vs new production (2026-12-14)
+
+`ab_sglang_vs_basalt.sh`: one server at a time on the 5090 (k8s Deployment scaled to 0),
+blocks alternating SGLang, Basalt x3, each block 2x `bench_speed.py` + 2x `bench_code_long.py`.
+A = SGLang `lmsysorg/sglang:qwen4` + dealignai uncensored NVFP4, exact flags from home-k8s
+bf55fdf^ (128K, max-running 3, no spec). B = Basalt 0.7.3 + stock pack, production
+`basalt_config.json` (256K, 8 slots, DFlash2, ple-io direct). Thinking off on both
+(`chat_template_kwargs`). tok/s, median of 6 (range):
+
+| | old (SGLang) | new (Basalt) | |
+|---|---|---|---|
+| decode, 1 stream (story) | 183.5 (181-186) | 394.5 (388-411) | 2.1x |
+| code decode, greedy, 1024 tok | 185.7 (184-188) | 822.9 (772-976) | 4.4x |
+| aggregate, 8 streams | 408.7 (377-415) | 1286.9 (1259-1319) | 3.1x |
+| prefill, 13k prompt | 17.4k (1.7k-18.4k) | 38.5k (36.4k-39.4k) | 2.2x |
+| decode after 13k context | 179.3 (179-182) | 379.4 (182-399) | 2.1x |
+| 82.5k-token prompt: prefill | 17.6k (7.8k-18.3k) | 35.0k (34.9k-35.0k) | 2.0x |
+| 82.5k-token prompt: time to answer | 4.7 s (4.5-10.6) | 2.4 s (2.4-2.4) | |
+
+0 errors either side; all 12 long-context needles answered correctly; every code run hit 1024
+tokens (a production sample read back as coherent code, cut at the cap). The SGLang low ends
+(1.7k, 7.8k prefill) are the first requests after its first start (kernel JIT; the compile cache
+then persisted). Basalt's decode-after-context had two low runs (253, 182) in round 2, not
+explained (story text at temp 0.7 varies draft acceptance; the GPU was otherwise idle). The 8-stream
+gap is mostly old production's 3-request cap: uncapped SGLang measured 1089 on 2026-12-05.
+Not profiled: SGLang's 183 and Basalt's no-draft 313 (its docs) both sit well under the
+5090's bandwidth bound for ~3.8B active params, so the gap is engine overhead plus drafting.
+Also differs: the quant (dealignai GPTQ-NVFP4 experts + BF16 rest vs Basalt NVFP4 + int8 dense).
+GPU memory in use: 29.9 GB (SGLang) vs 25.4 GB (Basalt).
