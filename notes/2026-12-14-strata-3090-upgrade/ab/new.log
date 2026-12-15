@@ -1,0 +1,30 @@
+2026-12-15T05:12:02Z
+docker.mau.guru/library/strata@sha256:bc5e41a15440411cde9613e68b5c1ffa5258787b69957b7090de48e52f040360
+model=qwen3.8-flash-next-iq3_s base_url=http://127.0.0.1:38821/v1
+decode, 1 stream      : median 93.8 tok/s, range 90.6-97.0 (n=2)
+aggregate, 8 streams  : median 86.7 tok/s, range 86.1-87.3 (n=2)
+prefill (~16k prompt) : median 2308.8 tok/s, range 1951.2-2666.4 (n=2)
+decode after 16k ctx  : median 92.0 tok/s, range 86.4-97.5 (n=2)
+long prompt tokens: [13260]  errors: 0 []
+model=qwen3.8-flash-next-iq3_s base_url=http://127.0.0.1:38821/v1
+code decode, 1 stream  tok/s: median 114.0, range 110.6-117.5 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 2764.7, range 2758.8-2770.6 (n=2)  prompt tokens [82561]
+long time to answer        s: median 29.9, range 29.8-29.9 (n=2)
+errors: 0 []
+23456 MiB, 297.05 W, 1875 MHz, 83
+Mem:           62360       56582         810        2814        8486        5777
+2026-12-15T05:29:59Z
+docker.mau.guru/library/strata@sha256:bc5e41a15440411cde9613e68b5c1ffa5258787b69957b7090de48e52f040360
+model=qwen3.8-flash-next-iq3_s base_url=http://127.0.0.1:36363/v1
+decode, 1 stream      : median 88.1 tok/s, range 88.0-88.2 (n=2)
+aggregate, 8 streams  : median 82.7 tok/s, range 81.7-83.7 (n=2)
+prefill (~16k prompt) : median 2661.7 tok/s, range 2650.4-2673.0 (n=2)
+decode after 16k ctx  : median 93.3 tok/s, range 88.9-97.8 (n=2)
+long prompt tokens: [13263]  errors: 0 []
+model=qwen3.8-flash-next-iq3_s base_url=http://127.0.0.1:36363/v1
+code decode, 1 stream  tok/s: median 112.2, range 108.5-115.9 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 2666.6, range 2576.5-2756.7 (n=2)  prompt tokens [82561]
+long time to answer        s: median 31.0, range 29.9-32.0 (n=2)
+errors: 0 []
+23456 MiB, 254.89 W, 1845 MHz, 84
+Mem:           62360       57134         440        2814        8306        5225
