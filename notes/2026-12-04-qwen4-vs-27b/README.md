@@ -208,3 +208,34 @@ concurrent both pass in 11 s, and a 198k prompt passes in 14 s. A short request 
 prefill waited for it (14 s); the following ones took 0.1 s. Local measurements without spec: decode
 ~188 tok/s on code and 185 on prose (DFlash2: 604 and 208), 175 tok/s at 198k context, prefill
 ~18k tok/s, peak 31.8 of 32.6 GB.
+
+## Follow-up: Basalt with the stock model (2026-12-14, home-k8s bf55fdf)
+
+Switched to stock Qwen4 for speed. Basalt 0.7.3 (Blackwell-only fork of Strata) with
+`jesdga/Qwen4-35B-A3B-Basalt` `Qwen4-35B-A3B-NVFP4.basalt` (rev fde27ca, sha256 09bc931b...;
+NVFP4 experts, DFlash2 + MTP drafters, vision and n-gram table in one 34.4 GB file).
+Config: `--kv int8 --max-context 262144 --max-running 8`, DFlash2 (default), vram reserve 3 GiB.
+
+`bench_speed.py` (story, thinking off), tok/s median:
+
+| | SGLang prod (no spec) | Basalt, ple-io ram | Basalt, ple-io direct | Basalt in k8s (direct) |
+|---|---|---|---|---|
+| decode, 1 stream | 185 | 404 | 397 | 400 |
+| aggregate, 8 streams | 1089 | 1324 | 1283 | 1300 |
+| prefill, 13k prompt | 18.6k | 39.3k | 38.6k | 38.9k |
+| decode after 13k ctx | 175 (at 198k) | 384 | 384 | 393 |
+
+`ple-io direct` reads the n-gram table from NVMe: RSS 24.4 vs 34.6 GiB for ~2% speed, so
+production uses it. Load takes ~12 s. VRAM 23.4 GiB in use with the desktop, 9 GiB free.
+
+Quality: MMLU-Pro seeded sample, thinking off, 4096 tokens: 167/210 = 79.5%, 0 truncated, 67 s
+(`mmlu_basalt_stock_nothink.jsonl`; uncensored GGUF was 79.0%). Vision 5/5. Tool call returns
+`tool_calls`; `chat_template_kwargs.enable_thinking` true/false and `reasoning_effort`
+none/minimal/medium/high all behave.
+
+Gotcha: Basalt refuses unknown `Host` headers (DNS-rebinding check) unless an api key is set;
+the Service names go in `server.allowed-host` (home-k8s ccd1403).
+
+MacBook Pro M3 Max 64 GB, Splash: abliterated OpenUncensored Q4_K_M on 1.7.6 decoded 79.3
+(8 streams 188, prefill 1.34k); stock `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` on 1.8.2 decodes 82.2
+(190, 1.36k). Story text gives DFlash2 little to accept; the M3 Max is bandwidth-bound.
