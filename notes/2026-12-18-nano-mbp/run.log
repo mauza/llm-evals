@@ -1,0 +1,17 @@
+06:24:37 start qwen4
+06:28:10 done qwen4
+06:28:10 start mlx
+06:37:44 done mlx
+06:37:47 start q3km
+06:50:46 done q3km
+06:50:47 start iq2m
+07:03:57 done iq2m
+07:03:58 start iq2m
+07:17:07 mmlu start mlx
+08:37:54 mmlu done mlx
+08:37:56 mmlu start qwen4
+08:51:30 mmlu done qwen4
+08:51:30 mmlu start qwen4
+09:15:42 mmlu done qwen4
+09:15:42 all done
+09:15:43 restored Splash, wired limit 0

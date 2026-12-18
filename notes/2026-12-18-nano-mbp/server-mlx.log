@@ -1,0 +1,2225 @@
+[mem] MLX buffer-pool cap 4096 MB (was 62259 MB)
+Logging to /Users/mauza/.mlx-serve/logs/mlx-serve-8090.log (rotates at 32 MB)
+--model-dir scan failed (/Users/mauza/.mlx-serve/models): FileNotFound
+Discovered 0 model(s) under /Users/mauza/.mlx-serve/models:
+mlx-serve 26.12.4-botdev.7 (MLX 0.33.0)
+[args] model: /Users/mauza/nano-test/botdev/models/Mistral-5-Nano-95B-MLX-64GB
+[args] drafter: <none>
+[args] serve: 127.0.0.1:8090, ctx-size=65536, pld=on, no-vision=false, prevent-sleep=true
+[args] kv-quant: off
+[args] kv-attn-mode: auto
+Metal GPU: true
+Model: nemochonk (40 layers, 3072-dim, head_dim=256, 16h/1kv, 4-bit mxfp4 quant)
+Loading tokenizer...
+  parsed tokenizer (16 MB) in 101ms
+  loaded 262144 vocab entries in 7ms
+  loaded 532391 merges in 22ms
+Tokenizer loaded: 262144 vocab, 532391 merges, 1000 special tokens (byte-level BPE)
+Added <pad> as stop token (id=11)
+[registry] max_resident_models=1, max_resident_mem=51.8 GB
+Prefill chunk: 512 tokens (memory-sized down from 8192; --prefill-chunk overrides)
+Loading bg4-017.safetensors...
+Loading bg4-025.safetensors...
+Loading native-002.safetensors...
+Loading bg4-002.safetensors...
+Loading native-007.safetensors...
+Loading bg4-007.safetensors...
+Loading bg4-012.safetensors...
+Loading bg4-020.safetensors...
+Loading bg4-023.safetensors...
+Loading bg4-011.safetensors...
+Loading bg4-004.safetensors...
+Loading bg4-018.safetensors...
+Loading native-004.safetensors...
+Loading bg4-001.safetensors...
+Loading native-001.safetensors...
+Loading bg4-008.safetensors...
+Loading bg4-026.safetensors...
+Loading bg4-014.safetensors...
+Loading bg4-021.safetensors...
+Loading bg4-013.safetensors...
+Loading bg4-006.safetensors...
+Loading native-006.safetensors...
+Loading bg4-003.safetensors...
+Loading native-003.safetensors...
+Loading bg4-024.safetensors...
+Loading bg4-016.safetensors...
+Loading bg4-015.safetensors...
+Loading bg4-009.safetensors...
+Loading bg4-027.safetensors...
+Loading native-000.safetensors...
+Loading bg4-000.safetensors...
+Loading bg4-019.safetensors...
+Loading native-005.safetensors...
+Loading bg4-005.safetensors...
+Loading bg4-010.safetensors...
+Loading bg4-022.safetensors...
+Loaded 1533 weights from 36 file(s)
+[plugin] nemochonk serves nemochonk (40 layers)
+Prefill chunk: 512 tokens (memory-sized down from 8192; --prefill-chunk overrides)
+Context size of Mistral-5-Nano-95B-MLX-64GB: 65536 tokens (launch_flag; model max 1048576; memory 90112) [epoch 0]
+[suppress] suppress_cjk ready: 23697 CJK tokens of 262144
+[wired] mode=max limit=47198 MB, wired 3740 of 3740 MB tracked
+[mtp] draft rerank: coarse 3-bit/gs64 head built (262144 rows); greedy drafts re-rank through the trunk head
+MTP head ready (depth=3, profile=generic).
+Warmup complete (5661 ms).
+Model ready (loaded on inference thread).
+Hot prefix cache: ENABLED (capacity=32, mem-cap=2048.0 MB) [hybrid: SSM checkpoints]
+  ssm-checkpoint-stride=256 tokens, max=16/entry
+Concurrency: --max-concurrent=4, batched decode on
+Request timeout: 300s
+Reasoning budget: unlimited
+PLD speculative decoding: ENABLED (draft_len=5, key_len=3; default for new requests)
+
+Server listening on http://127.0.0.1:8090
+  GET  /
+  GET  /health
+  GET  /props
+  GET  /v1/models
+  POST /v1/chat/completions
+  POST /v1/completions
+  POST /v1/embeddings
+  POST /v1/decisions, /v1/systemone (Laya, Kev, D1, Clef)
+  POST /v1/messages (Anthropic)
+  POST /v1/responses (OpenAI Responses)
+  POST /v1/responses/compact
+  GET  /v1/responses/{id}
+  DEL  /v1/responses/{id}
+  POST /tokenize
+  POST /detokenize
+
+RSS: 33.8G  Mem: 71%  CPU: 4%  GPU: 84%
+  pld=enabled (draft_len=5, key_len=3)
+  pld=enabled (draft_len=5, key_len=3)
+  pld=enabled (draft_len=5, key_len=3)
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=976b, tools=0b, tool_msgs=0) 
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=473b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1142b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=2939b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=122 tokens, max_gen=8192, ctx=65536
+[admission] needed=1181 MB available=12354 MB reclaimable=0 MB width=512 verdict=admit
+  prompt=266 tokens, max_gen=8192, ctx=65536
+  prompt=819 tokens, max_gen=8192, ctx=65536
+  prompt=230 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.017 (threshold=0.010)
+  spec-gate: ngram-score=0.255 (threshold=0.010)
+  spec-gate: ngram-score=0.195 (threshold=0.010)
+  spec-gate: ngram-score=0.057 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+[mtp] draft rerank engaged (3-bit coarse -> top-32 -> trunk re-score)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+[batched] gdn batched decode engaged (slots=3)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 375 (230 prompt + 145 generated)
+  [hot-cache] resident=59.50 / 2048.00 MB (1/32 entries)
+  <- 230+145 tokens (14584ms) [prefill: 248.3 tok/s, decode: 14.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=890b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=245 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.169 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [spec-stats] mode=mtp attempts=1 accepts=1 avg_per_round=1.00 per_draft_pct=100.0% depth=3 drafted=1 ext_rounds=0 partial_rounds=0 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=53.01 two_ms_tok=0.00 one_ms_tok=0.00 verdict_round=0 trials=0 width_trials=0 table=<2k: table_drops=t0/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  [hot-cache] decode-end checkpoint at 393 (122 prompt + 271 generated)
+  [hot-cache] resident=119.00 / 2048.00 MB (2/32 entries)
+  <- 122+271 tokens (23966ms) [prefill: 248.5 tok/s, decode: 14.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1143b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=260 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.029 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [spec-stats] mode=mtp attempts=2 accepts=1 avg_per_round=0.50 per_draft_pct=50.0% depth=3 drafted=2 ext_rounds=0 partial_rounds=1 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=307.89 two_ms_tok=0.00 one_ms_tok=0.00 verdict_round=0 trials=0 width_trials=0 table=<2k: table_drops=t0/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  [hot-cache] decode-end checkpoint at 632 (266 prompt + 366 generated)
+  [hot-cache] resident=181.31 / 2048.00 MB (3/32 entries)
+  <- 266+366 tokens (31249ms) [prefill: 302.7 tok/s, decode: 14.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=702b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=169 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.110 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 451 (260 prompt + 191 generated)
+  [hot-cache] resident=241.13 / 2048.00 MB (4/32 entries)
+  <- 260+191 tokens (14576ms) [prefill: 298.6 tok/s, decode: 14.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=423b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=135 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.008 (threshold=0.010)
+  pld=disabled (ngram-score=0.008 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 710 (245 prompt + 465 generated)
+  [hot-cache] resident=303.13 / 2048.00 MB (5/32 entries)
+  <- 245+465 tokens (34631ms) [prefill: 282.2 tok/s, decode: 14.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1024b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=224 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.038 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 368 (135 prompt + 233 generated)
+  [hot-cache] resident=362.63 / 2048.00 MB (6/32 entries)
+  <- 135+233 tokens (17053ms) [prefill: 208.3 tok/s, decode: 15.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1165b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=247 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.014 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 344 (224 prompt + 120 generated)
+  [hot-cache] resident=422.13 / 2048.00 MB (7/32 entries)
+  <- 224+120 tokens (9600ms) [prefill: 269.5 tok/s, decode: 15.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=387b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=148 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.038 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 232 (148 prompt + 84 generated)
+  [hot-cache] resident=479.13 / 2048.00 MB (8/32 entries)
+  <- 148+84 tokens (6115ms) [prefill: 231.9 tok/s, decode: 15.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=997b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=273 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.140 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 411 (247 prompt + 164 generated)
+  [hot-cache] resident=538.63 / 2048.00 MB (9/32 entries)
+  <- 247+164 tokens (12934ms) [prefill: 301.5 tok/s, decode: 15.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=366b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=116 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 243 (116 prompt + 127 generated)
+  [hot-cache] resident=595.63 / 2048.00 MB (10/32 entries)
+  <- 116+127 tokens (8721ms) [prefill: 202.1 tok/s, decode: 15.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=488b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=174 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.066 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 470 (273 prompt + 197 generated)
+  [hot-cache] resident=655.44 / 2048.00 MB (11/32 entries)
+  <- 273+197 tokens (14701ms) [prefill: 323.4 tok/s, decode: 15.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1551b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=389 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.382 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 562 (389 prompt + 173 generated)
+  [hot-cache] resident=717.75 / 2048.00 MB (12/32 entries)
+  <- 389+173 tokens (11961ms) [prefill: 381.9 tok/s, decode: 15.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=407b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=155 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.058 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 243 (155 prompt + 88 generated)
+  [hot-cache] resident=774.75 / 2048.00 MB (13/32 entries)
+  <- 155+88 tokens (6227ms) [prefill: 245.1 tok/s, decode: 15.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=667b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=203 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1154 (169 prompt + 985 generated)
+  [hot-cache] resident=841.75 / 2048.00 MB (14/32 entries)
+  <- 169+985 tokens (71880ms) [prefill: 235.1 tok/s, decode: 15.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=694b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=194 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.043 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 716 (174 prompt + 542 generated)
+  [hot-cache] resident=903.75 / 2048.00 MB (15/32 entries)
+  <- 174+542 tokens (38128ms) [prefill: 251.7 tok/s, decode: 15.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=465b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=157 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.048 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 513 (203 prompt + 310 generated)
+  [hot-cache] resident=965.75 / 2048.00 MB (16/32 entries)
+  <- 203+310 tokens (21814ms) [prefill: 274.8 tok/s, decode: 15.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=903b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=224 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.141 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 485 (194 prompt + 291 generated)
+  [hot-cache] resident=1025.25 / 2048.00 MB (17/32 entries)
+  <- 194+291 tokens (20634ms) [prefill: 265.0 tok/s, decode: 15.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=836b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=263 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.020 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 398 (224 prompt + 174 generated)
+  [hot-cache] resident=1084.75 / 2048.00 MB (18/32 entries)
+  <- 224+174 tokens (12629ms) [prefill: 282.5 tok/s, decode: 15.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=475b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=184 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.025 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 408 (157 prompt + 251 generated)
+  [hot-cache] resident=1144.25 / 2048.00 MB (19/32 entries)
+  <- 157+251 tokens (18781ms) [prefill: 254.4 tok/s, decode: 15.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1076b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=413 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.132 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 369 (184 prompt + 185 generated)
+  [hot-cache] resident=1203.75 / 2048.00 MB (20/32 entries)
+  <- 184+185 tokens (13206ms) [prefill: 268.0 tok/s, decode: 16.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=825b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=339 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.195 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 674 (413 prompt + 261 generated)
+  [hot-cache] resident=1266.06 / 2048.00 MB (21/32 entries)
+  <- 413+261 tokens (18109ms) [prefill: 407.3 tok/s, decode: 16.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=634b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=151 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.063 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2881 (819 prompt + 2062 generated)
+  [hot-cache] resident=1354.00 / 2048.00 MB (22/32 entries)
+  <- 819+2062 tokens (154043ms) [prefill: 455.3 tok/s, decode: 15.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=799b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=174 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.063 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 720 (263 prompt + 457 generated)
+  [hot-cache] resident=1416.31 / 2048.00 MB (23/32 entries)
+  <- 263+457 tokens (33092ms) [prefill: 315.6 tok/s, decode: 16.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=566b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=185 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.011 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 283 (174 prompt + 109 generated)
+  [hot-cache] resident=1475.81 / 2048.00 MB (24/32 entries)
+  <- 174+109 tokens (7957ms) [prefill: 250.1 tok/s, decode: 16.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=935b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=264 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.169 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 648 (339 prompt + 309 generated)
+  [hot-cache] resident=1538.13 / 2048.00 MB (25/32 entries)
+  <- 339+309 tokens (22436ms) [prefill: 365.1 tok/s, decode: 16.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=638b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=224 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.043 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 367 (151 prompt + 216 generated)
+  [hot-cache] resident=1597.63 / 2048.00 MB (26/32 entries)
+  <- 151+216 tokens (16527ms) [prefill: 249.2 tok/s, decode: 16.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=544b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=169 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.044 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 297 (169 prompt + 128 generated)
+  [hot-cache] resident=1657.13 / 2048.00 MB (27/32 entries)
+  <- 169+128 tokens (8140ms) [prefill: 232.7 tok/s, decode: 17.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1325b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=606 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.138 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 431 (224 prompt + 207 generated)
+  [hot-cache] resident=1716.63 / 2048.00 MB (28/32 entries)
+  <- 224+207 tokens (14726ms) [prefill: 293.9 tok/s, decode: 17.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=997b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=496 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.347 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 568 (264 prompt + 304 generated)
+  [hot-cache] resident=1778.94 / 2048.00 MB (29/32 entries)
+  <- 264+304 tokens (22392ms) [prefill: 327.7 tok/s, decode: 17.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=577b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=200 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.074 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 696 (185 prompt + 511 generated)
+  [hot-cache] resident=1840.94 / 2048.00 MB (30/32 entries)
+  <- 185+511 tokens (36065ms) [prefill: 257.3 tok/s, decode: 17.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=441b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=149 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 827 (606 prompt + 221 generated)
+  [hot-cache] resident=1908.56 / 2048.00 MB (31/32 entries)
+  <- 606+221 tokens (16668ms) [prefill: 483.5 tok/s, decode: 17.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=543b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=237 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.074 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 459 (200 prompt + 259 generated)
+  [hot-cache] resident=1968.06 / 2048.00 MB (32/32 entries)
+  <- 200+259 tokens (17245ms) [prefill: 275.9 tok/s, decode: 17.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1495b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=612 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.163 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 343 (149 prompt + 194 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 375 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1968.06 / 2048.00 MB (32/32 entries)
+  <- 149+194 tokens (13947ms) [prefill: 243.8 tok/s, decode: 17.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=663b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=298 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.187 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 969 (496 prompt + 473 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 393 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1973.38 / 2048.00 MB (32/32 entries)
+  <- 496+473 tokens (32975ms) [prefill: 431.8 tok/s, decode: 17.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=897b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=199 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.027 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 804 (237 prompt + 567 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 632 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1975.56 / 2048.00 MB (32/32 entries)
+  <- 237+567 tokens (36780ms) [prefill: 326.8 tok/s, decode: 17.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=286b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=98 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.011 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1147 (612 prompt + 535 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 451 tokens, 59.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1983.38 / 2048.00 MB (32/32 entries)
+  <- 612+535 tokens (34799ms) [prefill: 463.3 tok/s, decode: 17.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1686b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=372 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.176 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 420 (98 prompt + 322 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 710 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1980.88 / 2048.00 MB (32/32 entries)
+  <- 98+322 tokens (20453ms) [prefill: 184.3 tok/s, decode: 17.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=605b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=215 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.037 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 647 (372 prompt + 275 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 368 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1983.69 / 2048.00 MB (32/32 entries)
+  <- 372+275 tokens (17875ms) [prefill: 385.6 tok/s, decode: 17.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=581b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=238 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.071 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 842 (199 prompt + 643 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 344 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1988.69 / 2048.00 MB (32/32 entries)
+  <- 199+643 tokens (41538ms) [prefill: 282.5 tok/s, decode: 17.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=918b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=348 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.107 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 708 (238 prompt + 470 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 232 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1993.69 / 2048.00 MB (32/32 entries)
+  <- 238+470 tokens (29211ms) [prefill: 305.9 tok/s, decode: 17.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=676b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=255 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.092 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 585 (255 prompt + 330 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 411 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1996.19 / 2048.00 MB (32/32 entries)
+  <- 255+330 tokens (20396ms) [prefill: 322.7 tok/s, decode: 16.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1058b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=510 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.218 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1396 (215 prompt + 1181 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 243 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2011.19 / 2048.00 MB (32/32 entries)
+  <- 215+1181 tokens (74678ms) [prefill: 296.0 tok/s, decode: 16.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=958b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=200 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.010 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 432 (200 prompt + 232 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 470 tokens, 59.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2010.88 / 2048.00 MB (32/32 entries)
+  <- 200+232 tokens (29990ms) [prefill: 255.2 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=488b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=129 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.033 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 230 (129 prompt + 101 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 562 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2005.56 / 2048.00 MB (32/32 entries)
+  <- 129+101 tokens (14019ms) [prefill: 203.4 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1661b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=318 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.132 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 465 (318 prompt + 147 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 243 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2008.38 / 2048.00 MB (32/32 entries)
+  <- 318+147 tokens (20431ms) [prefill: 284.4 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=900b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=186 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.018 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 378 (186 prompt + 192 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1154 tokens, 67.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2000.88 / 2048.00 MB (32/32 entries)
+  <- 186+192 tokens (27295ms) [prefill: 122.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=741b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=341 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.124 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 611 (341 prompt + 270 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 716 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.19 / 2048.00 MB (32/32 entries)
+  <- 341+270 tokens (37184ms) [prefill: 220.9 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=439b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=172 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.044 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 494 (172 prompt + 322 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 513 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1998.69 / 2048.00 MB (32/32 entries)
+  <- 172+322 tokens (45810ms) [prefill: 117.3 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=633b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=178 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.114 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 3779 (298 prompt + 3481 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 485 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2031.50 / 2048.00 MB (32/32 entries)
+  <- 298+3481 tokens (343228ms) [prefill: 345.5 tok/s, decode: 10.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=710b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=242 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.152 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2508 (510 prompt + 1998 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 398 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 408 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.31 / 2048.00 MB (31/32 entries)
+  <- 510+1998 tokens (255160ms) [prefill: 430.2 tok/s, decode: 8.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=924b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=223 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.104 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 612 (178 prompt + 434 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 369 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1999.81 / 2048.00 MB (31/32 entries)
+  <- 178+434 tokens (64622ms) [prefill: 114.7 tok/s, decode: 7.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=503b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=157 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.013 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 494 (242 prompt + 252 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 674 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.00 / 2048.00 MB (31/32 entries)
+  <- 242+252 tokens (35352ms) [prefill: 303.5 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=802b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=210 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.035 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 350 (157 prompt + 193 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 2881 tokens, 87.94 MB; ssm 54.19 MB)
+  [hot-cache] resident=1968.56 / 2048.00 MB (31/32 entries)
+  <- 157+193 tokens (26877ms) [prefill: 261.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=357b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=135 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.024 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 240 (135 prompt + 105 generated)
+  [hot-cache] resident=2025.56 / 2048.00 MB (32/32 entries)
+  <- 135+105 tokens (15350ms) [prefill: 98.3 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=717b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=201 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.136 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 573 (223 prompt + 350 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 720 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2025.25 / 2048.00 MB (32/32 entries)
+  <- 223+350 tokens (50594ms) [prefill: 313.6 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=322b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=123 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 423 (210 prompt + 213 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 283 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2025.25 / 2048.00 MB (32/32 entries)
+  <- 210+213 tokens (31239ms) [prefill: 230.8 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=449b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.028 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 350 (201 prompt + 149 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 648 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2022.44 / 2048.00 MB (32/32 entries)
+  <- 201+149 tokens (21284ms) [prefill: 141.0 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=631b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=148 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 300 (112 prompt + 188 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 367 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2022.44 / 2048.00 MB (32/32 entries)
+  <- 112+188 tokens (26184ms) [prefill: 190.7 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=739b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=175 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.063 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 314 (148 prompt + 166 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 297 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2022.44 / 2048.00 MB (32/32 entries)
+  <- 148+166 tokens (23481ms) [prefill: 249.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=494b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=135 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.113 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 287 (135 prompt + 152 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 431 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2022.44 / 2048.00 MB (32/32 entries)
+  <- 135+152 tokens (21044ms) [prefill: 201.8 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=577b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=165 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.073 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 440 (175 prompt + 265 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 568 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2019.63 / 2048.00 MB (32/32 entries)
+  <- 175+265 tokens (36461ms) [prefill: 244.7 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=793b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=203 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.110 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 379 (165 prompt + 214 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 696 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2017.13 / 2048.00 MB (32/32 entries)
+  <- 165+214 tokens (28252ms) [prefill: 252.4 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=905b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=181 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.017 (threshold=0.010)
+  [hot-cache] decode-end checkpoint at 797 (123 prompt + 674 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 827 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=2014.00 / 2048.00 MB (32/32 entries)
+  <- 123+674 tokens (91760ms) [prefill: 223.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1963b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=409 tokens, max_gen=8192, ctx=65536
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  spec-gate: ngram-score=0.106 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 424 (203 prompt + 221 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 459 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2014.00 / 2048.00 MB (32/32 entries)
+  <- 203+221 tokens (30826ms) [prefill: 276.4 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1146b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=233 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.060 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 322 (233 prompt + 89 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 343 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2014.00 / 2048.00 MB (32/32 entries)
+  <- 233+89 tokens (12640ms) [prefill: 157.6 tok/s, decode: 8.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=683b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=146 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 350 (181 prompt + 169 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 969 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2008.69 / 2048.00 MB (32/32 entries)
+  <- 181+169 tokens (24961ms) [prefill: 137.7 tok/s, decode: 8.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=566b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=132 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.086 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 600 (409 prompt + 191 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 804 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2006.50 / 2048.00 MB (32/32 entries)
+  <- 409+191 tokens (28636ms) [prefill: 431.9 tok/s, decode: 8.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=824b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=195 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.188 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 349 (146 prompt + 203 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1147 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=1998.38 / 2048.00 MB (32/32 entries)
+  <- 146+203 tokens (28982ms) [prefill: 242.9 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=497b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=113 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.116 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 433 (132 prompt + 301 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 420 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1998.38 / 2048.00 MB (32/32 entries)
+  <- 132+301 tokens (42799ms) [prefill: 108.7 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=531b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=128 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.016 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 502 (195 prompt + 307 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 647 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1995.56 / 2048.00 MB (32/32 entries)
+  <- 195+307 tokens (43972ms) [prefill: 282.7 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=517b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=135 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 274 (113 prompt + 161 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 842 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1990.56 / 2048.00 MB (32/32 entries)
+  <- 113+161 tokens (24939ms) [prefill: 93.9 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1227b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=259 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.036 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 429 (259 prompt + 170 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 708 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1988.38 / 2048.00 MB (32/32 entries)
+  <- 259+170 tokens (23620ms) [prefill: 348.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=455b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=188 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.090 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 350 (135 prompt + 215 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 585 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1985.88 / 2048.00 MB (32/32 entries)
+  <- 135+215 tokens (31912ms) [prefill: 96.6 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=766b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=280 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.045 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 496 (188 prompt + 308 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1396 tokens, 72.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1973.38 / 2048.00 MB (32/32 entries)
+  <- 188+308 tokens (43478ms) [prefill: 138.4 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=615b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=163 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.061 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 277 (163 prompt + 114 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 432 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1973.38 / 2048.00 MB (32/32 entries)
+  <- 163+114 tokens (16432ms) [prefill: 116.0 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=496b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=183 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.019 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 6867 (348 prompt + 6519 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 230 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2046.19 / 2048.00 MB (32/32 entries)
+  <- 348+6519 tokens (823424ms) [prefill: 374.6 tok/s, decode: 8.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=678b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=340 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.243 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1269 (340 prompt + 929 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 465 tokens, 59.81 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 378 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1994.19 / 2048.00 MB (31/32 entries)
+  <- 340+929 tokens (130321ms) [prefill: 366.0 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1136b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=317 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.130 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 6623 (128 prompt + 6495 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 611 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 494 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.88 / 2048.00 MB (30/32 entries)
+  <- 128+6495 tokens (923189ms) [prefill: 106.8 tok/s, decode: 7.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=320b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=102 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 208 (102 prompt + 106 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 3779 tokens, 92.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1966.56 / 2048.00 MB (30/32 entries)
+  <- 102+106 tokens (15991ms) [prefill: 172.4 tok/s, decode: 6.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1750b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=488 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.224 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 7155 (183 prompt + 6972 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 2508 tokens, 84.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2011.25 / 2048.00 MB (30/32 entries)
+  <- 183+6972 tokens (990703ms) [prefill: 290.6 tok/s, decode: 7.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=599b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=215 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.040 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 809 (215 prompt + 594 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 612 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.75 / 2048.00 MB (30/32 entries)
+  <- 215+594 tokens (83781ms) [prefill: 148.7 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=787b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=277 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.061 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 8472 (280 prompt + 8192 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 494 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 350 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2044.56 / 2048.00 MB (29/32 entries)
+  <- 280+8192 tokens (1161334ms) [prefill: 178.8 tok/s, decode: 7.1 tok/s] [length]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=730b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=287 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.109 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 5805 (317 prompt + 5488 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 240 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 573 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2040.38 / 2048.00 MB (28/32 entries)
+  <- 317+5488 tokens (790090ms) [prefill: 370.6 tok/s, decode: 7.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1301b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=354 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.196 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2951 (488 prompt + 2463 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 423 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 350 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2006.19 / 2048.00 MB (27/32 entries)
+  <- 488+2463 tokens (345639ms) [prefill: 469.1 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1284b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=669 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.246 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1487 (277 prompt + 1210 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 300 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2019.00 / 2048.00 MB (27/32 entries)
+  <- 277+1210 tokens (164399ms) [prefill: 315.8 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=703b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=287 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.086 (threshold=0.010)
+  [hot-cache] decode-end checkpoint at 1016 (669 prompt + 347 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 314 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2027.13 / 2048.00 MB (27/32 entries)
+  <- 669+347 tokens (45486ms) [prefill: 555.8 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=560b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=198 tokens, max_gen=8192, ctx=65536
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  spec-gate: ngram-score=0.079 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1530 (354 prompt + 1176 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 287 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2039.94 / 2048.00 MB (27/32 entries)
+  <- 354+1176 tokens (158000ms) [prefill: 212.6 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=394b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=121 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 309 (121 prompt + 188 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 440 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2039.94 / 2048.00 MB (27/32 entries)
+  <- 121+188 tokens (26144ms) [prefill: 102.2 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=469b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=134 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 333 (134 prompt + 199 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 379 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2039.94 / 2048.00 MB (27/32 entries)
+  <- 134+199 tokens (27415ms) [prefill: 104.2 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=387b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=106 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.030 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 244 (106 prompt + 138 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 797 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2032.44 / 2048.00 MB (27/32 entries)
+  <- 106+138 tokens (19484ms) [prefill: 89.0 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1818b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=435 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.031 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 936 (435 prompt + 501 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 424 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2037.75 / 2048.00 MB (27/32 entries)
+  <- 435+501 tokens (67164ms) [prefill: 454.7 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=346b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=148 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.125 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 236 (148 prompt + 88 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 322 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2035.25 / 2048.00 MB (27/32 entries)
+  <- 148+88 tokens (12199ms) [prefill: 251.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=783b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=216 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.010 (threshold=0.010)
+  pld=disabled (ngram-score=0.010 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1719 (216 prompt + 1503 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 350 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2047.75 / 2048.00 MB (27/32 entries)
+  <- 216+1503 tokens (212219ms) [prefill: 144.2 tok/s, decode: 7.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1362b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=342 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.006 (threshold=0.010)
+  pld=disabled (ngram-score=0.006 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 524 (342 prompt + 182 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 600 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2047.75 / 2048.00 MB (27/32 entries)
+  <- 342+182 tokens (26490ms) [prefill: 375.0 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=570b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=159 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.164 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 4750 (287 prompt + 4463 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 349 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 433 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2031.06 / 2048.00 MB (26/32 entries)
+  <- 287+4463 tokens (617116ms) [prefill: 174.3 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1277b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=298 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.017 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 466 (159 prompt + 307 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 502 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2031.06 / 2048.00 MB (26/32 entries)
+  <- 159+307 tokens (43963ms) [prefill: 238.2 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=391b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=123 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.017 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 558 (298 prompt + 260 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 274 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2033.88 / 2048.00 MB (26/32 entries)
+  <- 298+260 tokens (36845ms) [prefill: 190.3 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=905b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=219 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.060 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 569 (219 prompt + 350 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 429 tokens, 59.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2036.06 / 2048.00 MB (26/32 entries)
+  <- 219+350 tokens (49495ms) [prefill: 262.7 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1041b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=228 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.068 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 4516 (287 prompt + 4229 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 350 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 496 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2019.38 / 2048.00 MB (25/32 entries)
+  <- 287+4229 tokens (590086ms) [prefill: 179.9 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=993b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=243 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.017 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 430 (243 prompt + 187 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 277 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2019.38 / 2048.00 MB (25/32 entries)
+  <- 243+187 tokens (24918ms) [prefill: 168.6 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1033b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=239 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.271 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 603 (228 prompt + 375 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 6867 tokens, 129.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1951.56 / 2048.00 MB (25/32 entries)
+  <- 228+375 tokens (52278ms) [prefill: 146.8 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=956b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=264 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.256 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 548 (239 prompt + 309 generated)
+  [hot-cache] resident=2013.56 / 2048.00 MB (26/32 entries)
+  <- 239+309 tokens (44462ms) [prefill: 160.6 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=2782b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=602 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.022 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 575 (264 prompt + 311 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1269 tokens, 67.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2008.56 / 2048.00 MB (26/32 entries)
+  <- 264+311 tokens (43738ms) [prefill: 356.7 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1478b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=356 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.009 (threshold=0.010)
+  pld=disabled (ngram-score=0.009 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 851 (602 prompt + 249 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 6623 tokens, 129.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1946.69 / 2048.00 MB (26/32 entries)
+  <- 602+249 tokens (35108ms) [prefill: 529.8 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=400b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=117 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 784 (117 prompt + 667 generated)
+  [hot-cache] resident=2011.19 / 2048.00 MB (27/32 entries)
+  <- 117+667 tokens (91727ms) [prefill: 94.8 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=3633b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=750 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.039 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 924 (750 prompt + 174 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 208 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2021.81 / 2048.00 MB (27/32 entries)
+  <- 750+174 tokens (23173ms) [prefill: 573.9 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1782b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=389 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.035 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 566 (389 prompt + 177 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 7155 tokens, 129.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1954.63 / 2048.00 MB (27/32 entries)
+  <- 389+177 tokens (25854ms) [prefill: 384.3 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=344b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=108 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1601 (356 prompt + 1245 generated)
+  [hot-cache] resident=2026.94 / 2048.00 MB (28/32 entries)
+  <- 356+1245 tokens (173008ms) [prefill: 215.4 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=2023b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=447 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.035 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 561 (447 prompt + 114 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 809 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2024.75 / 2048.00 MB (28/32 entries)
+  <- 447+114 tokens (15318ms) [prefill: 470.7 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=645b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=147 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2782 (123 prompt + 2659 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 8472 tokens, 149.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1959.44 / 2048.00 MB (28/32 entries)
+  <- 123+2659 tokens (370870ms) [prefill: 99.0 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=248b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=91 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.024 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 252 (147 prompt + 105 generated)
+  [hot-cache] resident=2016.44 / 2048.00 MB (29/32 entries)
+  <- 147+105 tokens (15890ms) [prefill: 114.1 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=739b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=172 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.120 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 264 (91 prompt + 173 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 5805 tokens, 114.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1961.13 / 2048.00 MB (29/32 entries)
+  <- 91+173 tokens (25384ms) [prefill: 143.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=560b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=170 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.087 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 533 (108 prompt + 425 generated)
+  [hot-cache] resident=2023.13 / 2048.00 MB (30/32 entries)
+  <- 108+425 tokens (61078ms) [prefill: 164.8 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1254b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=328 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.006 (threshold=0.010)
+  pld=disabled (ngram-score=0.006 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 326 (170 prompt + 156 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 2951 tokens, 84.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.81 / 2048.00 MB (30/32 entries)
+  <- 170+156 tokens (22462ms) [prefill: 265.6 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=397b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=127 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 569 (172 prompt + 397 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1487 tokens, 72.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1987.50 / 2048.00 MB (30/32 entries)
+  <- 172+397 tokens (57449ms) [prefill: 114.3 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1622b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=386 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.041 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 555 (386 prompt + 169 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1016 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=1982.19 / 2048.00 MB (30/32 entries)
+  <- 386+169 tokens (22783ms) [prefill: 428.7 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1553b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=355 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.023 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 7031 (198 prompt + 6833 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1530 tokens, 72.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2039.38 / 2048.00 MB (30/32 entries)
+  <- 198+6833 tokens (954156ms) [prefill: 319.7 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1037b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=207 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.040 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 535 (127 prompt + 408 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 309 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2041.88 / 2048.00 MB (30/32 entries)
+  <- 127+408 tokens (55035ms) [prefill: 206.8 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=2840b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=645 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.113 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 374 (207 prompt + 167 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 333 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2041.88 / 2048.00 MB (30/32 entries)
+  <- 207+167 tokens (21192ms) [prefill: 316.4 tok/s, decode: 8.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1997b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=429 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.103 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 661 (355 prompt + 306 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 244 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2047.19 / 2048.00 MB (30/32 entries)
+  <- 355+306 tokens (40302ms) [prefill: 364.7 tok/s, decode: 8.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1681b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=383 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.073 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 811 (429 prompt + 382 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 936 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2047.19 / 2048.00 MB (30/32 entries)
+  <- 429+382 tokens (51979ms) [prefill: 454.4 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1618b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=347 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.067 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1277 (645 prompt + 632 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 236 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1719 tokens, 72.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1985.81 / 2048.00 MB (29/32 entries)
+  <- 645+632 tokens (85662ms) [prefill: 544.3 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1772b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=367 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.076 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 790 (347 prompt + 443 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 524 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1988.31 / 2048.00 MB (29/32 entries)
+  <- 347+443 tokens (60397ms) [prefill: 199.6 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1356b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=319 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.065 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1169 (383 prompt + 786 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 4750 tokens, 102.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1953.31 / 2048.00 MB (29/32 entries)
+  <- 383+786 tokens (108223ms) [prefill: 220.1 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1923b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=402 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.071 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 840 (367 prompt + 473 generated)
+  [hot-cache] resident=2018.13 / 2048.00 MB (30/32 entries)
+  <- 367+473 tokens (65792ms) [prefill: 223.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=797b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=182 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.029 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 605 (402 prompt + 203 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 466 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2020.94 / 2048.00 MB (30/32 entries)
+  <- 402+203 tokens (27740ms) [prefill: 395.7 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1658b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=362 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.088 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2069 (328 prompt + 1741 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 558 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2035.94 / 2048.00 MB (30/32 entries)
+  <- 328+1741 tokens (237736ms) [prefill: 190.3 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1717b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=375 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.053 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 824 (375 prompt + 449 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 569 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2038.75 / 2048.00 MB (30/32 entries)
+  <- 375+449 tokens (59336ms) [prefill: 422.8 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=2149b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=448 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.072 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1221 (319 prompt + 902 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 4516 tokens, 102.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2003.75 / 2048.00 MB (30/32 entries)
+  <- 319+902 tokens (121947ms) [prefill: 211.1 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=293b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=92 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.012 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1022 (448 prompt + 574 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 430 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2009.06 / 2048.00 MB (30/32 entries)
+  <- 448+574 tokens (78030ms) [prefill: 258.1 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1446b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=316 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.058 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1078 (92 prompt + 986 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 603 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2014.06 / 2048.00 MB (30/32 entries)
+  <- 92+986 tokens (132602ms) [prefill: 86.7 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1435b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=319 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.045 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 958 (316 prompt + 642 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 548 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2016.88 / 2048.00 MB (30/32 entries)
+  <- 316+642 tokens (86499ms) [prefill: 355.0 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=343b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=129 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.033 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 224 (129 prompt + 95 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 575 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2011.56 / 2048.00 MB (30/32 entries)
+  <- 129+95 tokens (13268ms) [prefill: 178.3 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=669b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=190 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.155 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 401 (190 prompt + 211 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 851 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=2003.44 / 2048.00 MB (30/32 entries)
+  <- 190+211 tokens (30381ms) [prefill: 137.3 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=795b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=246 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.026 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1443 (319 prompt + 1124 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 784 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2011.25 / 2048.00 MB (30/32 entries)
+  <- 319+1124 tokens (157260ms) [prefill: 330.8 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=351b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=144 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.084 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1018 (246 prompt + 772 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 924 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=2008.13 / 2048.00 MB (30/32 entries)
+  <- 246+772 tokens (109137ms) [prefill: 285.9 tok/s, decode: 7.2 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=382b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=146 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 372 (144 prompt + 228 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 566 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2005.31 / 2048.00 MB (30/32 entries)
+  <- 144+228 tokens (33532ms) [prefill: 105.8 tok/s, decode: 7.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=455b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=147 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 463 (146 prompt + 317 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1601 tokens, 72.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1992.50 / 2048.00 MB (30/32 entries)
+  <- 146+317 tokens (45256ms) [prefill: 211.0 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=529b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=186 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 414 (147 prompt + 267 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 561 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1989.69 / 2048.00 MB (30/32 entries)
+  <- 147+267 tokens (37303ms) [prefill: 99.3 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=267b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 3534 (182 prompt + 3352 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 2782 tokens, 84.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.19 / 2048.00 MB (30/32 entries)
+  <- 182+3352 tokens (460787ms) [prefill: 246.6 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=336b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=162 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.074 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 219 (112 prompt + 107 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 252 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.19 / 2048.00 MB (30/32 entries)
+  <- 112+107 tokens (16476ms) [prefill: 196.5 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=697b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=212 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.110 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 443 (162 prompt + 281 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 264 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.19 / 2048.00 MB (30/32 entries)
+  <- 162+281 tokens (40097ms) [prefill: 107.8 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=561b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=194 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.102 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 543 (212 prompt + 331 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 533 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1997.19 / 2048.00 MB (30/32 entries)
+  <- 212+331 tokens (46893ms) [prefill: 137.2 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=523b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=140 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.077 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 820 (186 prompt + 634 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 326 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2002.19 / 2048.00 MB (30/32 entries)
+  <- 186+634 tokens (90522ms) [prefill: 265.3 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=428b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=152 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.074 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 452 (194 prompt + 258 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 569 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1999.69 / 2048.00 MB (30/32 entries)
+  <- 194+258 tokens (38411ms) [prefill: 129.8 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=323b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=144 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.078 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 361 (140 prompt + 221 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 555 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1996.88 / 2048.00 MB (30/32 entries)
+  <- 140+221 tokens (33131ms) [prefill: 103.8 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=596b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=193 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 373 (152 prompt + 221 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 7031 tokens, 129.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1926.88 / 2048.00 MB (30/32 entries)
+  <- 152+221 tokens (32811ms) [prefill: 106.4 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=433b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=141 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 354 (144 prompt + 210 generated)
+  [hot-cache] resident=1986.38 / 2048.00 MB (31/32 entries)
+  <- 144+210 tokens (30506ms) [prefill: 117.5 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=440b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=136 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 523 (193 prompt + 330 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 535 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1986.38 / 2048.00 MB (31/32 entries)
+  <- 193+330 tokens (45979ms) [prefill: 134.9 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=336b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=106 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 448 (141 prompt + 307 generated)
+  [hot-cache] resident=2045.88 / 2048.00 MB (32/32 entries)
+  <- 141+307 tokens (43372ms) [prefill: 237.0 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=301b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=116 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 278 (106 prompt + 172 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 374 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2045.88 / 2048.00 MB (32/32 entries)
+  <- 106+172 tokens (25454ms) [prefill: 82.1 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=358b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=126 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 273 (116 prompt + 157 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 661 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2043.06 / 2048.00 MB (32/32 entries)
+  <- 116+157 tokens (22951ms) [prefill: 91.2 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=387b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=136 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 554 (136 prompt + 418 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 811 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2040.25 / 2048.00 MB (32/32 entries)
+  <- 136+418 tokens (60124ms) [prefill: 111.3 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=351b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 596 (126 prompt + 470 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1277 tokens, 67.63 MB; ssm 54.19 MB)
+  [hot-cache] resident=2034.63 / 2048.00 MB (32/32 entries)
+  <- 126+470 tokens (66025ms) [prefill: 102.9 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=353b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=100 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 613 (136 prompt + 477 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 790 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2031.81 / 2048.00 MB (32/32 entries)
+  <- 136+477 tokens (67000ms) [prefill: 232.2 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=417b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 204 (100 prompt + 104 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1169 tokens, 67.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2021.50 / 2048.00 MB (32/32 entries)
+  <- 100+104 tokens (15792ms) [prefill: 92.5 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=393b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=118 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 660 (112 prompt + 548 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 840 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=2018.69 / 2048.00 MB (32/32 entries)
+  <- 112+548 tokens (78289ms) [prefill: 204.3 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=487b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=166 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.039 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 296 (118 prompt + 178 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 605 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2015.88 / 2048.00 MB (32/32 entries)
+  <- 118+178 tokens (26566ms) [prefill: 88.2 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=462b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=108 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.019 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 395 (166 prompt + 229 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 2069 tokens, 77.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1998.06 / 2048.00 MB (32/32 entries)
+  <- 166+229 tokens (33637ms) [prefill: 111.9 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=401b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.019 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 247 (108 prompt + 139 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 824 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1990.25 / 2048.00 MB (32/32 entries)
+  <- 108+139 tokens (20688ms) [prefill: 86.8 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=400b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=141 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.008 (threshold=0.010)
+  pld=disabled (ngram-score=0.008 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 180 (112 prompt + 68 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1221 tokens, 67.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1979.94 / 2048.00 MB (32/32 entries)
+  <- 112+68 tokens (9981ms) [prefill: 186.9 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=811b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=187 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.034 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 293 (187 prompt + 106 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1022 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1974.63 / 2048.00 MB (32/32 entries)
+  <- 187+106 tokens (14680ms) [prefill: 244.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1009b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=263 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.138 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 586 (263 prompt + 323 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1078 tokens, 67.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1969.94 / 2048.00 MB (32/32 entries)
+  <- 263+323 tokens (43340ms) [prefill: 312.8 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=695b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=166 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.045 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 990 (141 prompt + 849 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 958 tokens, 64.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1969.63 / 2048.00 MB (32/32 entries)
+  <- 141+849 tokens (116708ms) [prefill: 236.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=988b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=253 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.131 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1346 (112 prompt + 1234 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 224 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1984.63 / 2048.00 MB (32/32 entries)
+  <- 112+1234 tokens (174984ms) [prefill: 93.7 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=409b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=114 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 634 (253 prompt + 381 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 401 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1987.13 / 2048.00 MB (32/32 entries)
+  <- 253+381 tokens (53522ms) [prefill: 156.2 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=921b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=230 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.142 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 636 (114 prompt + 522 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1443 tokens, 72.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=1976.81 / 2048.00 MB (32/32 entries)
+  <- 114+522 tokens (73318ms) [prefill: 88.7 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=980b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=212 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.073 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 578 (230 prompt + 348 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 1018 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1974.31 / 2048.00 MB (32/32 entries)
+  <- 230+348 tokens (50191ms) [prefill: 156.3 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=549b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=133 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 435 (212 prompt + 223 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 372 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1974.31 / 2048.00 MB (32/32 entries)
+  <- 212+223 tokens (31939ms) [prefill: 138.7 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=398b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=112 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 328 (133 prompt + 195 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 463 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1974.31 / 2048.00 MB (32/32 entries)
+  <- 133+195 tokens (28408ms) [prefill: 210.4 tok/s, decode: 7.4 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=455b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=113 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 268 (113 prompt + 155 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 414 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1974.31 / 2048.00 MB (32/32 entries)
+  <- 113+155 tokens (21086ms) [prefill: 91.0 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=664b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=165 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.013 (threshold=0.010)
+  [hot-cache] decode-end checkpoint at 1638 (166 prompt + 1472 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 3534 tokens, 92.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1954.31 / 2048.00 MB (32/32 entries)
+  <- 166+1472 tokens (207635ms) [prefill: 176.4 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=661b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=177 tokens, max_gen=8192, ctx=65536
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  spec-gate: ngram-score=0.052 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 395 (165 prompt + 230 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 219 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1956.81 / 2048.00 MB (32/32 entries)
+  <- 165+230 tokens (32732ms) [prefill: 112.9 tok/s, decode: 7.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=541b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=192 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.100 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 443 (177 prompt + 266 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 443 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1956.81 / 2048.00 MB (32/32 entries)
+  <- 177+266 tokens (38693ms) [prefill: 296.7 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=473b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=110 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.009 (threshold=0.010)
+  pld=disabled (ngram-score=0.009 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 365 (192 prompt + 173 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 543 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1954.31 / 2048.00 MB (32/32 entries)
+  <- 192+173 tokens (24795ms) [prefill: 129.2 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=697b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=168 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.025 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 264 (110 prompt + 154 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 820 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1949.31 / 2048.00 MB (32/32 entries)
+  <- 110+154 tokens (21575ms) [prefill: 97.5 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=520b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=131 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1087 (112 prompt + 975 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 452 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1956.81 / 2048.00 MB (32/32 entries)
+  <- 112+975 tokens (136366ms) [prefill: 80.0 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=438b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=155 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.007 (threshold=0.010)
+  pld=disabled (ngram-score=0.007 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 473 (131 prompt + 342 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 361 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1956.81 / 2048.00 MB (32/32 entries)
+  <- 131+342 tokens (47044ms) [prefill: 243.4 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=692b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=269 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.043 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 8554 (362 prompt + 8192 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 373 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2047.13 / 2048.00 MB (32/32 entries)
+  <- 362+8192 tokens (1145405ms) [prefill: 339.9 tok/s, decode: 7.5 tok/s] [length]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=533b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=197 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.037 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 520 (155 prompt + 365 generated)
+  [hot-cache] evicted LRU entry (count cap; key=0; was 354 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 523 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1987.63 / 2048.00 MB (31/32 entries)
+  <- 155+365 tokens (50964ms) [prefill: 120.2 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=583b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=222 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.074 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 608 (197 prompt + 411 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 448 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1990.13 / 2048.00 MB (31/32 entries)
+  <- 197+411 tokens (56219ms) [prefill: 174.9 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=899b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=282 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.141 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 991 (269 prompt + 722 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 278 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1995.44 / 2048.00 MB (31/32 entries)
+  <- 269+722 tokens (98759ms) [prefill: 231.6 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=478b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=167 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 403 (167 prompt + 236 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 273 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1995.44 / 2048.00 MB (31/32 entries)
+  <- 167+236 tokens (31845ms) [prefill: 124.4 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1048b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=232 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.151 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1235 (222 prompt + 1013 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 554 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2000.44 / 2048.00 MB (31/32 entries)
+  <- 222+1013 tokens (137706ms) [prefill: 296.5 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=764b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=279 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.095 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 634 (232 prompt + 402 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 596 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2000.44 / 2048.00 MB (31/32 entries)
+  <- 232+402 tokens (55881ms) [prefill: 150.4 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=500b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=134 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.048 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1077 (282 prompt + 795 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 613 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2005.75 / 2048.00 MB (31/32 entries)
+  <- 282+795 tokens (109694ms) [prefill: 345.1 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=507b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=177 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.006 (threshold=0.010)
+  pld=disabled (ngram-score=0.006 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 2016 (168 prompt + 1848 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 204 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2025.75 / 2048.00 MB (31/32 entries)
+  <- 168+1848 tokens (254042ms) [prefill: 264.2 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=373b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=160 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.049 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 285 (134 prompt + 151 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 660 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2023.25 / 2048.00 MB (31/32 entries)
+  <- 134+151 tokens (20983ms) [prefill: 201.8 tok/s, decode: 8.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=543b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=211 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.117 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 283 (160 prompt + 123 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 296 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2023.25 / 2048.00 MB (31/32 entries)
+  <- 160+123 tokens (16022ms) [prefill: 222.3 tok/s, decode: 8.5 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=643b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=290 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.180 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 359 (211 prompt + 148 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 395 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2023.25 / 2048.00 MB (31/32 entries)
+  <- 211+148 tokens (20555ms) [prefill: 310.3 tok/s, decode: 8.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=599b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=218 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.061 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 788 (279 prompt + 509 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 247 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2031.06 / 2048.00 MB (31/32 entries)
+  <- 279+509 tokens (71096ms) [prefill: 192.0 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=633b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=244 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.052 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 521 (290 prompt + 231 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 180 tokens, 57.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2036.38 / 2048.00 MB (31/32 entries)
+  <- 290+231 tokens (32861ms) [prefill: 198.3 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1666b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=321 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.115 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 453 (244 prompt + 209 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 293 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2036.38 / 2048.00 MB (31/32 entries)
+  <- 244+209 tokens (28049ms) [prefill: 176.5 tok/s, decode: 8.1 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=546b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=143 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.014 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 502 (321 prompt + 181 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 586 tokens, 62.31 MB; ssm 54.19 MB)
+  [hot-cache] resident=2033.88 / 2048.00 MB (31/32 entries)
+  <- 321+181 tokens (25066ms) [prefill: 392.5 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=446b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=130 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.041 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 272 (143 prompt + 129 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 990 tokens, 64.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2028.88 / 2048.00 MB (31/32 entries)
+  <- 143+129 tokens (18833ms) [prefill: 106.6 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=557b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=135 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.023 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 272 (130 prompt + 142 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1346 tokens, 72.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2016.38 / 2048.00 MB (31/32 entries)
+  <- 130+142 tokens (19811ms) [prefill: 225.6 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=538b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=128 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.068 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 282 (135 prompt + 147 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 634 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.88 / 2048.00 MB (31/32 entries)
+  <- 135+147 tokens (20099ms) [prefill: 241.6 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=844b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=183 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.006 (threshold=0.010)
+  pld=disabled (ngram-score=0.006 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 255 (128 prompt + 127 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 636 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2008.88 / 2048.00 MB (31/32 entries)
+  <- 128+127 tokens (18085ms) [prefill: 223.2 tok/s, decode: 8.0 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=569b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=125 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 1155 (177 prompt + 978 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 578 tokens, 62.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.88 / 2048.00 MB (31/32 entries)
+  <- 177+978 tokens (135681ms) [prefill: 215.3 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1152b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=255 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.117 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 264 (125 prompt + 139 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 435 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.88 / 2048.00 MB (31/32 entries)
+  <- 125+139 tokens (19905ms) [prefill: 174.5 tok/s, decode: 7.6 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=660b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=141 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.022 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 445 (183 prompt + 262 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 328 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.88 / 2048.00 MB (31/32 entries)
+  <- 183+262 tokens (38676ms) [prefill: 123.7 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=501b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=128 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.034 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 299 (141 prompt + 158 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 268 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2013.88 / 2048.00 MB (31/32 entries)
+  <- 141+158 tokens (23425ms) [prefill: 95.5 tok/s, decode: 7.7 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=634b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=175 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 487 (255 prompt + 232 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1638 tokens, 72.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.38 / 2048.00 MB (31/32 entries)
+  <- 255+232 tokens (34138ms) [prefill: 304.3 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=457b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=115 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 331 (128 prompt + 203 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 395 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.38 / 2048.00 MB (31/32 entries)
+  <- 128+203 tokens (29538ms) [prefill: 95.3 tok/s, decode: 7.8 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1083b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=219 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.029 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 335 (175 prompt + 160 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 443 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.38 / 2048.00 MB (31/32 entries)
+  <- 175+160 tokens (23831ms) [prefill: 277.3 tok/s, decode: 7.9 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=398b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=95 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.000 (threshold=0.010)
+  pld=disabled (ngram-score=0.000 < gate threshold 0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 359 (219 prompt + 140 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 365 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.38 / 2048.00 MB (31/32 entries)
+  <- 219+140 tokens (17183ms) [prefill: 147.6 tok/s, decode: 9.3 tok/s] [stop]
+  pld=enabled (draft_len=5, key_len=3)
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=1.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=1243b, tools=0b, tool_msgs=0) 
+  > "Answer the following multiple choice question. Think step by step, then finish w..."
+  prompt=233 tokens, max_gen=8192, ctx=65536
+  spec-gate: ngram-score=0.014 (threshold=0.010)
+[repro] inputs=53577f7cee574e3d plan=b0ebdfcae52afe16 width=512
+  [hot-cache] decode-end checkpoint at 383 (95 prompt + 288 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 264 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=2001.38 / 2048.00 MB (31/32 entries)
+  <- 95+288 tokens (35890ms) [prefill: 191.1 tok/s, decode: 8.4 tok/s] [stop]
+  [hot-cache] decode-end checkpoint at 572 (115 prompt + 457 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 1087 tokens, 67.00 MB; ssm 54.19 MB)
+  [hot-cache] resident=1996.38 / 2048.00 MB (31/32 entries)
+  <- 115+457 tokens (59944ms) [prefill: 89.0 tok/s, decode: 8.2 tok/s] [stop]
+[mtp] prompt-lookup drafts engaged: k=7 suffix=9
+  [spec-stats] mode=mtp attempts=125 accepts=103 avg_per_round=0.82 per_draft_pct=58.5% depth=3 drafted=176 ext_rounds=0 partial_rounds=55 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=60.13 two_ms_tok=0.00 one_ms_tok=0.00 verdict_round=0 trials=0 width_trials=0 table=<2k: table_drops=t0/c231/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  [hot-cache] decode-end checkpoint at 673 (233 prompt + 440 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 473 tokens, 59.50 MB; ssm 54.19 MB)
+  [hot-cache] resident=1999.19 / 2048.00 MB (31/32 entries)
+  <- 233+440 tokens (45712ms) [prefill: 312.8 tok/s, decode: 9.8 tok/s] [stop]
+[mtp] cost table: bucket <2k measured w2:21.75/3,w3:35.74/1 (ms/tok) replaces the fitted surface (scale 0.0215 at w2)
+  [spec-stats] mode=mtp attempts=926 accepts=1270 avg_per_round=1.37 per_draft_pct=55.7% depth=3 drafted=2279 ext_rounds=0 partial_rounds=552 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=54.11 two_ms_tok=0.00 one_ms_tok=15.77 verdict_round=0 trials=0 width_trials=23 table=2-4k:w1:21.52/28,w2:19.14/243,w3:15.78/374 table_drops=t106/c231/b0/i1 serial_drops=t0/c0/b0 depth_policy=accept lookup=16/136/63
+  [spec-stats] lazy=0/0
+  [spec-stats] lookup_table=2-4k:k7:61.4/10,k14:113.6/2
+  [hot-cache] decode-end checkpoint at 3918 (218 prompt + 3700 generated)
+  [hot-cache] evicted LRU entry (byte budget; key=0; was 8554 tokens, 149.81 MB; ssm 54.19 MB)
+  [hot-cache] resident=1954.81 / 2048.00 MB (31/32 entries)
+  <- 218+3699 tokens (255251ms) [prefill: 313.0 tok/s, decode: 15.5 tok/s] [stop]
+
+Shutting down gracefully...

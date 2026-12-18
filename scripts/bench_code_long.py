@@ -82,6 +82,8 @@ def main():
     ap.add_argument("--extra", default="{}")
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--long-words", type=int, default=75000)
+    ap.add_argument("--long-max-tokens", type=int, default=32,
+                    help="room for models that always reason before answering")
     ap.add_argument("--out")
     a = ap.parse_args()
     extra = json.loads(a.extra)
@@ -103,7 +105,7 @@ def main():
             errors.append(f"code: {e!r}"[:200])
         try:
             code, p = long_prompt(a.long_words)
-            r = stream_once(client, a.model, p, 32, 0, extra)
+            r = stream_once(client, a.model, p, a.long_max_tokens, 0, extra)
             if code not in r["text"]:
                 errors.append(f"long: wrong answer {r['text'][:40]!r} (want {code})")
             else:

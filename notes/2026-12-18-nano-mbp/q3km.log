@@ -1,0 +1,11 @@
+model=m base_url=http://127.0.0.1:8090/v1
+decode, 1 stream      : median 34.3 tok/s, range 33.1-35.7 (n=3)
+aggregate, 8 streams  : median 65.1 tok/s, range 63.1-68.2 (n=3)
+prefill (~16k prompt) : median 343.3 tok/s, range 324.7-345.7 (n=3)
+decode after 16k ctx  : median 32.9 tok/s, range 29.8-33.3 (n=3)
+long prompt tokens: [13863]  errors: 0 []
+model=m base_url=http://127.0.0.1:8090/v1
+code decode, 1 stream  tok/s: median 31.6, range 30.9-32.0 (n=3)  tokens [1024, 1024, 1024]
+long prefill           tok/s: median 301.7, range 299.7-305.5 (n=3)  prompt tokens [27652]
+long time to answer        s: median 91.7, range 90.5-92.3 (n=3)
+errors: 0 []

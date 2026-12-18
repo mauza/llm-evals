@@ -1,0 +1,11 @@
+model=Mistral-5-Nano-95B-MLX-64GB base_url=http://127.0.0.1:8090/v1
+decode, 1 stream      : median 35.5 tok/s, range 26.7-36.7 (n=3)
+aggregate, 8 streams  : median 83.4 tok/s, range 69.3-112.2 (n=3)
+prefill (~16k prompt) : median 541.3 tok/s, range 470.9-591.0 (n=3)
+decode after 16k ctx  : median 29.8 tok/s, range 24.7-34.9 (n=3)
+long prompt tokens: [13863]  errors: 0 []
+model=Mistral-5-Nano-95B-MLX-64GB base_url=http://127.0.0.1:8090/v1
+code decode, 1 stream  tok/s: median 34.0, range 32.8-34.3 (n=3)  tokens [1024, 1024, 1024]
+long prefill           tok/s: median 492.4, range 478.8-496.0 (n=3)  prompt tokens [27652]
+long time to answer        s: median 56.2, range 55.8-57.8 (n=3)
+errors: 0 []

@@ -1,0 +1,11 @@
+model=qwen4-35b-a3b-mbp base_url=http://127.0.0.1:8000/v1
+decode, 1 stream      : median 88.2 tok/s, range 84.6-92.4 (n=3)
+aggregate, 8 streams  : median 207.1 tok/s, range 197.5-215.8 (n=3)
+prefill (~16k prompt) : median 1324.7 tok/s, range 1279.3-1488.9 (n=3)
+decode after 16k ctx  : median 87.7 tok/s, range 85.0-91.2 (n=3)
+long prompt tokens: [13274]  errors: 0 []
+model=qwen4-35b-a3b-mbp base_url=http://127.0.0.1:8000/v1
+code decode, 1 stream  tok/s: median 173.9, range 153.9-177.4 (n=3)  tokens [1024, 1024, 1024]
+long prefill           tok/s: median 1258.6, range 1254.4-1271.4 (n=3)  prompt tokens [26473]
+long time to answer        s: median 21.0, range 20.8-21.1 (n=3)
+errors: 0 []

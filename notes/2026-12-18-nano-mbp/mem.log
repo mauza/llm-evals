@@ -1,0 +1,15 @@
+qwen4-before Pageouts:=26121 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 51%
+qwen4-after Pageouts:=26121 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 45%
+mlx-before Pageouts:=26167 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 30%
+mlx-after Pageouts:=26174 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 25%
+q3km-before Pageouts:=26174 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 18%
+q3km-after Pageouts:=26174 Swapouts:=22264  swap_used=347.88M System-wide memory free percentage: 12%
+iq2m-before Pageouts:=28938 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 37%
+iq2m-after Pageouts:=28943 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 37%
+iq2m-before Pageouts:=28943 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 37%
+mlx-mmlu-before Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 30%
+mlx-mmlu-after Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 24%
+qwen4-mmlu-before Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 51%
+qwen4-mmlu-after Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 35%
+qwen4-mmlu-before Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 51%
+qwen4-mmlu-after Pageouts:=28981 Swapouts:=22536  swap_used=352.12M System-wide memory free percentage: 33%

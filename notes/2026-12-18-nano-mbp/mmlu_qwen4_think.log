@@ -1,0 +1,3 @@
+model=qwen4-35b-a3b-mbp extra={"chat_template_kwargs":{"enable_thinking":true},"top_p":0.95,"top_k":20}
+accuracy 174/210 = 82.9%  errors=0 no_answer=9 truncated=9  completion_tokens=265757 wall=1440s
+  biology:14/15  business:14/15  chemistry:14/15  computer science:14/15  economics:13/15  engineering:10/15  health:11/15  history:13/15  law:10/15  math:15/15  other:9/15  philosophy:9/15  physics:15/15  psychology:13/15
