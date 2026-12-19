@@ -8,7 +8,11 @@
 # MODE=extra: Glimmer without the DFlash drafter (bench_speed x2), then the
 # home-k8s hard_compare.py coding suite (8 turns, temp 0, thinking) on both arms.
 #
-#   ab_5090.sh QWEN4_PACK_DIR GLIMMER_DIR OUT_DIR      (MODE=mmlu|extra)
+# MODE=jarvis: ~/Projects/jarvis live evaluator (48 synthetic cases, tools stubbed),
+# alternating qwen4, glimmer x3. Jarvis sends enable_thinking=false, which Glimmer
+# ignores, so its server defaults to reasoning_effort low.
+#
+#   ab_5090.sh QWEN4_PACK_DIR GLIMMER_DIR OUT_DIR      (MODE=mmlu|extra|jarvis)
 set -uo pipefail
 PACKDIR=$1 GDIR=$2 OUT=$3
 EVALS=$(cd "$(dirname "$0")/../.." && pwd)
@@ -36,9 +40,10 @@ start_glimmer() {
     -m /m/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --alias m --host 0.0.0.0 --port 8080 \
     -ngl 999 -fa on -c 262144 -np 8 --kv-unified --jinja --metrics --no-webui \
     --model-draft /m/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --spec-type draft-dflash \
-    --spec-draft-n-max 15 -ngld 999 >/dev/null
+    --spec-draft-n-max 15 -ngld 999 "$@" >/dev/null
   wait-for -t 600 -- curl -sf -o /dev/null localhost:18100/health
 }
+start_glimmer_jarvis() { start_glimmer --chat-template-kwargs '{"reasoning_effort":"low"}'; }
 start_glimmer_nospec() {
   docker run -d --name ab-glimmer --gpus all -p 127.0.0.1:18100:8080 -v "$GDIR":/m:ro $LLAMA \
     -m /m/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --alias m --host 0.0.0.0 --port 8080 \
@@ -72,6 +77,20 @@ coding() {  # arm. Qwen4 gets enable_thinking; Glimmer ignores it and runs its d
 }
 
 stop_all
+if [[ ${MODE:-all} == jarvis ]]; then
+  for round in 1 2 3; do
+    for arm in qwen4 glimmer; do
+      log "jarvis $arm $round"
+      if [[ $arm == qwen4 ]]; then start_qwen4; else start_glimmer_jarvis; fi || { log "FAILED $arm"; stop_all; continue; }
+      (cd $HOME/Projects/jarvis && uv run --no-sync python -m jarvis.evaluate --live --url $URL \
+        --model m --split all --timeout 45 --budget 300 --output "$OUT/jarvis_${arm}_$round.json" \
+        > "$OUT/jarvis_${arm}_$round.log" 2>&1)
+      log "jarvis $arm $round: $(python3 -c 'import json,sys;s=json.load(open(sys.argv[1]))["summary"];print(s["passed"],"/",s["total"])' "$OUT/jarvis_${arm}_$round.json" 2>&1 | tail -1)"
+      logs $arm jarvis$round; stop_all
+    done
+  done
+  log done; exit
+fi
 if [[ ${MODE:-all} == extra ]]; then
   log "glimmer_nospec"; start_glimmer_nospec && {
     cd "$EVALS"; uv run python scripts/bench_speed.py --base-url $URL --model m --extra "$GLIM_LOW" \

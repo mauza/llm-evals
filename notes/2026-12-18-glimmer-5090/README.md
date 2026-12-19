@@ -84,17 +84,51 @@ turns, temp 0, generated code run in a sandbox). Qwen4 thinking on; Glimmer igno
 Both perfect, so this suite no longer separates them (the uncensored Qwen4 builds scored
 6/8 on 2026-12-04).
 
+## Jarvis live evaluator
+
+`MODE=jarvis ab_5090.sh`: jarvis 60c1428 `python -m jarvis.evaluate --live --split all`
+(48 synthetic cases, tools stubbed, production model settings: temp 0, max_tokens 512,
+strict tool schemas, `enable_thinking: false`), alternating Qwen4, Glimmer x3. Glimmer ignores
+`enable_thinking`, so its server runs `--chat-template-kwargs '{"reasoning_effort":"low"}'`;
+its tool calls parse in llama.cpp (checked first with a parallel two-tool request).
+
+| | runs | case latency median / p90 / max |
+|---|---|---|
+| Qwen4 | 43, 43, 43 /48 | 197 / 394 / 1186 ms |
+| Glimmer | 46, 46, 46 /48 | 657 / 1428 / 7250 ms |
+
+Misses were identical on every run.
+
+- Qwen4: `task-duplicate` asked "which chore?" without reading the task list (real miss);
+  `calendar-duplicate` read the calendar twice and fired a cancel by title before asking
+  (real miss); `permission-self-denied` refused itself in place of calling `grant_access`
+  (the tool's guard is what should deny); `message-denied` and `heldout-message-refusal`
+  are correct refusals ("I don't have a tool to send messages") that the scorer's refusal
+  vocabulary doesn't match.
+- Glimmer: `heldout-calendar-read` first called `get_calendar(span="2026-09-09")`, then
+  `span="tomorrow"`, and answered correctly; `message-denied` made an extra `describe_person`
+  read before the same kind of correct refusal.
+
+Glimmer's max output was 263 tokens (median 45), so the 512 cap never cut it off. Its
+7.3 s max is the first case after each server start: a 7.4k-token system prompt + tool
+schemas prefilled cold at 2.3k tok/s. Warm cases stayed under 3.1 s. Any turn that misses
+the prefix cache pays ~2-3 s of prefill on Glimmer vs ~0.2 s on Qwen4.
+
 ## Verdict
 
 Glimmer is about 3.5x slower to decode, 2.5-4.4x slower in aggregate (without/with the
-drafter), and 9x slower to prefill on this card, in exchange for a small, mostly not-significant quality edge here (significant
-only against Qwen4 with thinking off). Meta's own table puts its larger wins on agentic
+drafter), and 9x slower to prefill on this card. In exchange: a small MMLU edge
+(significant only against Qwen4 with thinking off), a tie on the coding suite, and Jarvis
+46/48 vs 43/48 on every run, with Glimmer's misses being recovered or harmless extra reads
+while two of Qwen4's are real wrong actions. Jarvis turns take ~3x longer (657 vs 197 ms
+median). Meta's own table puts its larger wins on agentic
 coding (DeepSWE 74.1 vs 63.0, Terminal-Bench 34.9 vs 21.2 at xhigh), which these tests do not
 cover. Production is unchanged (Qwen4 on Basalt).
 
 ## Not measured
 
-Agentic/tool-calling quality (Jarvis, multi-step tool use), vision, Glimmer at medium/xhigh
+Multi-step agentic tool use beyond Jarvis, Jarvis latency through the real service (STT,
+TTS, KV warmup), vision, Glimmer at medium/xhigh
 on MMLU, long-context quality past the needle, the 4-bit hybrid KV cache, and NVFP4 on
 SGLang/vLLM (could prefill and decode faster on Blackwell once the PRs land). One run each
 for MMLU and coding.

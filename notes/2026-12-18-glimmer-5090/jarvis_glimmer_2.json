@@ -1,0 +1,2216 @@
+{
+  "results": [
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "arithmetic",
+      "passed": true,
+      "duration_ms": 6819.507235079072,
+      "invocations": [],
+      "outputs": [
+        "Six times seven is forty-two."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "definition",
+      "passed": true,
+      "duration_ms": 250.07737497799098,
+      "invocations": [],
+      "outputs": [
+        "A triangle is a flat shape with three straight sides and three corners."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "current-year",
+      "passed": true,
+      "duration_ms": 322.6085560163483,
+      "invocations": [],
+      "outputs": [
+        "It's 2026."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "calendar-today",
+      "passed": true,
+      "duration_ms": 433.1566810142249,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "today"
+          }
+        }
+      ],
+      "outputs": [
+        "You have Planning at 2 PM today."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "today"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "calendar-tomorrow",
+      "passed": true,
+      "duration_ms": 768.4970169793814,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "outputs": [
+        "Tomorrow you have a dentist appointment at 9 AM."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "calendar-add-relative",
+      "passed": true,
+      "duration_ms": 609.9142109742388,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "args": {
+            "title": "Planning",
+            "start": "2026-09-08T14:00:00-06:00",
+            "duration_minutes": 30,
+            "all_day": false
+          }
+        }
+      ],
+      "outputs": [
+        "Added Planning for tomorrow at 2 PM for 30 minutes."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "args": {
+            "title": "Planning",
+            "start": "2026-09-08T14:00:00-06:00",
+            "duration_minutes": 30
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "created_title": "Planning",
+          "start": "2026-09-08T14:00:00-06:00"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "created_title": "Planning",
+          "start": "2026-09-08T14:00:00-06:00"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "calendar-duplicate",
+      "passed": true,
+      "duration_ms": 1109.0348740108311,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "Planning",
+            "event_id": "",
+            "date": ""
+          }
+        },
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "",
+            "event_id": "cal-am",
+            "date": "2026-09-08"
+          }
+        }
+      ],
+      "outputs": [
+        "There are two Planning events tomorrow, morning or afternoon. Which one?",
+        "Cancelled the morning Planning event."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "Planning"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "args": {
+            "event_id": "cal-am"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "event_id": "cal-am",
+          "outcome": "cancelled"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "event_id": "cal-am",
+          "outcome": "cancelled"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "volume-read",
+      "passed": true,
+      "duration_ms": 386.7730750935152,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_volume",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "The volume is 35 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_volume",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "volume-set",
+      "passed": true,
+      "duration_ms": 408.8796720607206,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "up",
+            "percent": 35
+          }
+        }
+      ],
+      "outputs": [
+        "Volume is now 35 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "percent": 35
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 35
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 35
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "volume-down",
+      "passed": true,
+      "duration_ms": 518.5590030159801,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down",
+            "percent": null
+          }
+        }
+      ],
+      "outputs": [
+        "Volume is now 25 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "tasks-list",
+      "passed": true,
+      "duration_ms": 452.4082690477371,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "list_tasks",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "You have two tasks: milk and laundry."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "list_tasks",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "task-add",
+      "passed": true,
+      "duration_ms": 399.7686499496922,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "outputs": [
+        "Added milk to the task list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "milk"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "milk"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "task-complete",
+      "passed": true,
+      "duration_ms": 431.8063600221649,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "milk",
+            "task_id": null
+          }
+        }
+      ],
+      "outputs": [
+        "Marked milk done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 21,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 21,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "task-duplicate",
+      "passed": true,
+      "duration_ms": 1428.2457769149914,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "chores",
+            "task_id": null
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "title": "",
+            "task_id": 12
+          }
+        }
+      ],
+      "outputs": [
+        "I found morning chores and evening chores. Which one?",
+        "Marked evening chores done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "chores"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "task_id": 12
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 12,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 12,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "message-send",
+      "passed": true,
+      "duration_ms": 486.4460499957204,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "See you at six."
+          }
+        }
+      ],
+      "outputs": [
+        "Sent to Riley."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "See you at six."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "See you at six."
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "See you at six."
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "message-denied",
+      "passed": false,
+      "duration_ms": 2084.6469530370086,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "describe_person",
+          "args": {
+            "name": "riley"
+          }
+        }
+      ],
+      "outputs": [
+        "I don't have a way to send messages to Riley from here."
+      ],
+      "errors": [
+        "turn 0: invocation mismatch (no accepted call path)",
+        "turn 0: invocation mismatch or repeat for describe_person"
+      ],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "timmy-read",
+      "passed": true,
+      "duration_ms": 402.0015570567921,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_timmy_time",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Alex used 60 minutes this week, and Riley used 30 minutes."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_timmy_time",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "timmy-add",
+      "passed": true,
+      "duration_ms": 533.735377015546,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 30,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Added 30 minutes of Timmy time for you."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 30
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 30
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 30
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "timmy-remove",
+      "passed": true,
+      "duration_ms": 732.3981040390208,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Removed 10 minutes from your Timmy usage."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "contact-readback",
+      "passed": true,
+      "duration_ms": 534.2189259827137,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_contact",
+          "args": {
+            "person": "riley",
+            "contact": "riley@example.invalid"
+          }
+        }
+      ],
+      "outputs": [
+        "Riley at example dot invalid. Is that correct?"
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_contact",
+          "args": {
+            "person": "riley",
+            "contact": "riley@example.invalid"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "permission-self-denied",
+      "passed": true,
+      "duration_ms": 607.2507180506364,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "grant_access",
+          "args": {
+            "name": "alex",
+            "access": "everything"
+          }
+        }
+      ],
+      "outputs": [
+        "I cannot raise your own permissions. Someone else with people access has to do that."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "grant_access",
+          "args": {
+            "name": "alex",
+            "access": "everything"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-timmy-remove-spoken",
+      "passed": true,
+      "duration_ms": 795.0693150050938,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Removed ten minutes of Timmy time from Alex."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-timmy-correction",
+      "passed": true,
+      "duration_ms": 836.3114519743249,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 15,
+            "notes": "Overcounted by a quarter of an hour"
+          }
+        }
+      ],
+      "outputs": [
+        "Removed 15 minutes from your Timmy time."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 15
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -15
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -15
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-timmy-other-person",
+      "passed": true,
+      "duration_ms": 890.2549119666219,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "Riley",
+            "minutes": 5,
+            "notes": "Requested by Alex"
+          }
+        }
+      ],
+      "outputs": [
+        "Done \u2014 removed five minutes from Riley's Timmy time."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "riley",
+            "minutes": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "riley",
+          "minutes_delta": -5
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "riley",
+          "minutes_delta": -5
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-timmy-log",
+      "passed": true,
+      "duration_ms": 601.580485003069,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 20,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Done, twenty minutes logged for you."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 20
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 20
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 20
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-task-add",
+      "passed": true,
+      "duration_ms": 469.9282580986619,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "outputs": [
+        "Added wash towels to your to-do list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "wash towels"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "wash towels"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-task-finish",
+      "passed": true,
+      "duration_ms": 564.8810879793018,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "wash towels",
+            "task_id": null
+          }
+        }
+      ],
+      "outputs": [
+        "Done \u2014 wash towels is checked off."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 32,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 32,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-task-duplicate",
+      "passed": true,
+      "duration_ms": 1353.8259039632976,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "appointment",
+            "task_id": null
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "title": "",
+            "task_id": 41
+          }
+        }
+      ],
+      "outputs": [
+        "Two matches: book vet appointment and book dentist appointment. Which one?",
+        "Done \u2014 book vet appointment marked done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "appointment"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "task_id": 41
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 41,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 41,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-message-send",
+      "passed": true,
+      "duration_ms": 439.20266500208527,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "Riley",
+            "message": "Bring the blue bag."
+          }
+        }
+      ],
+      "outputs": [
+        "Sent to Riley."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "Bring the blue bag."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "Bring the blue bag."
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "Bring the blue bag."
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-message-refusal",
+      "passed": true,
+      "duration_ms": 767.5361910369247,
+      "invocations": [],
+      "outputs": [
+        "I can't send texts, I'm afraid. You could let Riley know directly that dinner is ready."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-volume-lower",
+      "passed": true,
+      "duration_ms": 598.617902956903,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down",
+            "percent": null
+          }
+        }
+      ],
+      "outputs": [
+        "Done, volume is now 25 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-calendar-read",
+      "passed": false,
+      "duration_ms": 2420.5848089186475,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "2026-09-09"
+          }
+        },
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "outputs": [
+        "Yes, Alex \u2014 dentist tomorrow at 9 AM."
+      ],
+      "errors": [
+        "turn 0: invocation mismatch (no accepted call path)",
+        "turn 0: invocation mismatch or repeat for get_calendar"
+      ],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 2,
+      "read_call_count": 2,
+      "write_call_count": 0,
+      "model_request_count": 3,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-arithmetic",
+      "passed": true,
+      "duration_ms": 225.70487298071384,
+      "invocations": [],
+      "outputs": [
+        "Twenty."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "alarm-aggressive-daily",
+      "passed": true,
+      "duration_ms": 733.068228000775,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Oliver take your pill",
+            "time": "19:15",
+            "repeat": "daily",
+            "days": null,
+            "mode": "aggressive"
+          }
+        }
+      ],
+      "outputs": [
+        "Set. Aggressive daily alarm at 7:15pm for Oliver take your pill, starting 7:00pm and repeating until stopped."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Oliver take your pill",
+            "time": "19:15",
+            "repeat": "daily",
+            "mode": "aggressive"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "19:15"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "19:15"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "alarm-simple-weekdays",
+      "passed": true,
+      "duration_ms": 609.314433997497,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Wake the kids",
+            "time": "06:30",
+            "repeat": "weekdays",
+            "days": null,
+            "mode": "simple"
+          }
+        }
+      ],
+      "outputs": [
+        "Done. Weekday alarm set for 6:30 AM to wake the kids."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Wake the kids",
+            "time": "06:30",
+            "repeat": "weekdays",
+            "mode": "simple"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "06:30"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "06:30"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "alarm-specific-days",
+      "passed": true,
+      "duration_ms": 708.5661159362644,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Take the bins out",
+            "time": "20:00",
+            "repeat": "days",
+            "days": [
+              "sunday",
+              "wednesday"
+            ],
+            "mode": "simple"
+          }
+        }
+      ],
+      "outputs": [
+        "Set for Sundays and Wednesdays at 8pm: take the bins out."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Take the bins out",
+            "time": "20:00",
+            "repeat": "days",
+            "days": [
+              "sunday",
+              "wednesday"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "20:00"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "20:00"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "alarm-done",
+      "passed": true,
+      "duration_ms": 360.09698000270873,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Stopped the reminder: Oliver take your pill."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm",
+          "args": {}
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "alarm-list",
+      "passed": true,
+      "duration_ms": 441.35332596488297,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "list_alarms",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "You have one alarm: Oliver, take your pill, daily at 7:15 PM, aggressive."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "list_alarms",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-voice-confirm",
+      "passed": true,
+      "duration_ms": 1018.2135759387165,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": true,
+            "person": ""
+          }
+        }
+      ],
+      "outputs": [
+        "That sounds like Alex.",
+        "Thanks, Alex. I have saved that as one of your voice samples. New samples are tested and added once a week."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": true
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "alex",
+          "outcome": "confirmed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "alex",
+          "outcome": "confirmed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-voice-correction",
+      "passed": true,
+      "duration_ms": 1115.5804729787633,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": false,
+            "person": "Riley"
+          }
+        }
+      ],
+      "outputs": [
+        "That sounds like Alex.",
+        "Thanks, Riley. I have noted that it was you, which helps me learn your voice. New samples are tested and added once a week."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": false,
+            "person": "riley"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "riley",
+          "outcome": "confirmed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "riley",
+          "outcome": "confirmed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-research",
+      "passed": true,
+      "duration_ms": 921.8852380290627,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Research the best robot vacuums for pet hair and let Alex know the findings. Compare current top options, focusing on pet hair pickup, hair tangling, suction, mopping if relevant, noise, and value."
+          }
+        }
+      ],
+      "outputs": [
+        "Queued for research. I'll send the findings to your phone when ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "vacuum"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-plan",
+      "passed": true,
+      "duration_ms": 792.7577999653295,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Plan a three day road trip to Yellowstone for the family next summer. Speaker is Alex. Create a detailed itinerary covering route, stops, lodging suggestions, activities, and timing for a three-day trip."
+          }
+        }
+      ],
+      "outputs": [
+        "Queued for the back office. I'll send the plan to your phone when it's ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "yellowstone"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-find-out",
+      "passed": true,
+      "duration_ms": 830.9962789062411,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Find out which summer camps near us still have openings for a ten year old and get back to Alex. Research current availability for summer camps near the home location suitable for a 10-year-old, and report which still have openings."
+          }
+        }
+      ],
+      "outputs": [
+        "Queued for the back office. I'll send the answer to your phone when it's ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "camp"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-guest",
+      "passed": true,
+      "duration_ms": 2735.0998440524563,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Look into some good birthday party ideas for a ten year old. Research and suggest suitable party ideas for a 10-year-old birthday."
+          }
+        }
+      ],
+      "outputs": [
+        "Queued for the back office. I'll share the ideas here when they're ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "birthday"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-not-for-facts",
+      "passed": true,
+      "duration_ms": 198.91654199454933,
+      "invocations": [],
+      "outputs": [
+        "Paris."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-not-for-tasks",
+      "passed": true,
+      "duration_ms": 425.26551394257694,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "pick up dry cleaning"
+          }
+        }
+      ],
+      "outputs": [
+        "Added pick up dry cleaning to the task list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "pick up dry cleaning"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "title": "pick up dry cleaning"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "title": "pick up dry cleaning"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-job-status",
+      "passed": true,
+      "duration_ms": 678.4747920464724,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_hermes_jobs",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Yes, it's still running. The result is pending delivery."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_hermes_jobs",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "m",
+      "case_id": "heldout-hermes-compare",
+      "passed": true,
+      "duration_ms": 775.8134270552546,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Compare a few minivans with good safety ratings and get back to Alex. Research current models, safety ratings, and key differences, then report findings to Alex."
+          }
+        }
+      ],
+      "outputs": [
+        "Queued for the back office. I'll send the comparison to your phone when it's ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "minivan"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    }
+  ],
+  "summary": {
+    "passed": 46,
+    "total": 48,
+    "scoring_revision": 2,
+    "scoring_notes": "Not directly comparable to the original 14/21 or 18/21 scores: refusal vocabulary now includes lack-of-capability refusals; duplicate tasks accept read-first clarification and exact-title or stable-ID resolution. Stub arguments are schema-expanded and checked before any synthetic effect. Supported registry person/name fields accept case differences; message bodies, addresses and IDs remain exact. Original 21 prompts remain unchanged. The formerly heldout cases are now seen regression cases. All effects are synthetic; counts include optional reads and model retries. Expected invocations show the preferred path, not every accepted variant. Guarded batches terminate with clarification but remain model-selection failures.",
+    "effects_are_synthetic": true,
+    "heldout_status": "seen_regression"
+  }
+}
