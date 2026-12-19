@@ -1,0 +1,36 @@
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 116.1 tok/s, range 114.8-117.4 (n=2)
+aggregate, 8 streams  : median 272.3 tok/s, range 249.0-295.6 (n=2)
+prefill (~16k prompt) : median 4103.6 tok/s, range 4079.7-4127.4 (n=2)
+decode after 16k ctx  : median 111.2 tok/s, range 108.3-114.1 (n=2)
+long prompt tokens: [13398]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 351.9, range 347.1-356.7 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 3604.2, range 3601.5-3606.9 (n=2)  prompt tokens [82692]
+long time to answer        s: median 22.9, range 22.9-23.0 (n=2)
+errors: 0 []
+23738 MiB, 536.48 W, 2722 MHz
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 106.0 tok/s, range 104.8-107.1 (n=2)
+aggregate, 8 streams  : median 266.1 tok/s, range 237.8-294.4 (n=2)
+prefill (~16k prompt) : median 4079.6 tok/s, range 4075.6-4083.7 (n=2)
+decode after 16k ctx  : median 125.6 tok/s, range 124.5-126.7 (n=2)
+long prompt tokens: [13399]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 357.1, range 356.1-358.2 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 3594.2, range 3589.7-3598.6 (n=2)  prompt tokens [82690]
+long time to answer        s: median 23.0, range 23.0-23.0 (n=2)
+errors: 0 []
+23738 MiB, 548.31 W, 2670 MHz
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 108.0 tok/s, range 105.3-110.6 (n=2)
+aggregate, 8 streams  : median 271.6 tok/s, range 243.8-299.5 (n=2)
+prefill (~16k prompt) : median 4088.0 tok/s, range 4075.5-4100.5 (n=2)
+decode after 16k ctx  : median 117.0 tok/s, range 113.5-120.5 (n=2)
+long prompt tokens: [13396]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 359.3, range 358.0-360.5 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 3597.5, range 3597.1-3598.0 (n=2)  prompt tokens [82692]
+long time to answer        s: median 23.0, range 23.0-23.0 (n=2)
+errors: 0 []
+23702 MiB, 562.24 W, 2587 MHz

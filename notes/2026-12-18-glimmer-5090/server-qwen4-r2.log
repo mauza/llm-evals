@@ -1,0 +1,52 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] hosts    basalt-qwen4-35b.llm-gateway,basalt-qwen4-35b.llm-gateway.svc.cluster.local,basalt-qwen4-35b
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] network  http://172.17.0.3:8080/v1
+[server] warning  no api key, open to the network (--api-key KEY)
+[server] m  reserve=3072MiB kv=int8 ctx=262144 ple-io=direct max-running=8 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0
+[server] engine log: /tmp/home/.cache/basalt/2b6e2668d86e1b56/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=17.5GB pool-affinity=auto pool=7
+[server] ram      floor 5.2 GiB (0.0 file cache) of 46.0 GiB free, 0.0 GiB experts on SSD, RAM copy target 0.0 GiB
+[server] placed   ram 0.5GiB 0.2s
+[server] placed   cuda0 19.1GiB 3.5s
+[server] loading model weights [========================]  19.6/19.6 GiB  5688 MB/s
+[server] loaded   19.6GiB 13.8s  cuda0=19.1GiB ram=0.5GiB
+[server] kv       0.1/21.5GiB cuda0 elastic slots=8 ceiling=1897728
+[server] slots    slots 8 × up to 262144 ctx, others queue
+[server] weights  loaded, ctx=262144 images=on
+[server] video    on, FFmpeg 6 (libavformat 60.16.100) from /lib/x86_64-linux-gnu/libavformat.so.60
+[server] s1 done  pp=52/0c 0.0s  tg=32 331.6t/s acc=67% dl=1.9  ttft=0.0s  end=length
+[server] live | s2 tg=347/512 368.6t/s | total 369t/s
+[server] s2 done  pp=50/0c 0.1s  tg=512 373.7t/s acc=56% dl=1.6  ttft=0.1s  end=length
+[server] live | s1 tg=303/512 180.6t/s | s2 tg=285/512 170.0t/s | s3 tg=299/512 154.7t/s | s4 tg=281/512 167.6t/s | s5 tg=306/512 182.5t/s | s6 tg=291/512 173.5t/s | s7 tg=283/512 168.8t/s | s8 tg=290/512 173.0t/s | total 1371t/s
+[server] s5 done  pp=51/0c 0.0s  tg=512 176.0t/s acc=61% dl=1.8  ttft=0.3s  end=length
+[server] s3 done  pp=52/0c 0.1s  tg=512 162.9t/s acc=59% dl=1.7  ttft=0.1s  end=length
+[server] s8 done  pp=50/0c 0.0s  tg=512 172.3t/s acc=60% dl=1.7  ttft=0.3s  end=length
+[server] s1 done  pp=52/0c 0.0s  tg=512 173.4t/s acc=56% dl=1.7  ttft=0.3s  end=length
+[server] s7 done  pp=53/0c 0.0s  tg=512 166.9t/s acc=55% dl=1.6  ttft=0.3s  end=length
+[server] s4 done  pp=52/0c 0.0s  tg=512 158.2t/s acc=57% dl=1.6  ttft=0.3s  end=length
+[server] s6 done  pp=53/0c 0.0s  tg=512 161.4t/s acc=58% dl=1.6  ttft=0.3s  end=length
+[server] s2 done  pp=51/0c 0.0s  tg=512 165.8t/s acc=55% dl=1.5  ttft=0.3s  end=length
+[server] live | s5 tg=236/256 379.2t/s | total 379t/s
+[server] s5 done  pp=13273/0c 0.3s 38618t/s  tg=256 363.5t/s acc=62% dl=1.6  ttft=0.4s  end=length
+[server] s3 done  pp=52/0c 0.0s  tg=512 406.5t/s acc=57% dl=1.7  ttft=0.0s  end=length
+[server] live | s1 tg=123/512 129.5t/s | s2 tg=110/512 159.1t/s | s3 tg=113/512 163.5t/s | s4 tg=116/512 167.9t/s | s5 tg=122/512 176.4t/s | s6 tg=131/512 189.4t/s | s7 tg=120/512 173.7t/s | s8 tg=128/512 185.2t/s | total 1345t/s
+[server] live | s1 tg=452/512 167.3t/s | s2 tg=484/512 179.1t/s | s3 tg=488/512 180.6t/s | s4 tg=461/512 170.6t/s | s5 tg=484/512 179.1t/s | s6 tg=501/512 185.4t/s | s7 tg=467/512 172.8t/s | s8 tg=468/512 158.1t/s | total 1393t/s
+[server] s6 done  pp=53/0c 0.0s  tg=512 177.3t/s acc=59% dl=1.7  ttft=0.3s  end=length
+[server] s3 done  pp=52/0c 0.0s  tg=512 180.4t/s acc=56% dl=1.7  ttft=0.3s  end=length
+[server] s2 done  pp=52/0c 0.0s  tg=512 174.6t/s acc=58% dl=1.7  ttft=0.3s  end=length
+[server] s5 done  pp=52/0c 0.0s  tg=512 175.7t/s acc=55% dl=1.7  ttft=0.3s  end=length
+[server] s7 done  pp=51/0c 0.0s  tg=512 165.3t/s acc=58% dl=1.6  ttft=0.3s  end=length
+[server] s8 done  pp=54/0c 0.0s  tg=512 160.8t/s acc=58% dl=1.6  ttft=0.1s  end=length
+[server] s1 done  pp=53/0c 0.0s  tg=512 161.3t/s acc=57% dl=1.6  ttft=0.3s  end=length
+[server] s4 done  pp=51/0c 0.0s  tg=512 164.4t/s acc=59% dl=1.6  ttft=0.3s  end=length
+[server] s6 done  pp=13275/0c 0.3s 39056t/s  tg=256 361.7t/s acc=59% dl=1.6  ttft=0.4s  end=length
+[server] s1 done  pp=26/0c 0.0s  tg=8 286.7t/s acc=39% dl=1.6  ttft=0.0s  end=length
+[server] live | s2 tg=693/1024 831.3t/s | total 831t/s
+[server] s2 done  pp=81/0c 0.2s  tg=1024 869.6t/s acc=79% dl=4.8  ttft=0.2s  end=length
+[server] live | s5 tg=1/512 | total 0t/s
+[server] s5 done  pp=82571/0c 2.4s 33824t/s  tg=7 278.9t/s acc=100% dl=2.3  ttft=2.5s  end=stop
+[server] s7 done  pp=82/0c 0.0s  tg=1024 902.0t/s acc=80% dl=4.9  ttft=0.0s  end=length
+[server] live | s8 tg=1/512 | total 0t/s
+[server] s8 done  pp=82571/0c 2.5s 32939t/s  tg=7 276.7t/s acc=80% dl=2.3  ttft=2.5s  end=stop

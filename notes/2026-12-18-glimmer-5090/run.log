@@ -1,0 +1,34 @@
+20:53:00 round 1: qwen4
+20:53:53 round 1: glimmer
+20:55:53 round 2: qwen4
+20:56:45 round 2: glimmer
+20:58:46 round 3: qwen4
+20:59:39 round 3: glimmer
+21:01:39 mmlu qwen4
+21:02:09 mmlu qwen4_nothink
+21:02:09 mmlu qwen4_nothink: ModuleNotFoundError: No module named 'pyarrow'
+21:02:09 mmlu qwen4_think
+21:02:09 mmlu qwen4_think: ModuleNotFoundError: No module named 'pyarrow'
+21:02:11 mmlu glimmer
+21:02:21 mmlu glimmer_low
+21:02:21 mmlu glimmer_low: ModuleNotFoundError: No module named 'pyarrow'
+21:02:21 mmlu glimmer_high
+21:02:21 mmlu glimmer_high: ModuleNotFoundError: No module named 'pyarrow'
+21:02:22 done
+21:02:34 mmlu qwen4
+21:03:04 mmlu qwen4_nothink
+21:04:16 mmlu qwen4_nothink:   biology:14/15  business:13/15  chemistry:14/15  computer science:13/15  economics:13/15  engineering:12/15  health:9/15  history:12/15  law:11/15  math:15/15  other:9/15  philosophy:6/15  physics:14/15  psychology:11/15
+21:04:16 mmlu qwen4_think
+21:06:50 mmlu qwen4_think:   biology:14/15  business:14/15  chemistry:14/15  computer science:12/15  economics:13/15  engineering:10/15  health:10/15  history:12/15  law:9/15  math:15/15  other:10/15  philosophy:11/15  physics:15/15  psychology:12/15
+21:06:51 mmlu glimmer
+21:07:01 mmlu glimmer_low
+21:09:40 mmlu glimmer_low:   biology:14/15  business:14/15  chemistry:14/15  computer science:14/15  economics:13/15  engineering:13/15  health:12/15  history:12/15  law:13/15  math:15/15  other:7/15  philosophy:9/15  physics:15/15  psychology:12/15
+21:09:40 mmlu glimmer_high
+21:31:12 mmlu glimmer_high:   biology:13/15  business:13/15  chemistry:13/15  computer science:14/15  economics:12/15  engineering:12/15  health:12/15  history:11/15  law:11/15  math:15/15  other:9/15  philosophy:10/15  physics:15/15  psychology:13/15
+21:31:12 done
+21:31:26 glimmer_nospec
+21:32:55 coding qwen4
+21:34:31 coding qwen4: 8/8 turns passed
+21:34:42 coding glimmer
+21:38:24 coding glimmer: 8/8 turns passed
+21:38:24 done

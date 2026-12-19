@@ -1,0 +1,36 @@
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 374.9 tok/s, range 367.2-382.5 (n=2)
+aggregate, 8 streams  : median 1175.3 tok/s, range 1132.2-1218.3 (n=2)
+prefill (~16k prompt) : median 37859.9 tok/s, range 37590.1-38129.7 (n=2)
+decode after 16k ctx  : median 334.8 tok/s, range 314.8-354.9 (n=2)
+long prompt tokens: [13275]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 919.7, range 906.8-932.6 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 33280.6, range 32789.7-33771.5 (n=2)  prompt tokens [82573]
+long time to answer        s: median 2.5, range 2.4-2.5 (n=2)
+errors: 0 []
+26175 MiB, 576.20 W, 2722 MHz
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 391.6 tok/s, range 375.1-408.1 (n=2)
+aggregate, 8 streams  : median 1225.1 tok/s, range 1201.8-1248.5 (n=2)
+prefill (~16k prompt) : median 35893.9 tok/s, range 34847.2-36940.5 (n=2)
+decode after 16k ctx  : median 374.1 tok/s, range 368.4-379.9 (n=2)
+long prompt tokens: [13273]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 896.1, range 879.4-912.8 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 33049.1, range 32614.3-33483.8 (n=2)  prompt tokens [82571]
+long time to answer        s: median 2.5, range 2.5-2.5 (n=2)
+errors: 0 []
+26574 MiB, 577.24 W, 2692 MHz
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 384.5 tok/s, range 368.6-400.4 (n=2)
+aggregate, 8 streams  : median 1148.2 tok/s, range 1090.1-1206.2 (n=2)
+prefill (~16k prompt) : median 37566.9 tok/s, range 37375.7-37758.1 (n=2)
+decode after 16k ctx  : median 356.3 tok/s, range 339.0-373.6 (n=2)
+long prompt tokens: [13273]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 795.4, range 754.0-836.8 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 33050.8, range 32622.7-33478.9 (n=2)  prompt tokens [82572]
+long time to answer        s: median 2.5, range 2.5-2.5 (n=2)
+errors: 0 []
+26572 MiB, 568.26 W, 2685 MHz

@@ -1,0 +1,462 @@
+[
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 1,
+    "seconds": 21.442483145045117,
+    "usage": {
+      "completion_tokens": 3514,
+      "prompt_tokens": 231,
+      "total_tokens": 3745,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom collections.abc import Mapping\n\n__all__ = [\"ledger\"]\n\n\ndef ledger(events):\n    \"\"\"Return a dict mapping account -> integer balance.\n\n    Each event has ``id``, ``account``, and ``amount`` (integer cents).\n    A duplicate ``id`` with identical ``account`` and ``amount`` is\n    ignored. A duplicate ``id`` with different ``account`` or ``amount``\n    raises ``ValueError``. The input is never mutated.\n    \"\"\"\n    seen = {}\n    balances = {}\n\n    for event in events:\n        if isinstance(event, Mapping):\n            event_id = event[\"id\"]\n            account = event[\"account\"]\n            amount = event[\"amount\"]\n        elif isinstance(event, (list, tuple)):\n            event_id, account, amount = event\n        else:\n            event_id = event.id\n            account = event.account\n            amount = event.amount\n\n        if not isinstance(event_id, str):\n            raise TypeError(\"event id must be a string\")\n        if not isinstance(account, str):\n            raise TypeError(\"account must be a string\")\n        if isinstance(amount, bool) or not isinstance(amount, int):\n            raise TypeError(\"amount must be an integer\")\n\n        if event_id in seen:\n            if seen[event_id] != (account, amount):\n                raise ValueError(\n                    f\"conflicting duplicate event id: {event_id!r}\"\n                )\n            continue\n\n        seen[event_id] = (account, amount)\n        balances[account] = balances.get(account, 0) + amount\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 2,
+    "seconds": 32.204301897087134,
+    "usage": {
+      "completion_tokens": 6493,
+      "prompt_tokens": 600,
+      "total_tokens": 7093,
+      "prompt_tokens_details": {
+        "cached_tokens": 226
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom collections.abc import Mapping\n\n__all__ = [\"ledger\"]\n\n\ndef _validate_amount(amount):\n    if isinstance(amount, bool):\n        raise ValueError(\"amount must be an integer, not a bool\")\n    if not isinstance(amount, int):\n        raise TypeError(\"amount must be an integer\")\n\n\ndef _validate_string(value, name):\n    if not isinstance(value, str):\n        raise TypeError(f\"{name} must be a string\")\n\n\ndef ledger(events, opening=None):\n    \"\"\"Return a dict mapping account -> integer balance.\n\n    Events are applied in input order. ``opening`` balances are copied\n    and never mutated. A duplicate ``id`` with identical ``account``\n    and ``amount`` is ignored; a conflicting duplicate raises\n    ``ValueError``. Bool amounts and negative resulting balances\n    raise ``ValueError``. The input is never mutated.\n    \"\"\"\n    balances = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\"opening must be a mapping or None\")\n        for account, amount in opening.items():\n            _validate_string(account, \"account\")\n            _validate_amount(amount)\n            if amount < 0:\n                raise ValueError(\"opening balance must not be negative\")\n            balances[account] = amount\n\n    seen = {}\n\n    for event in events:\n        if isinstance(event, Mapping):\n            event_id = event[\"id\"]\n            account = event[\"account\"]\n            amount = event[\"amount\"]\n        elif (\n            hasattr(event, \"id\")\n            and hasattr(event, \"account\")\n            and hasattr(event, \"amount\")\n        ):\n            event_id = event.id\n            account = event.account\n            amount = event.amount\n        elif isinstance(event, (list, tuple)):\n            event_id, account, amount = event\n        else:\n            event_id = event.id\n            account = event.account\n            amount = event.amount\n\n        _validate_string(event_id, \"id\")\n        _validate_string(account, \"account\")\n        _validate_amount(amount)\n\n        if event_id in seen:\n            if seen[event_id] != (account, amount):\n                raise ValueError(\n                    f\"conflicting duplicate event id: {event_id!r}\"\n                )\n            continue\n\n        seen[event_id] = (account, amount)\n        new_balance = balances.get(account, 0) + amount\n        if new_balance < 0:\n            raise ValueError(\n                f\"negative resulting balance for account: {account!r}\"\n            )\n        balances[account] = new_balance\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 3,
+    "seconds": 51.093621417996474,
+    "usage": {
+      "completion_tokens": 9710,
+      "prompt_tokens": 1205,
+      "total_tokens": 10915,
+      "prompt_tokens_details": {
+        "cached_tokens": 595
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom collections.abc import Mapping\n\n__all__ = [\"ledger\"]\n\n\ndef _validate_string(value, name):\n    if not isinstance(value, str):\n        raise TypeError(f\"{name} must be a string\")\n\n\ndef _validate_amount(amount):\n    if isinstance(amount, bool):\n        raise ValueError(\"amount must be an integer, not a bool\")\n    if not isinstance(amount, int):\n        raise TypeError(\"amount must be an integer\")\n\n\ndef _extract_event(event):\n    \"\"\"Return (event_id, account, has_amount, amount, has_reversal, reversal_of).\"\"\"\n    if isinstance(event, Mapping):\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        has_amount = \"amount\" in event and event[\"amount\"] is not None\n        has_reversal = \"reversal_of\" in event and event[\"reversal_of\"] is not None\n        amount = event[\"amount\"] if has_amount else None\n        reversal_of = event[\"reversal_of\"] if has_reversal else None\n    elif hasattr(event, \"id\") and hasattr(event, \"account\"):\n        event_id = event.id\n        account = event.account\n        amount = getattr(event, \"amount\", None)\n        reversal_of = getattr(event, \"reversal_of\", None)\n        has_amount = amount is not None\n        has_reversal = reversal_of is not None\n    elif isinstance(event, (list, tuple)):\n        if len(event) == 3:\n            event_id, account, third = event\n            if isinstance(third, str):\n                has_amount = False\n                has_reversal = True\n                amount = None\n                reversal_of = third\n            else:\n                has_amount = True\n                has_reversal = False\n                amount = third\n                reversal_of = None\n        elif len(event) == 4:\n            event_id, account, amount, reversal_of = event\n            has_amount = amount is not None\n            has_reversal = reversal_of is not None\n        else:\n            raise ValueError(\"event tuple must have 3 or 4 elements\")\n    else:\n        event_id = event.id\n        account = event.account\n        amount = getattr(event, \"amount\", None)\n        reversal_of = getattr(event, \"reversal_of\", None)\n        has_amount = amount is not None\n        has_reversal = reversal_of is not None\n\n    if has_amount and has_reversal:\n        raise ValueError(\"event must have either amount or reversal_of, not both\")\n    if not has_amount and not has_reversal:\n        raise ValueError(\"event must have either amount or reversal_of\")\n\n    return event_id, account, has_amount, amount, has_reversal, reversal_of\n\n\ndef ledger(events, opening=None):\n    \"\"\"Return a dict mapping account -> integer balance.\n\n    Events are applied in input order. ``opening`` balances are copied\n    and never mutated. Each event has either ``amount`` or\n    ``reversal_of``, never both. A reversal must reference an earlier\n    ordinary event in this batch on the same account and undoes its\n    amount; an ordinary event may be reversed only once. A duplicate\n    ``id`` with identical data is ignored; a conflicting duplicate\n    raises ``ValueError``. Bool amounts and negative resulting\n    balances raise ``ValueError``. Zero-balance accounts are retained.\n    The input is never mutated.\n    \"\"\"\n    balances = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\"opening must be a mapping or None\")\n        for account, amount in opening.items():\n            _validate_string(account, \"account\")\n            _validate_amount(amount)\n            if amount < 0:\n                raise ValueError(\"opening balance must not be negative\")\n            balances[account] = amount\n\n    seen = {}  # id -> (\"amount\", account, amount) or (\"reversal\", account, reversal_of)\n    ordinary = {}  # id -> (account, amount) for ordinary events only\n    reversed_ids = set()\n\n    for event in events:\n        event_id, account, has_amount, amount, has_reversal, reversal_of = (\n            _extract_event(event)\n        )\n\n        _validate_string(event_id, \"id\")\n        _validate_string(account, \"account\")\n\n        if has_amount:\n            _validate_amount(amount)\n            canonical = (\"amount\", account, amount)\n        else:\n            if not isinstance(reversal_of, str):\n                raise TypeError(\"reversal_of must be a string\")\n            canonical = (\"reversal\", account, reversal_of)\n\n        if event_id in seen:\n            if seen[event_id] != canonical:\n                raise ValueError(f\"conflicting duplicate event id: {event_id!r}\")\n            continue\n\n        if has_amount:\n            new_balance = balances.get(account, 0) + amount\n            if new_balance < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account: {account!r}\"\n                )\n            seen[event_id] = canonical\n            ordinary[event_id] = (account, amount)\n            balances[account] = new_balance\n        else:\n            if reversal_of not in ordinary:\n                raise ValueError(\n                    f\"reversal references unknown or non-ordinary event: {reversal_of!r}\"\n                )\n            orig_account, orig_amount = ordinary[reversal_of]\n            if orig_account != account:\n                raise ValueError(\n                    f\"reversal account does not match original event: {reversal_of!r}\"\n                )\n            if reversal_of in reversed_ids:\n                raise ValueError(f\"event already reversed: {reversal_of!r}\")\n            new_balance = balances.get(account, 0) - orig_amount\n            if new_balance < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account: {account!r}\"\n                )\n            seen[event_id] = canonical\n            reversed_ids.add(reversal_of)\n            balances[account] = new_balance\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 4,
+    "seconds": 40.70178088499233,
+    "usage": {
+      "completion_tokens": 8653,
+      "prompt_tokens": 2514,
+      "total_tokens": 11167,
+      "prompt_tokens_details": {
+        "cached_tokens": 1200
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom collections.abc import Mapping\n\n__all__ = [\"ledger\", \"reconcile\"]\n\n_MISSING = object()\n\n\ndef _validate_string(value, name):\n    if not isinstance(value, str):\n        raise TypeError(f\"{name} must be a string\")\n\n\ndef _validate_amount(amount):\n    if isinstance(amount, bool):\n        raise ValueError(\"amount must be an integer, not a bool\")\n    if not isinstance(amount, int):\n        raise TypeError(\"amount must be an integer\")\n\n\ndef _extract_event(event):\n    \"\"\"Return (event_id, account, kind, value).\n\n    kind is \"amount\" with value the integer amount, or \"reversal\"\n    with value the reversal_of id. An event must have exactly one\n    of amount / reversal_of (None counts as absent).\n    \"\"\"\n    if isinstance(event, Mapping):\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        amount_value = event.get(\"amount\", _MISSING)\n        reversal_value = event.get(\"reversal_of\", _MISSING)\n        has_amount = amount_value is not _MISSING and amount_value is not None\n        has_reversal = (\n            reversal_value is not _MISSING and reversal_value is not None\n        )\n        amount = amount_value if has_amount else None\n        reversal_of = reversal_value if has_reversal else None\n    elif hasattr(event, \"id\") and hasattr(event, \"account\"):\n        event_id = event.id\n        account = event.account\n        amount = getattr(event, \"amount\", None)\n        reversal_of = getattr(event, \"reversal_of\", None)\n        has_amount = amount is not None\n        has_reversal = reversal_of is not None\n    elif isinstance(event, (list, tuple)):\n        if len(event) == 3:\n            event_id, account, third = event\n            if isinstance(third, str):\n                has_amount = False\n                has_reversal = True\n                amount = None\n                reversal_of = third\n            else:\n                has_amount = True\n                has_reversal = False\n                amount = third\n                reversal_of = None\n        elif len(event) == 4:\n            event_id, account, amount, reversal_of = event\n            has_amount = amount is not None\n            has_reversal = reversal_of is not None\n        else:\n            raise ValueError(\"event sequence must have 3 or 4 elements\")\n    else:\n        raise TypeError(\n            \"event must be a mapping, an object with id/account \"\n            \"attributes, or a sequence\"\n        )\n\n    if has_amount and has_reversal:\n        raise ValueError(\n            \"event must have either amount or reversal_of, not both\"\n        )\n    if not has_amount and not has_reversal:\n        raise ValueError(\"event must have either amount or reversal_of\")\n\n    if has_amount:\n        return event_id, account, \"amount\", amount\n    return event_id, account, \"reversal\", reversal_of\n\n\ndef _process(events, opening):\n    \"\"\"Single pass over events; return (balances, applied).\"\"\"\n    balances = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\"opening must be a mapping or None\")\n        for account, amount in opening.items():\n            _validate_string(account, \"account\")\n            _validate_amount(amount)\n            if amount < 0:\n                raise ValueError(\"opening balance must not be negative\")\n            balances[account] = amount\n\n    seen = {}  # id -> (\"amount\", account, amount) | (\"reversal\", account, reversal_of)\n    ordinary = {}  # id -> (account, amount), ordinary events only\n    reversed_ids = set()\n    applied = 0\n\n    for event in events:\n        event_id, account, kind, value = _extract_event(event)\n\n        _validate_string(event_id, \"id\")\n        _validate_string(account, \"account\")\n\n        if kind == \"amount\":\n            _validate_amount(value)\n            canonical = (\"amount\", account, value)\n        else:\n            if not isinstance(value, str):\n                raise TypeError(\"reversal_of must be a string\")\n            canonical = (\"reversal\", account, value)\n\n        if event_id in seen:\n            if seen[event_id] != canonical:\n                raise ValueError(\n                    f\"conflicting duplicate event id: {event_id!r}\"\n                )\n            continue\n\n        if kind == \"amount\":\n            new_balance = balances.get(account, 0) + value\n            if new_balance < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account: {account!r}\"\n                )\n            seen[event_id] = canonical\n            ordinary[event_id] = (account, value)\n            balances[account] = new_balance\n            applied += 1\n        else:\n            if value not in ordinary:\n                raise ValueError(\n                    \"reversal references unknown or non-ordinary event: \"\n                    f\"{value!r}\"\n                )\n            orig_account, orig_amount = ordinary[value]\n            if orig_account != account:\n                raise ValueError(\n                    f\"reversal account does not match original event: {value!r}\"\n                )\n            if value in reversed_ids:\n                raise ValueError(f\"event already reversed: {value!r}\")\n            new_balance = balances.get(account, 0) - orig_amount\n            if new_balance < 0:\n                raise ValueError(\n                    f\"negative resulting balance for account: {account!r}\"\n                )\n            seen[event_id] = canonical\n            reversed_ids.add(value)\n            balances[account] = new_balance\n            applied += 1\n\n    return balances, applied\n\n\ndef ledger(events, opening=None):\n    \"\"\"Return a dict mapping account -> integer balance.\n\n    Events are applied in input order. ``opening`` balances are\n    copied and never mutated. Each event has either ``amount`` or\n    ``reversal_of``, never both. A reversal must reference an\n    earlier ordinary event in this batch on the same account and\n    undoes its amount; an ordinary event may be reversed only\n    once. A duplicate ``id`` with identical data is ignored; a\n    conflicting duplicate raises ``ValueError``. Bool amounts and\n    negative resulting balances raise ``ValueError``. Zero-balance\n    accounts are retained. The input is never mutated. Generator\n    inputs are supported.\n    \"\"\"\n    balances, _applied = _process(events, opening)\n    return balances\n\n\ndef reconcile(events, opening=None):\n    \"\"\"Return {\"balances\": ledger result, \"applied\": N}.\n\n    N counts unique accepted ordinary and reversal events,\n    excluding duplicate IDs. An ordinary zero-amount event counts.\n    Generator inputs are supported (single pass).\n    \"\"\"\n    balances, applied = _process(events, opening)\n    return {\"balances\": balances, \"applied\": applied}\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 1,
+    "seconds": 6.667463093996048,
+    "usage": {
+      "completion_tokens": 1665,
+      "prompt_tokens": 228,
+      "total_tokens": 1893,
+      "prompt_tokens_details": {
+        "cached_tokens": 172
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom __future__ import annotations\n\nimport heapq\n\n\ndef plan(tasks: dict[str, list[str]]) -> list[str]:\n    \"\"\"Return a topological order of tasks.\n\n    At each step, the lexicographically smallest currently ready\n    task (all prerequisites already emitted) is chosen.\n\n    Raises ValueError for unknown prerequisites or cycles.\n    Does not mutate the input.\n    \"\"\"\n    indegree: dict[str, int] = {}\n    dependents: dict[str, list[str]] = {name: [] for name in tasks}\n\n    for name, prereqs in tasks.items():\n        # Deduplicate prerequisites without mutating the input list.\n        unique_prereqs = set(prereqs)\n        for prereq in unique_prereqs:\n            if prereq not in tasks:\n                raise ValueError(\n                    f\"Unknown prerequisite {prereq!r} for task {name!r}\"\n                )\n        indegree[name] = len(unique_prereqs)\n        for prereq in unique_prereqs:\n            dependents[prereq].append(name)\n\n    heap = [name for name, degree in indegree.items() if degree == 0]\n    heapq.heapify(heap)\n\n    result: list[str] = []\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for dependent in dependents[node]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(heap, dependent)\n\n    if len(result) != len(tasks):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return result\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 2,
+    "seconds": 24.138291805051267,
+    "usage": {
+      "completion_tokens": 5027,
+      "prompt_tokens": 623,
+      "total_tokens": 5650,
+      "prompt_tokens_details": {
+        "cached_tokens": 223
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom __future__ import annotations\n\nimport heapq\n\n\ndef plan(tasks, completed=()):\n    \"\"\"Return a topological order of the non-completed tasks.\n\n    At each step, the lexicographically smallest currently ready\n    task (all non-completed prerequisites already emitted) is chosen.\n\n    Completed tasks are already satisfied, do not appear in the\n    output, and do not need their own prerequisites to be satisfied.\n    Duplicate prerequisites count once.\n\n    Raises ValueError for unknown prerequisites, unknown completed\n    tasks, or cycles among non-completed tasks. Does not mutate\n    the inputs.\n    \"\"\"\n    if completed is None:\n        completed_set = set()\n    elif isinstance(completed, str):\n        completed_set = {completed}\n    else:\n        completed_set = set(completed)\n\n    for name in completed_set:\n        if name not in tasks:\n            raise ValueError(f\"Unknown completed task {name!r}\")\n\n    # Validate all prerequisites and deduplicate them without\n    # mutating the input lists.\n    unique_prereqs: dict[str, set[str]] = {}\n    for name, prereqs in tasks.items():\n        uniq = set(prereqs)\n        for prereq in uniq:\n            if prereq not in tasks:\n                raise ValueError(\n                    f\"Unknown prerequisite {prereq!r} for task {name!r}\"\n                )\n        unique_prereqs[name] = uniq\n\n    remaining = [name for name in tasks if name not in completed_set]\n\n    indegree: dict[str, int] = {}\n    dependents: dict[str, list[str]] = {name: [] for name in remaining}\n\n    for name in remaining:\n        count = 0\n        for prereq in unique_prereqs[name]:\n            if prereq in completed_set:\n                continue\n            count += 1\n            dependents[prereq].append(name)\n        indegree[name] = count\n\n    heap = [name for name, degree in indegree.items() if degree == 0]\n    heapq.heapify(heap)\n\n    result: list[str] = []\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for dependent in dependents[node]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(heap, dependent)\n\n    if len(result) != len(remaining):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return result\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 3,
+    "seconds": 20.820493811974302,
+    "usage": {
+      "completion_tokens": 4304,
+      "prompt_tokens": 1204,
+      "total_tokens": 5508,
+      "prompt_tokens_details": {
+        "cached_tokens": 618
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom __future__ import annotations\n\nimport heapq\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of selected unfinished tasks.\n\n    At each step, the lexicographically smallest currently ready\n    task (all selected prerequisites already emitted) is chosen.\n\n    Completed tasks are already satisfied, do not appear in the\n    output, and do not need their own prerequisites to be satisfied.\n    Duplicate prerequisites count once.\n\n    If ``targets`` is None, all unfinished tasks are selected.\n    Otherwise only the requested targets and their transitive\n    unfinished prerequisites are selected; traversal stops at\n    completed tasks. Empty targets returns [].\n\n    Raises ValueError for unknown prerequisites (validated\n    throughout ``tasks``), unknown completed tasks, unknown\n    targets, or cycles within the selected closure. Cycles\n    outside the selected closure are ignored. Does not mutate\n    the inputs.\n    \"\"\"\n    # Normalize completed without mutating the input.\n    if completed is None:\n        completed_set = set()\n    elif isinstance(completed, str):\n        completed_set = {completed}\n    else:\n        completed_set = set(completed)\n\n    for name in completed_set:\n        if name not in tasks:\n            raise ValueError(f\"Unknown completed task {name!r}\")\n\n    # Validate unknown prerequisites throughout tasks and\n    # deduplicate prerequisites without mutating input lists.\n    unique_prereqs: dict[str, set[str]] = {}\n    for name, prereqs in tasks.items():\n        uniq = set(prereqs)\n        for prereq in uniq:\n            if prereq not in tasks:\n                raise ValueError(\n                    f\"Unknown prerequisite {prereq!r} for task {name!r}\"\n                )\n        unique_prereqs[name] = uniq\n\n    # Determine the selected closure.\n    if targets is None:\n        selected = {name for name in tasks if name not in completed_set}\n    else:\n        if isinstance(targets, str):\n            target_set = {targets}\n        else:\n            target_set = set(targets)\n\n        for name in target_set:\n            if name not in tasks:\n                raise ValueError(f\"Unknown target {name!r}\")\n\n        if not target_set:\n            return []\n\n        selected = set()\n        stack = [name for name in target_set if name not in completed_set]\n        while stack:\n            node = stack.pop()\n            if node in selected:\n                continue\n            selected.add(node)\n            for prereq in unique_prereqs[node]:\n                if prereq in completed_set or prereq in selected:\n                    continue\n                stack.append(prereq)\n\n    # Topological sort of the selected tasks only.\n    indegree: dict[str, int] = {}\n    dependents: dict[str, list[str]] = {name: [] for name in selected}\n\n    for name in selected:\n        count = 0\n        for prereq in unique_prereqs[name]:\n            if prereq in selected:\n                count += 1\n                dependents[prereq].append(name)\n        indegree[name] = count\n\n    heap = [name for name, degree in indegree.items() if degree == 0]\n    heapq.heapify(heap)\n\n    result: list[str] = []\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for dependent in dependents[node]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(heap, dependent)\n\n    if len(result) != len(selected):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return result\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 4,
+    "seconds": 21.757787140086293,
+    "usage": {
+      "completion_tokens": 4805,
+      "prompt_tokens": 2025,
+      "total_tokens": 6830,
+      "prompt_tokens_details": {
+        "cached_tokens": 1199
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\nfrom __future__ import annotations\n\nimport heapq\n\n\ndef _as_name_set(value):\n    if value is None:\n        return set()\n    if isinstance(value, str):\n        return {value}\n    return set(value)\n\n\ndef _select(tasks, completed, targets):\n    \"\"\"Validate inputs and return (selected, unique_prereqs).\n\n    Validation of unknown prerequisites is performed throughout\n    ``tasks``. Completed tasks are excluded and traversal stops\n    at them. Cycles are not checked here; they are detected only\n    within the selected closure by the callers.\n    \"\"\"\n    completed_set = _as_name_set(completed)\n\n    for name in completed_set:\n        if name not in tasks:\n            raise ValueError(f\"Unknown completed task {name!r}\")\n\n    unique_prereqs: dict[str, set[str]] = {}\n    for name, prereqs in tasks.items():\n        if isinstance(prereqs, str):\n            uniq = {prereqs}\n        else:\n            uniq = set(prereqs)\n        for prereq in uniq:\n            if prereq not in tasks:\n                raise ValueError(\n                    f\"Unknown prerequisite {prereq!r} for task {name!r}\"\n                )\n        unique_prereqs[name] = uniq\n\n    if targets is None:\n        selected = {name for name in tasks if name not in completed_set}\n    else:\n        target_set = _as_name_set(targets)\n        for name in target_set:\n            if name not in tasks:\n                raise ValueError(f\"Unknown target {name!r}\")\n        if not target_set:\n            return set(), unique_prereqs\n\n        selected = set()\n        stack = [name for name in target_set if name not in completed_set]\n        while stack:\n            node = stack.pop()\n            if node in selected:\n                continue\n            selected.add(node)\n            for prereq in unique_prereqs[node]:\n                if prereq in completed_set or prereq in selected:\n                    continue\n                stack.append(prereq)\n\n    return selected, unique_prereqs\n\n\ndef _build_graph(selected, unique_prereqs):\n    indegree: dict[str, int] = {}\n    dependents: dict[str, list[str]] = {name: [] for name in selected}\n    for name in selected:\n        count = 0\n        for prereq in unique_prereqs[name]:\n            if prereq in selected:\n                count += 1\n                dependents[prereq].append(name)\n        indegree[name] = count\n    return indegree, dependents\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of the selected unfinished tasks.\n\n    At each step, the lexicographically smallest currently ready\n    task is chosen. Completed tasks are already satisfied, do not\n    appear in the output, and do not need their own prerequisites\n    to be satisfied. Duplicate prerequisites count once.\n\n    If ``targets`` is None, all unfinished tasks are selected.\n    Otherwise only the requested targets and their transitive\n    unfinished prerequisites are selected. Empty targets returns [].\n\n    Raises ValueError for unknown prerequisites (validated\n    throughout ``tasks``), unknown completed tasks, unknown\n    targets, or cycles within the selected closure. Does not\n    mutate the inputs.\n    \"\"\"\n    selected, unique_prereqs = _select(tasks, completed, targets)\n    if not selected:\n        return []\n\n    indegree, dependents = _build_graph(selected, unique_prereqs)\n\n    heap = [name for name, degree in indegree.items() if degree == 0]\n    heapq.heapify(heap)\n\n    result: list[str] = []\n    while heap:\n        node = heapq.heappop(heap)\n        result.append(node)\n        for dependent in dependents[node]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(heap, dependent)\n\n    if len(result) != len(selected):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return result\n\n\ndef waves(tasks, completed=(), targets=None):\n    \"\"\"Return sorted parallel execution waves for selected tasks.\n\n    Each wave contains all tasks ready at its START, sorted\n    lexicographically; tasks newly enabled by a wave go in the\n    next wave. Validation, completed, closure, and cycle rules\n    are the same as for :func:`plan`. Does not mutate the inputs.\n    \"\"\"\n    selected, unique_prereqs = _select(tasks, completed, targets)\n    if not selected:\n        return []\n\n    indegree, dependents = _build_graph(selected, unique_prereqs)\n\n    current = sorted(name for name, degree in indegree.items() if degree == 0)\n    result: list[list[str]] = []\n    processed = 0\n\n    while current:\n        result.append(current)\n        processed += len(current)\n        next_wave: list[str] = []\n        for node in current:\n            for dependent in dependents[node]:\n                indegree[dependent] -= 1\n                if indegree[dependent] == 0:\n                    next_wave.append(dependent)\n        next_wave.sort()\n        current = next_wave\n\n    if processed != len(selected):\n        raise ValueError(\"Cycle detected in task prerequisites\")\n\n    return result\n```"
+  }
+]

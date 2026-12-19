@@ -1,0 +1,486 @@
+[
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 1,
+    "seconds": 12.948462021071464,
+    "usage": {
+      "prompt_tokens": 104,
+      "completion_tokens": 6971,
+      "total_tokens": 7075,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5610
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Fold ledger events into per-account balances.\n\nThe module exposes a single public function, :func:`ledger`.\n\nRules implemented here\n----------------------\n* Every event carries an ``id``, an ``account`` and an ``amount`` (integer\n  cents, possibly negative).\n* Events are applied in the order in which they are supplied.\n* An event whose ``id`` has already been seen is a *duplicate*.  If the\n  duplicate carries exactly the same data as the first occurrence it is\n  silently ignored (safe replay).  If it carries different data the two\n  events conflict and :class:`ValueError` is raised.\n* The input is only ever read: neither the event sequence nor the individual\n  event mappings are modified.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport operator\nfrom collections.abc import Mapping\nfrom typing import Any, Dict, Iterable, Union\n\n__all__ = [\"ledger\"]\n\n_REQUIRED_FIELDS = (\"id\", \"account\", \"amount\")\n\nEvent = Union[Mapping[str, Any], Any]\n\n\ndef _field(event: Event, name: str, position: int) -> Any:\n    \"\"\"Read ``name`` from a mapping-style or attribute-style event.\"\"\"\n    if isinstance(event, Mapping):\n        if name not in event:\n            raise ValueError(\n                \"event at position %d is missing required field %r\"\n                % (position, name)\n            )\n        return event[name]\n\n    try:\n        return getattr(event, name)\n    except AttributeError:\n        raise TypeError(\n            \"event at position %d must be a mapping (or expose %r), got %s\"\n            % (position, name, type(event).__name__)\n        ) from None\n\n\ndef _payload(event: Event, account: Any, amount: int) -> Any:\n    \"\"\"Build an immutable-ish snapshot of the event's data for comparison.\"\"\"\n    if isinstance(event, Mapping):\n        # A copy: the caller's mapping is never touched.\n        return dict(event)\n    return (account, amount)\n\n\ndef _coerce_amount(amount: Any, event_id: Any) -> int:\n    \"\"\"Return ``amount`` as a plain ``int`` or raise ``TypeError``.\"\"\"\n    if isinstance(amount, bool):\n        raise TypeError(\n            \"event %r has a boolean amount; expected integer cents\" % (event_id,)\n        )\n    if isinstance(amount, int):\n        return amount\n    try:\n        return operator.index(amount)\n    except TypeError:\n        raise TypeError(\n            \"event %r has a non-integer amount: %r\" % (event_id, amount)\n        ) from None\n\n\ndef ledger(events: Iterable[Event]) -> Dict[str, int]:\n    \"\"\"Aggregate ledger events into per-account balances.\n\n    Args:\n        events: Iterable (list, tuple, generator, ...) of events.  Each event\n            is a mapping -- or any object exposing attributes -- with the keys\n            ``id`` (str), ``account`` (str) and ``amount`` (int, cents).\n\n    Returns:\n        A new dict mapping account -> integer balance in cents.  Accounts are\n        keyed in first-seen order.  An empty input yields ``{}``.\n\n    Raises:\n        ValueError: If an event is missing a required field, or if two events\n            share an ``id`` but do not carry identical data.\n        TypeError: If an event is not a mapping/attribute holder, or if an\n            amount is not an integer.\n\n    Examples:\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 250},\n        ... ])\n        {'cash': 750, 'bank': 250}\n\n    An exact duplicate is ignored (idempotent replay):\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ... ])\n        {'cash': 100}\n\n    A conflicting duplicate raises ``ValueError``:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 200},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    The input is never mutated:\n\n        >>> events = [{\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100}]\n        >>> ledger(events)\n        {'cash': 100}\n        >>> events\n        [{'id': 'e1', 'account': 'cash', 'amount': 100}]\n    \"\"\"\n    if events is None:\n        raise TypeError(\"events must be an iterable of ledger events, not None\")\n\n    seen: Dict[Any, Any] = {}\n    balances: Dict[str, int] = {}\n\n    for position, event in enumerate(events):\n        event_id = _field(event, \"id\", position)\n        account = _field(event, \"account\", position)\n        amount = _coerce_amount(_field(event, \"amount\", position), event_id)\n\n        payload = _payload(event, account, amount)\n        previous = seen.get(event_id)\n\n        if previous is None:\n            seen[event_id] = payload\n        elif previous == payload:\n            # Identical duplicate: already accounted for, ignore it.\n            continue\n        else:\n            raise ValueError(\n                \"conflicting duplicate id %r: first seen as %r, got %r\"\n                % (event_id, previous, payload)\n            )\n\n        balances[account] = balances.get(account, 0) + amount\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 2,
+    "seconds": 19.722288087010384,
+    "usage": {
+      "prompt_tokens": 1508,
+      "completion_tokens": 11477,
+      "total_tokens": 12985,
+      "prompt_tokens_details": {
+        "cached_tokens": 100
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 9423
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Fold ledger events into per-account balances.\n\nThe module exposes a single public function, :func:`ledger`.\n\nRules implemented here\n----------------------\n* Every event carries an ``id``, an ``account`` and an ``amount`` (integer\n  cents, possibly negative).\n* Optional ``opening`` balances are copied into the result before any event\n  is applied; the caller's mapping is never mutated.\n* Events are applied in the order in which they are supplied.\n* An event whose ``id`` has already been seen is a *duplicate*.  If the\n  duplicate carries exactly the same data as the first occurrence it is\n  silently ignored (safe replay).  If it carries different data the two\n  events conflict and :class:`ValueError` is raised.\n* Amounts (and opening balances) must be integers; booleans are rejected\n  with :class:`ValueError`.\n* No account may hold a negative balance: if applying an event would drive\n  an account below zero, :class:`ValueError` is raised.\n* The input is only ever read: neither the event sequence, the individual\n  event mappings, nor the opening mapping are modified.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport operator\nfrom collections.abc import Mapping\nfrom typing import Any, Dict, Iterable, Optional, Union\n\n__all__ = [\"ledger\"]\n\nEvent = Union[Mapping[str, Any], Any]\n\n\ndef _field(event: Event, name: str, position: int) -> Any:\n    \"\"\"Read ``name`` from a mapping-style or attribute-style event.\"\"\"\n    if isinstance(event, Mapping):\n        if name not in event:\n            raise ValueError(\n                \"event at position %d is missing required field %r\"\n                % (position, name)\n            )\n        return event[name]\n\n    try:\n        return getattr(event, name)\n    except AttributeError:\n        raise TypeError(\n            \"event at position %d must be a mapping (or expose %r), got %s\"\n            % (position, name, type(event).__name__)\n        ) from None\n\n\ndef _payload(event: Event, account: Any, amount: int) -> Any:\n    \"\"\"Build an immutable-ish snapshot of the event's data for comparison.\"\"\"\n    if isinstance(event, Mapping):\n        # A copy: the caller's mapping is never touched.\n        return dict(event)\n    return (account, amount)\n\n\ndef _as_int_cents(value: Any, description: str) -> int:\n    \"\"\"Return ``value`` as a plain ``int`` of cents.\n\n    Booleans are rejected with :class:`ValueError` (they are technically\n    ``int`` subclasses but are never valid monetary amounts).  Other\n    non-integer types raise :class:`TypeError`.\n    \"\"\"\n    if isinstance(value, bool):\n        raise ValueError(\"%s must be integer cents, not a boolean\" % description)\n    try:\n        return operator.index(value)\n    except TypeError:\n        raise TypeError(\n            \"%s must be integer cents, got %r\" % (description, value)\n        ) from None\n\n\ndef ledger(\n    events: Iterable[Event],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, int]:\n    \"\"\"Aggregate ledger events into per-account balances.\n\n    Args:\n        events: Iterable (list, tuple, generator, ...) of events.  Each event\n            is a mapping -- or any object exposing attributes -- with the keys\n            ``id`` (str), ``account`` (str) and ``amount`` (int, cents).\n        opening: Optional mapping of account -> starting balance in cents.\n            These balances are copied into the result before events are\n            applied.  The mapping is never mutated.\n\n    Returns:\n        A new dict mapping account -> integer balance in cents.  Opening\n        accounts appear first (in the opening mapping's order), followed by\n        any accounts first introduced by events.  An empty input with no\n        opening yields ``{}``.\n\n    Raises:\n        ValueError: If an event is missing a required field, if two events\n            share an ``id`` but do not carry identical data, if an amount or\n            opening balance is a boolean, if an opening balance is negative,\n            or if applying an event would drive an account to a negative\n            balance.\n        TypeError: If an event is not a mapping/attribute holder, if an\n            amount/opening balance is a non-integer type, or if ``opening``\n            is not a mapping.\n\n    Examples:\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 250},\n        ... ])\n        {'cash': 750, 'bank': 250}\n\n    Opening balances are copied into the result:\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e2\", \"account\": \"bank\", \"amount\": 250},\n        ... ], {\"cash\": 1000})\n        {'cash': 750, 'bank': 250}\n\n    The opening mapping is never mutated:\n\n        >>> opening = {\"cash\": 100}\n        >>> ledger([], opening)\n        {'cash': 100}\n        >>> opening\n        {'cash': 100}\n\n    An exact duplicate is ignored (idempotent replay):\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ... ])\n        {'cash': 100}\n\n    A conflicting duplicate raises ``ValueError``:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 200},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    Boolean amounts are rejected:\n\n        >>> try:\n        ...     ledger([{\"id\": \"e1\", \"account\": \"cash\", \"amount\": True}])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    Events are applied in input order, and a negative resulting balance is\n    rejected even if a later event would have restored it:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": -100},\n        ...         {\"id\": \"e2\", \"account\": \"cash\", \"amount\": 200},\n        ...     ], {\"cash\": 50})\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n    \"\"\"\n    if events is None:\n        raise TypeError(\"events must be an iterable of ledger events, not None\")\n\n    balances: Dict[str, int] = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\n                \"opening must be a mapping of account -> integer cents, or \"\n                \"None, got %s\" % type(opening).__name__\n            )\n        for account, amount in opening.items():\n            amount = _as_int_cents(\n                amount, \"opening balance for account %r\" % (account,)\n            )\n            if amount < 0:\n                raise ValueError(\n                    \"opening balance for account %r is negative: %d\"\n                    % (account, amount)\n                )\n            balances[account] = amount\n\n    seen: Dict[Any, Any] = {}\n\n    for position, event in enumerate(events):\n        event_id = _field(event, \"id\", position)\n        account = _field(event, \"account\", position)\n        amount = _as_int_cents(\n            _field(event, \"amount\", position),\n            \"event %r amount\" % (event_id,),\n        )\n\n        payload = _payload(event, account, amount)\n        previous = seen.get(event_id)\n\n        if previous is None:\n            seen[event_id] = payload\n        elif previous == payload:\n            # Identical duplicate: already accounted for, ignore it.\n            continue\n        else:\n            raise ValueError(\n                \"conflicting duplicate id %r: first seen as %r, got %r\"\n                % (event_id, previous, payload)\n            )\n\n        new_balance = balances.get(account, 0) + amount\n        if new_balance < 0:\n            raise ValueError(\n                \"event %r would drive account %r to a negative balance: %d\"\n                % (event_id, account, new_balance)\n            )\n        balances[account] = new_balance\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 3,
+    "seconds": 27.200977031025104,
+    "usage": {
+      "prompt_tokens": 3637,
+      "completion_tokens": 15741,
+      "total_tokens": 19378,
+      "prompt_tokens_details": {
+        "cached_tokens": 1504
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 12288
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Fold ledger events into per-account balances.\n\nThe module exposes a single public function, :func:`ledger`.\n\nRules implemented here\n----------------------\n* Every event carries an ``id`` and an ``account``.  It carries exactly one\n  of ``amount`` (integer cents, possibly negative) or ``reversal_of`` (the\n  id of an earlier ordinary event to undo).  Supplying both, or neither, is\n  an error.\n* Optional ``opening`` balances are copied into the result before any event\n  is applied; the caller's mapping is never mutated.\n* Events are applied in the order in which they are supplied.\n* A reversal undoes the amount of an earlier ordinary event in the same\n  batch.  The referenced event must exist, must be an ordinary event, must\n  be on the same account, and must not already have been reversed.  Each\n  ordinary event may be reversed at most once.\n* An event whose ``id`` has already been seen is a *duplicate*.  If the\n  duplicate carries exactly the same data as the first occurrence it is\n  silently ignored (safe replay).  If it carries different data the two\n  events conflict and :class:`ValueError` is raised.\n* Amounts (and opening balances) must be integers; booleans are rejected\n  with :class:`ValueError`.\n* No account may hold a negative balance: if applying an event would drive\n  an account below zero, :class:`ValueError` is raised.\n* Accounts whose balance is zero are retained in the result.\n* The input is only ever read: neither the event sequence, the individual\n  event mappings, nor the opening mapping are modified.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport operator\nfrom collections.abc import Mapping\nfrom typing import Any, Dict, Iterable, Optional, Set, Tuple, Union\n\n__all__ = [\"ledger\"]\n\nEvent = Union[Mapping[str, Any], Any]\n\n\ndef _field(event: Event, name: str, position: int) -> Any:\n    \"\"\"Read ``name`` from a mapping-style or attribute-style event.\"\"\"\n    if isinstance(event, Mapping):\n        if name not in event:\n            raise ValueError(\n                \"event at position %d is missing required field %r\"\n                % (position, name)\n            )\n        return event[name]\n\n    try:\n        return getattr(event, name)\n    except AttributeError:\n        raise TypeError(\n            \"event at position %d must be a mapping (or expose %r), got %s\"\n            % (position, name, type(event).__name__)\n        ) from None\n\n\ndef _has_field(event: Event, name: str) -> bool:\n    \"\"\"Return whether ``event`` exposes the field ``name``.\"\"\"\n    if isinstance(event, Mapping):\n        return name in event\n    return hasattr(event, name)\n\n\ndef _payload(\n    event: Event,\n    account: Any,\n    kind: str,\n    amount: Optional[int],\n    target: Optional[Any],\n) -> Any:\n    \"\"\"Build an immutable-ish snapshot of the event's data for comparison.\"\"\"\n    if isinstance(event, Mapping):\n        # A copy: the caller's mapping is never touched.\n        return dict(event)\n    return (account, kind, amount, target)\n\n\ndef _as_int_cents(value: Any, description: str) -> int:\n    \"\"\"Return ``value`` as a plain ``int`` of cents.\n\n    Booleans are rejected with :class:`ValueError` (they are technically\n    ``int`` subclasses but are never valid monetary amounts).  Other\n    non-integer types raise :class:`TypeError`.\n    \"\"\"\n    if isinstance(value, bool):\n        raise ValueError(\"%s must be integer cents, not a boolean\" % description)\n    try:\n        return operator.index(value)\n    except TypeError:\n        raise TypeError(\n            \"%s must be integer cents, got %r\" % (description, value)\n        ) from None\n\n\ndef _parse_event(\n    event: Event, position: int\n) -> Tuple[Any, Any, str, Optional[int], Optional[Any]]:\n    \"\"\"Validate one event and return ``(id, account, kind, amount, target)``.\n\n    ``kind`` is ``\"ordinary\"`` when the event carries an ``amount`` and\n    ``\"reversal\"`` when it carries a ``reversal_of``.  Exactly one of the\n    two must be present.\n    \"\"\"\n    event_id = _field(event, \"id\", position)\n    account = _field(event, \"account\", position)\n\n    has_amount = _has_field(event, \"amount\")\n    has_reversal = _has_field(event, \"reversal_of\")\n\n    if has_amount and has_reversal:\n        raise ValueError(\n            \"event %r has both 'amount' and 'reversal_of'; \"\n            \"exactly one is required\" % (event_id,)\n        )\n    if not has_amount and not has_reversal:\n        raise ValueError(\n            \"event %r must carry either 'amount' or 'reversal_of'\" % (event_id,)\n        )\n\n    if has_amount:\n        amount = _as_int_cents(\n            _field(event, \"amount\", position),\n            \"event %r amount\" % (event_id,),\n        )\n        return event_id, account, \"ordinary\", amount, None\n\n    target = _field(event, \"reversal_of\", position)\n    if not isinstance(target, str):\n        raise ValueError(\n            \"event %r has a non-string 'reversal_of': %r\" % (event_id, target)\n        )\n    return event_id, account, \"reversal\", None, target\n\n\ndef ledger(\n    events: Iterable[Event],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, int]:\n    \"\"\"Aggregate ledger events into per-account balances.\n\n    Args:\n        events: Iterable (list, tuple, generator, ...) of events.  Each event\n            is a mapping -- or any object exposing attributes -- with the keys\n            ``id`` (str), ``account`` (str) and exactly one of ``amount``\n            (int, cents) or ``reversal_of`` (str, the id of an earlier\n            ordinary event to undo).\n        opening: Optional mapping of account -> starting balance in cents.\n            These balances are copied into the result before events are\n            applied.  The mapping is never mutated.\n\n    Returns:\n        A new dict mapping account -> integer balance in cents.  Opening\n        accounts appear first (in the opening mapping's order), followed by\n        any accounts first introduced by events.  Accounts whose balance is\n        zero are retained.  An empty input with no opening yields ``{}``.\n\n    Raises:\n        ValueError: If an event is missing a required field, if an event\n            carries both ``amount`` and ``reversal_of`` or neither, if two\n            events share an ``id`` but do not carry identical data, if an\n            amount or opening balance is a boolean, if an opening balance is\n            negative, if a reversal does not reference an earlier ordinary\n            event on the same account, if an ordinary event is reversed more\n            than once, or if applying an event would drive an account to a\n            negative balance.\n        TypeError: If an event is not a mapping/attribute holder, if an\n            amount/opening balance is a non-integer type, or if ``opening``\n            is not a mapping.\n\n    Examples:\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 250},\n        ... ])\n        {'cash': 750, 'bank': 250}\n\n    A reversal undoes the amount of an earlier ordinary event:\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ... ])\n        {'cash': 0}\n\n    Opening balances are copied into the result (and never mutated):\n\n        >>> opening = {\"cash\": 100}\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 500},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 200},\n        ... ], opening)\n        {'cash': 100, 'bank': 200}\n        >>> opening\n        {'cash': 100}\n\n    An exact duplicate (ordinary or reversal) is ignored:\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ... ])\n        {'cash': 0}\n\n    A conflicting duplicate raises ``ValueError``:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 200},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    An ordinary event can only be reversed once:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...         {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ...         {\"id\": \"e3\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    A reversal must reference an earlier ordinary event on the same account:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...         {\"id\": \"e2\", \"account\": \"bank\", \"reversal_of\": \"e1\"},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    Events carrying both ``amount`` and ``reversal_of`` are rejected:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100,\n        ...          \"reversal_of\": \"e0\"},\n        ...     ])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    Boolean amounts are rejected:\n\n        >>> try:\n        ...     ledger([{\"id\": \"e1\", \"account\": \"cash\", \"amount\": True}])\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n\n    Events are applied in input order, and a negative resulting balance is\n    rejected even if a later event would have restored it:\n\n        >>> try:\n        ...     ledger([\n        ...         {\"id\": \"e1\", \"account\": \"cash\", \"amount\": -100},\n        ...         {\"id\": \"e2\", \"account\": \"cash\", \"amount\": 200},\n        ...     ], {\"cash\": 50})\n        ... except ValueError as exc:\n        ...     print(type(exc).__name__)\n        ValueError\n    \"\"\"\n    if events is None:\n        raise TypeError(\"events must be an iterable of ledger events, not None\")\n\n    balances: Dict[str, int] = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\n                \"opening must be a mapping of account -> integer cents, or \"\n                \"None, got %s\" % type(opening).__name__\n            )\n        for account, amount in opening.items():\n            amount = _as_int_cents(\n                amount, \"opening balance for account %r\" % (account,)\n            )\n            if amount < 0:\n                raise ValueError(\n                    \"opening balance for account %r is negative: %d\"\n                    % (account, amount)\n                )\n            balances[account] = amount\n\n    seen: Dict[Any, Any] = {}\n    ordinary_events: Dict[Any, Tuple[Any, int]] = {}\n    reversed_ids: Set[Any] = set()\n\n    for position, event in enumerate(events):\n        event_id, account, kind, amount, target = _parse_event(event, position)\n        payload = _payload(event, account, kind, amount, target)\n\n        previous = seen.get(event_id)\n        if previous is None:\n            seen[event_id] = payload\n        elif previous == payload:\n            # Identical duplicate: already accounted for, ignore it.\n            continue\n        else:\n            raise ValueError(\n                \"conflicting duplicate id %r: first seen as %r, got %r\"\n                % (event_id, previous, payload)\n            )\n\n        if kind == \"ordinary\":\n            new_balance = balances.get(account, 0) + amount\n            if new_balance < 0:\n                raise ValueError(\n                    \"event %r would drive account %r to a negative balance: %d\"\n                    % (event_id, account, new_balance)\n                )\n            balances[account] = new_balance\n            ordinary_events[event_id] = (account, amount)\n        else:  # reversal\n            if target not in ordinary_events:\n                raise ValueError(\n                    \"event %r reverses %r, which is not an earlier ordinary \"\n                    \"event in this batch\" % (event_id, target)\n                )\n            orig_account, orig_amount = ordinary_events[target]\n            if orig_account != account:\n                raise ValueError(\n                    \"event %r reverses %r on account %r, but is on account %r\"\n                    % (event_id, target, orig_account, account)\n                )\n            if target in reversed_ids:\n                raise ValueError(\n                    \"event %r reverses %r, which has already been reversed\"\n                    % (event_id, target)\n                )\n            new_balance = balances.get(account, 0) - orig_amount\n            if new_balance < 0:\n                raise ValueError(\n                    \"event %r (reversing %r) would drive account %r to a \"\n                    \"negative balance: %d\" % (event_id, target, account, new_balance)\n                )\n            reversed_ids.add(target)\n            balances[account] = new_balance\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 4,
+    "seconds": 10.67738999100402,
+    "usage": {
+      "prompt_tokens": 7150,
+      "completion_tokens": 7854,
+      "total_tokens": 15004,
+      "prompt_tokens_details": {
+        "cached_tokens": 3633
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4242
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Fold ledger events into per-account balances, with optional reconciliation.\n\nThe module exposes two public functions:\n\n* :func:`ledger`    -> ``{account: balance}``\n* :func:`reconcile` -> ``{\"balances\": {account: balance}, \"applied\": N}``\n\nBoth share a single internal pass over the events so that generator inputs\nare consumed exactly once and never require re-iteration.\n\nRules implemented here\n----------------------\n* Every event carries an ``id`` and an ``account``.  It carries exactly one\n  of ``amount`` (integer cents, possibly negative) or ``reversal_of`` (the\n  id of an earlier ordinary event to undo).  Supplying both, or neither, is\n  an error.\n* Optional ``opening`` balances are copied into the result before any event\n  is applied; the caller's mapping is never mutated.\n* Events are applied in the order in which they are supplied.\n* A reversal undoes the amount of an earlier ordinary event in the same\n  batch.  The referenced event must exist, must be an ordinary event, must\n  be on the same account, and must not already have been reversed.  Each\n  ordinary event may be reversed at most once.\n* An event whose ``id`` has already been seen is a *duplicate*.  If the\n  duplicate carries exactly the same data as the first occurrence it is\n  silently ignored (safe replay).  If it carries different data the two\n  events conflict and :class:`ValueError` is raised.\n* Amounts (and opening balances) must be integers; booleans are rejected\n  with :class:`ValueError`.\n* No account may hold a negative balance: if applying an event would drive\n  an account below zero, :class:`ValueError` is raised.\n* Accounts whose balance is zero are retained in the result.\n* ``reconcile``'s ``applied`` count includes every unique accepted ordinary\n  and reversal event (zero-amount ordinary events count); duplicate ids are\n  excluded.\n* The input is only ever read: neither the event sequence, the individual\n  event mappings, nor the opening mapping are modified.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport operator\nfrom collections.abc import Mapping\nfrom typing import Any, Dict, Iterable, Optional, Set, Tuple, Union\n\n__all__ = [\"ledger\", \"reconcile\"]\n\nEvent = Union[Mapping[str, Any], Any]\n\n\ndef _field(event: Event, name: str, position: int) -> Any:\n    \"\"\"Read ``name`` from a mapping-style or attribute-style event.\"\"\"\n    if isinstance(event, Mapping):\n        if name not in event:\n            raise ValueError(\n                \"event at position %d is missing required field %r\"\n                % (position, name)\n            )\n        return event[name]\n\n    try:\n        return getattr(event, name)\n    except AttributeError:\n        raise TypeError(\n            \"event at position %d must be a mapping (or expose %r), got %s\"\n            % (position, name, type(event).__name__)\n        ) from None\n\n\ndef _has_field(event: Event, name: str) -> bool:\n    \"\"\"Return whether ``event`` exposes the field ``name``.\"\"\"\n    if isinstance(event, Mapping):\n        return name in event\n    return hasattr(event, name)\n\n\ndef _payload(\n    event: Event,\n    account: Any,\n    kind: str,\n    amount: Optional[int],\n    target: Optional[Any],\n) -> Any:\n    \"\"\"Build an immutable-ish snapshot of the event's data for comparison.\"\"\"\n    if isinstance(event, Mapping):\n        # A copy: the caller's mapping is never touched.\n        return dict(event)\n    return (account, kind, amount, target)\n\n\ndef _as_int_cents(value: Any, description: str) -> int:\n    \"\"\"Return ``value`` as a plain ``int`` of cents.\n\n    Booleans are rejected with :class:`ValueError` (they are technically\n    ``int`` subclasses but are never valid monetary amounts).  Other\n    non-integer types raise :class:`TypeError`.\n    \"\"\"\n    if isinstance(value, bool):\n        raise ValueError(\"%s must be integer cents, not a boolean\" % description)\n    try:\n        return operator.index(value)\n    except TypeError:\n        raise TypeError(\n            \"%s must be integer cents, got %r\" % (description, value)\n        ) from None\n\n\ndef _parse_event(\n    event: Event, position: int\n) -> Tuple[Any, Any, str, Optional[int], Optional[Any]]:\n    \"\"\"Validate one event and return ``(id, account, kind, amount, target)``.\n\n    ``kind`` is ``\"ordinary\"`` when the event carries an ``amount`` and\n    ``\"reversal\"`` when it carries a ``reversal_of``.  Exactly one of the\n    two must be present.\n    \"\"\"\n    event_id = _field(event, \"id\", position)\n    account = _field(event, \"account\", position)\n\n    has_amount = _has_field(event, \"amount\")\n    has_reversal = _has_field(event, \"reversal_of\")\n\n    if has_amount and has_reversal:\n        raise ValueError(\n            \"event %r has both 'amount' and 'reversal_of'; \"\n            \"exactly one is required\" % (event_id,)\n        )\n    if not has_amount and not has_reversal:\n        raise ValueError(\n            \"event %r must carry either 'amount' or 'reversal_of'\" % (event_id,)\n        )\n\n    if has_amount:\n        amount = _as_int_cents(\n            _field(event, \"amount\", position),\n            \"event %r amount\" % (event_id,),\n        )\n        return event_id, account, \"ordinary\", amount, None\n\n    target = _field(event, \"reversal_of\", position)\n    if not isinstance(target, str):\n        raise ValueError(\n            \"event %r has a non-string 'reversal_of': %r\" % (event_id, target)\n        )\n    return event_id, account, \"reversal\", None, target\n\n\ndef _process_events(\n    events: Iterable[Event],\n    opening: Optional[Mapping[str, int]],\n) -> Tuple[Dict[str, int], int]:\n    \"\"\"Single pass over ``events`` producing balances and the applied count.\n\n    Returns:\n        ``(balances, applied)`` where ``balances`` maps account -> integer\n        cents and ``applied`` is the number of unique accepted events\n        (ordinary and reversal), excluding duplicate ids.\n\n    The iterable is consumed exactly once, so generators are safe.\n    \"\"\"\n    if events is None:\n        raise TypeError(\"events must be an iterable of ledger events, not None\")\n\n    balances: Dict[str, int] = {}\n\n    if opening is not None:\n        if not isinstance(opening, Mapping):\n            raise TypeError(\n                \"opening must be a mapping of account -> integer cents, or \"\n                \"None, got %s\" % type(opening).__name__\n            )\n        for account, amount in opening.items():\n            amount = _as_int_cents(\n                amount, \"opening balance for account %r\" % (account,)\n            )\n            if amount < 0:\n                raise ValueError(\n                    \"opening balance for account %r is negative: %d\"\n                    % (account, amount)\n                )\n            balances[account] = amount\n\n    seen: Dict[Any, Any] = {}\n    ordinary_events: Dict[Any, Tuple[Any, int]] = {}\n    reversed_ids: Set[Any] = set()\n    applied = 0\n\n    for position, event in enumerate(events):\n        event_id, account, kind, amount, target = _parse_event(event, position)\n        payload = _payload(event, account, kind, amount, target)\n\n        previous = seen.get(event_id)\n        if previous is None:\n            seen[event_id] = payload\n        elif previous == payload:\n            # Identical duplicate: already accounted for, ignore it.\n            continue\n        else:\n            raise ValueError(\n                \"conflicting duplicate id %r: first seen as %r, got %r\"\n                % (event_id, previous, payload)\n            )\n\n        if kind == \"ordinary\":\n            new_balance = balances.get(account, 0) + amount\n            if new_balance < 0:\n                raise ValueError(\n                    \"event %r would drive account %r to a negative balance: %d\"\n                    % (event_id, account, new_balance)\n                )\n            balances[account] = new_balance\n            ordinary_events[event_id] = (account, amount)\n            applied += 1\n        else:  # reversal\n            if target not in ordinary_events:\n                raise ValueError(\n                    \"event %r reverses %r, which is not an earlier ordinary \"\n                    \"event in this batch\" % (event_id, target)\n                )\n            orig_account, orig_amount = ordinary_events[target]\n            if orig_account != account:\n                raise ValueError(\n                    \"event %r reverses %r on account %r, but is on account %r\"\n                    % (event_id, target, orig_account, account)\n                )\n            if target in reversed_ids:\n                raise ValueError(\n                    \"event %r reverses %r, which has already been reversed\"\n                    % (event_id, target)\n                )\n            new_balance = balances.get(account, 0) - orig_amount\n            if new_balance < 0:\n                raise ValueError(\n                    \"event %r (reversing %r) would drive account %r to a \"\n                    \"negative balance: %d\"\n                    % (event_id, target, account, new_balance)\n                )\n            reversed_ids.add(target)\n            balances[account] = new_balance\n            applied += 1\n\n    return balances, applied\n\n\ndef ledger(\n    events: Iterable[Event],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, int]:\n    \"\"\"Aggregate ledger events into per-account balances.\n\n    Args:\n        events: Iterable (list, tuple, generator, ...) of events.  Each event\n            is a mapping -- or any object exposing attributes -- with the keys\n            ``id`` (str), ``account`` (str) and exactly one of ``amount``\n            (int, cents) or ``reversal_of`` (str, the id of an earlier\n            ordinary event to undo).\n        opening: Optional mapping of account -> starting balance in cents.\n            These balances are copied into the result before events are\n            applied.  The mapping is never mutated.\n\n    Returns:\n        A new dict mapping account -> integer balance in cents.  Opening\n        accounts appear first (in the opening mapping's order), followed by\n        any accounts first introduced by events.  Accounts whose balance is\n        zero are retained.  An empty input with no opening yields ``{}``.\n\n    Raises:\n        ValueError: If an event is missing a required field, if an event\n            carries both ``amount`` and ``reversal_of`` or neither, if two\n            events share an ``id`` but do not carry identical data, if an\n            amount or opening balance is a boolean, if an opening balance is\n            negative, if a reversal does not reference an earlier ordinary\n            event on the same account, if an ordinary event is reversed more\n            than once, or if applying an event would drive an account to a\n            negative balance.\n        TypeError: If an event is not a mapping/attribute holder, if an\n            amount/opening balance is a non-integer type, or if ``opening``\n            is not a mapping.\n\n    Examples:\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 250},\n        ... ])\n        {'cash': 750, 'bank': 250}\n\n    A reversal undoes the amount of an earlier ordinary event:\n\n        >>> ledger([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ... ])\n        {'cash': 0}\n\n    Generator inputs are consumed exactly once:\n\n        >>> def gen():\n        ...     yield {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100}\n        ...     yield {\"id\": \"e2\", \"account\": \"cash\", \"amount\": 50}\n        >>> ledger(gen())\n        {'cash': 150}\n    \"\"\"\n    balances, _ = _process_events(events, opening)\n    return balances\n\n\ndef reconcile(\n    events: Iterable[Event],\n    opening: Optional[Mapping[str, int]] = None,\n) -> Dict[str, Any]:\n    \"\"\"Aggregate ledger events and report how many were applied.\n\n    Behaves exactly like :func:`ledger` for balance computation, but also\n    returns the count of unique accepted events.\n\n    Args:\n        events: Iterable (list, tuple, generator, ...) of events, as\n            described in :func:`ledger`.\n        opening: Optional mapping of account -> starting balance in cents.\n\n    Returns:\n        A dict with two keys:\n\n        ``\"balances\"``\n            The same ``{account: balance}`` mapping :func:`ledger` returns.\n        ``\"applied\"``\n            The number of unique accepted ordinary and reversal events.\n            Duplicate ids (identical replays) are excluded.  A zero-amount\n            ordinary event still counts as one applied event.\n\n    Raises:\n        The same exceptions as :func:`ledger`.\n\n    Examples:\n        >>> reconcile([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"amount\": -250},\n        ...     {\"id\": \"e3\", \"account\": \"bank\", \"amount\": 250},\n        ... ])\n        {'balances': {'cash': 750, 'bank': 250}, 'applied': 3}\n\n    Duplicate ids are not counted:\n\n        >>> reconcile([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100},\n        ... ])\n        {'balances': {'cash': 100}, 'applied': 1}\n\n    Reversals count as applied events:\n\n        >>> reconcile([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 1000},\n        ...     {\"id\": \"e2\", \"account\": \"cash\", \"reversal_of\": \"e1\"},\n        ... ])\n        {'balances': {'cash': 0}, 'applied': 2}\n\n    A zero-amount ordinary event still counts:\n\n        >>> reconcile([\n        ...     {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 0},\n        ... ])\n        {'balances': {'cash': 0}, 'applied': 1}\n\n    Generator inputs work here too:\n\n        >>> def gen():\n        ...     yield {\"id\": \"e1\", \"account\": \"cash\", \"amount\": 100}\n        ...     yield {\"id\": \"e2\", \"account\": \"cash\", \"amount\": 50}\n        >>> reconcile(gen())\n        {'balances': {'cash': 150}, 'applied': 2}\n    \"\"\"\n    balances, applied = _process_events(events, opening)\n    return {\"balances\": balances, \"applied\": applied}\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 1,
+    "seconds": 2.524645321071148,
+    "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 1688,
+      "total_tokens": 1791,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 966
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nProvides :func:`plan`, which turns a mapping of tasks to their prerequisites\ninto a deterministic execution order.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Any, Dict, Hashable, List, Mapping, Sequence\n\n__all__ = [\"plan\"]\n\n\ndef plan(tasks: Mapping[Hashable, Sequence[Hashable]]) -> List[Hashable]:\n    \"\"\"Return a topological order of ``tasks``.\n\n    ``tasks`` maps a task name to the list of prerequisite names that must be\n    completed before it.  The result is built greedily: at every step the\n    lexicographically smallest task whose prerequisites are all satisfied is\n    chosen.\n\n    Args:\n        tasks: Mapping of task name -> iterable of prerequisite names.  The\n            mapping and its values are never mutated.\n\n    Returns:\n        A new list containing every task exactly once, in a valid execution\n        order.\n\n    Raises:\n        ValueError: If ``tasks`` is not a mapping, if a prerequisite is not a\n            known task, or if the dependency graph contains a cycle.\n    \"\"\"\n    if not isinstance(tasks, Mapping):\n        raise ValueError(\"tasks must be a mapping of task name to prerequisites\")\n\n    # Normalise into fresh structures so the caller's data is untouched.\n    prerequisites: Dict[Hashable, List[Hashable]] = {}\n    for task, deps in tasks.items():\n        if isinstance(deps, (str, bytes)) or not hasattr(deps, \"__iter__\"):\n            raise ValueError(\n                \"prerequisites for task %r must be an iterable of names\" % (task,)\n            )\n        unique: List[Hashable] = []\n        seen = set()\n        for dep in deps:\n            if dep not in seen:\n                seen.add(dep)\n                unique.append(dep)\n        prerequisites[task] = unique\n\n    # Every prerequisite must refer to a known task.\n    for task, deps in prerequisites.items():\n        for dep in deps:\n            if dep not in prerequisites:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (dep, task)\n                )\n\n    # Reverse adjacency (prerequisite -> tasks waiting on it) and in-degrees.\n    dependents: Dict[Hashable, List[Hashable]] = {task: [] for task in prerequisites}\n    remaining: Dict[Hashable, int] = {task: 0 for task in prerequisites}\n    for task, deps in prerequisites.items():\n        remaining[task] = len(deps)\n        for dep in deps:\n            dependents[dep].append(task)\n\n    ready: List[Hashable] = [task for task, count in remaining.items() if count == 0]\n    heapq.heapify(ready)\n\n    order: List[Hashable] = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for nxt in dependents[task]:\n            remaining[nxt] -= 1\n            if remaining[nxt] == 0:\n                heapq.heappush(ready, nxt)\n\n    if len(order) != len(prerequisites):\n        raise ValueError(\"cycle detected in task dependencies\")\n\n    return order\n\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 2,
+    "seconds": 4.550061400979757,
+    "usage": {
+      "prompt_tokens": 880,
+      "completion_tokens": 2807,
+      "total_tokens": 3687,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1826
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nProvides :func:`plan`, which turns a mapping of tasks to their prerequisites\ninto a deterministic execution order, optionally skipping tasks that have\nalready been completed.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Dict, Hashable, Iterable, List, Mapping, Sequence\n\n__all__ = [\"plan\"]\n\n\ndef plan(\n    tasks: Mapping[Hashable, Sequence[Hashable]],\n    completed: Iterable[Hashable] = (),\n) -> List[Hashable]:\n    \"\"\"Return a topological order of the not-yet-completed ``tasks``.\n\n    ``tasks`` maps a task name to the list of prerequisite names that must be\n    completed before it.  ``completed`` names tasks that are already satisfied\n    by an external source; they are treated as done, never appear in the\n    result, and their own prerequisites are irrelevant.\n\n    The result is built greedily: at every step the lexicographically smallest\n    task whose remaining prerequisites are all satisfied is chosen.  Duplicate\n    prerequisites are counted only once.\n\n    Args:\n        tasks: Mapping of task name -> iterable of prerequisite names.  The\n            mapping and its values are never mutated.\n        completed: Iterable of task names that are already satisfied.  Every\n            name must be a known task.\n\n    Returns:\n        A new list containing every task that is not in ``completed``, exactly\n        once each, in a valid execution order.\n\n    Raises:\n        ValueError: If ``tasks`` is not a mapping, if a prerequisite or a\n            completed name is not a known task, or if the dependencies of the\n            remaining tasks contain a cycle.\n    \"\"\"\n    if not isinstance(tasks, Mapping):\n        raise ValueError(\"tasks must be a mapping of task name to prerequisites\")\n\n    # Normalise into fresh structures so the caller's data is untouched and\n    # duplicate prerequisites are collapsed to a single dependency.\n    prerequisites: Dict[Hashable, List[Hashable]] = {}\n    for task, deps in tasks.items():\n        if isinstance(deps, (str, bytes)) or not hasattr(deps, \"__iter__\"):\n            raise ValueError(\n                \"prerequisites for task %r must be an iterable of names\" % (task,)\n            )\n        unique: List[Hashable] = []\n        seen = set()\n        for dep in deps:\n            if dep not in seen:\n                seen.add(dep)\n                unique.append(dep)\n        prerequisites[task] = unique\n\n    # Every prerequisite must refer to a known task.\n    for task, deps in prerequisites.items():\n        for dep in deps:\n            if dep not in prerequisites:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (dep, task)\n                )\n\n    if completed is None or not hasattr(completed, \"__iter__\"):\n        raise ValueError(\"completed must be an iterable of task names\")\n\n    completed_set = set()\n    for name in completed:\n        if name not in prerequisites:\n            raise ValueError(\"unknown completed task %r\" % (name,))\n        completed_set.add(name)\n\n    # Only unfinished tasks take part in the ordering.\n    remaining = [task for task in prerequisites if task not in completed_set]\n\n    # Reverse adjacency (prerequisite -> tasks waiting on it) and in-degrees,\n    # ignoring prerequisites that are already satisfied.\n    dependents: Dict[Hashable, List[Hashable]] = {task: [] for task in remaining}\n    indegree: Dict[Hashable, int] = {}\n    for task in remaining:\n        deps = [dep for dep in prerequisites[task] if dep not in completed_set]\n        indegree[task] = len(deps)\n        for dep in deps:\n            dependents[dep].append(task)\n\n    ready: List[Hashable] = [task for task in remaining if indegree[task] == 0]\n    heapq.heapify(ready)\n\n    order: List[Hashable] = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for nxt in dependents[task]:\n            indegree[nxt] -= 1\n            if indegree[nxt] == 0:\n                heapq.heappush(ready, nxt)\n\n    if len(order) != len(remaining):\n        raise ValueError(\"cycle detected in task dependencies\")\n\n    return order\n\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 3,
+    "seconds": 9.253054803004488,
+    "usage": {
+      "prompt_tokens": 1922,
+      "completion_tokens": 5488,
+      "total_tokens": 7410,
+      "prompt_tokens_details": {
+        "cached_tokens": 876
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 4099
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nProvides :func:`plan`, which turns a mapping of tasks to their prerequisites\ninto a deterministic execution order, optionally skipping tasks that have\nalready been completed and optionally restricting the result to a selected\nclosure of targets.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Dict, Hashable, Iterable, List, Mapping, Optional, Sequence\n\n__all__ = [\"plan\"]\n\n\ndef plan(\n    tasks: Mapping[Hashable, Sequence[Hashable]],\n    completed: Iterable[Hashable] = (),\n    targets: Optional[Iterable[Hashable]] = None,\n) -> List[Hashable]:\n    \"\"\"Return a topological order of the relevant not-yet-completed tasks.\n\n    ``tasks`` maps a task name to the list of prerequisite names that must be\n    completed before it.  ``completed`` names tasks that are already satisfied\n    by an external source; they never appear in the result and their own\n    prerequisites are irrelevant.\n\n    If ``targets`` is ``None``, every unfinished task is included.  Otherwise\n    only the requested targets and their transitive *unfinished* prerequisites\n    are included; completed tasks cut off the dependency chain.  Cycles that\n    lie entirely outside the selected closure are ignored, but unknown\n    prerequisites are validated across the whole ``tasks`` mapping.\n\n    The result is built greedily: at every step the lexicographically smallest\n    task whose remaining prerequisites are all satisfied is chosen.  Duplicate\n    prerequisites are counted only once.\n\n    Args:\n        tasks: Mapping of task name -> iterable of prerequisite names.  The\n            mapping and its values are never mutated.\n        completed: Iterable of task names that are already satisfied.  Every\n            name must be a known task.\n        targets: Iterable of task names to restrict the result to, or ``None``\n            for all unfinished tasks.  Every name must be a known task.\n\n    Returns:\n        A new list of task names in a valid execution order.  Completed tasks\n        and tasks outside the selected closure are omitted.\n\n    Raises:\n        ValueError: If ``tasks`` is not a mapping, if a prerequisite, a\n            completed name, or a target is not a known task, or if the\n            dependencies within the selected closure contain a cycle.\n    \"\"\"\n    if not isinstance(tasks, Mapping):\n        raise ValueError(\"tasks must be a mapping of task name to prerequisites\")\n\n    # Normalise into fresh structures so the caller's data is untouched and\n    # duplicate prerequisites are collapsed to a single dependency.\n    prerequisites: Dict[Hashable, List[Hashable]] = {}\n    for task, deps in tasks.items():\n        if isinstance(deps, (str, bytes)) or not hasattr(deps, \"__iter__\"):\n            raise ValueError(\n                \"prerequisites for task %r must be an iterable of names\" % (task,)\n            )\n        unique: List[Hashable] = []\n        seen = set()\n        for dep in deps:\n            if dep not in seen:\n                seen.add(dep)\n                unique.append(dep)\n        prerequisites[task] = unique\n\n    # Validate unknown prerequisites throughout the entire mapping, even for\n    # tasks that may later fall outside the selected closure.\n    for task, deps in prerequisites.items():\n        for dep in deps:\n            if dep not in prerequisites:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (dep, task)\n                )\n\n    # Completed tasks must be known; they are externally satisfied.\n    if completed is None or not hasattr(completed, \"__iter__\"):\n        raise ValueError(\"completed must be an iterable of task names\")\n    completed_set = set()\n    for name in completed:\n        if name not in prerequisites:\n            raise ValueError(\"unknown completed task %r\" % (name,))\n        completed_set.add(name)\n\n    # Determine which tasks take part in the ordering.\n    if targets is None:\n        selected: List[Hashable] = [\n            task for task in prerequisites if task not in completed_set\n        ]\n    else:\n        if isinstance(targets, (str, bytes)) or not hasattr(targets, \"__iter__\"):\n            raise ValueError(\"targets must be an iterable of task names\")\n        target_set = set()\n        for name in targets:\n            if name not in prerequisites:\n                raise ValueError(\"unknown target task %r\" % (name,))\n            target_set.add(name)\n\n        # Transitive closure over unfinished prerequisites.  Completed tasks\n        # are satisfied externally, so they are not traversed or included.\n        selected_set = set()\n        stack = [task for task in target_set if task not in completed_set]\n        while stack:\n            task = stack.pop()\n            if task in selected_set:\n                continue\n            selected_set.add(task)\n            for dep in prerequisites[task]:\n                if dep not in completed_set and dep not in selected_set:\n                    stack.append(dep)\n        selected = list(selected_set)\n\n    selected_set = set(selected)\n\n    # Build the dependency graph restricted to the selected closure.  Only\n    # unfinished prerequisites (those inside the closure) create edges.\n    dependents: Dict[Hashable, List[Hashable]] = {task: [] for task in selected}\n    indegree: Dict[Hashable, int] = {}\n    for task in selected:\n        deps = [dep for dep in prerequisites[task] if dep in selected_set]\n        indegree[task] = len(deps)\n        for dep in deps:\n            dependents[dep].append(task)\n\n    # Kahn's algorithm with a min-heap for lexicographically smallest choice.\n    ready: List[Hashable] = [task for task in selected if indegree[task] == 0]\n    heapq.heapify(ready)\n\n    order: List[Hashable] = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for nxt in dependents[task]:\n            indegree[nxt] -= 1\n            if indegree[nxt] == 0:\n                heapq.heappush(ready, nxt)\n\n    if len(order) != len(selected):\n        raise ValueError(\"cycle detected in task dependencies\")\n\n    return order\n\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 4,
+    "seconds": 5.9995695549296215,
+    "usage": {
+      "prompt_tokens": 3373,
+      "completion_tokens": 4392,
+      "total_tokens": 7765,
+      "prompt_tokens_details": {
+        "cached_tokens": 1918
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2245
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\n\"\"\"Topological planning utilities.\n\nProvides :func:`plan` and :func:`waves`, which turn a mapping of tasks to\ntheir prerequisites into deterministic execution orders, optionally skipping\ntasks that have already been completed and optionally restricting the result\nto a selected closure of targets.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Dict, Hashable, Iterable, List, Mapping, Optional, Sequence, Tuple\n\n__all__ = [\"plan\", \"waves\"]\n\n\ndef _normalize_prerequisites(\n    tasks: Mapping[Hashable, Sequence[Hashable]],\n) -> Dict[Hashable, List[Hashable]]:\n    \"\"\"Validate ``tasks`` and return a fresh mapping with duplicate\n    prerequisites collapsed.  Unknown prerequisites are rejected anywhere in\n    the mapping, even for tasks that may later fall outside a selection.\"\"\"\n    if not isinstance(tasks, Mapping):\n        raise ValueError(\"tasks must be a mapping of task name to prerequisites\")\n\n    prerequisites: Dict[Hashable, List[Hashable]] = {}\n    for task, deps in tasks.items():\n        if isinstance(deps, (str, bytes)) or not hasattr(deps, \"__iter__\"):\n            raise ValueError(\n                \"prerequisites for task %r must be an iterable of names\" % (task,)\n            )\n        unique: List[Hashable] = []\n        seen = set()\n        for dep in deps:\n            if dep not in seen:\n                seen.add(dep)\n                unique.append(dep)\n        prerequisites[task] = unique\n\n    for task, deps in prerequisites.items():\n        for dep in deps:\n            if dep not in prerequisites:\n                raise ValueError(\n                    \"unknown prerequisite %r for task %r\" % (dep, task)\n                )\n    return prerequisites\n\n\ndef _resolve_selection(\n    prerequisites: Dict[Hashable, List[Hashable]],\n    completed: Iterable[Hashable],\n    targets: Optional[Iterable[Hashable]],\n) -> Tuple[set, List[Hashable]]:\n    \"\"\"Validate ``completed``/``targets`` and compute the list of selected\n    tasks: all unfinished tasks, or the transitive closure of the targets over\n    unfinished prerequisites.  Completed tasks cut off dependency chains.\"\"\"\n    if completed is None or not hasattr(completed, \"__iter__\"):\n        raise ValueError(\"completed must be an iterable of task names\")\n    completed_set = set()\n    for name in completed:\n        if name not in prerequisites:\n            raise ValueError(\"unknown completed task %r\" % (name,))\n        completed_set.add(name)\n\n    if targets is None:\n        selected: List[Hashable] = [\n            task for task in prerequisites if task not in completed_set\n        ]\n    else:\n        if isinstance(targets, (str, bytes)) or not hasattr(targets, \"__iter__\"):\n            raise ValueError(\"targets must be an iterable of task names\")\n        target_set = set()\n        for name in targets:\n            if name not in prerequisites:\n                raise ValueError(\"unknown target task %r\" % (name,))\n            target_set.add(name)\n\n        # Transitive closure over unfinished prerequisites.  Completed tasks\n        # are satisfied externally, so they are not traversed or included.\n        selected_set = set()\n        stack = [task for task in target_set if task not in completed_set]\n        while stack:\n            task = stack.pop()\n            if task in selected_set:\n                continue\n            selected_set.add(task)\n            for dep in prerequisites[task]:\n                if dep not in completed_set and dep not in selected_set:\n                    stack.append(dep)\n        selected = list(selected_set)\n\n    return completed_set, selected\n\n\ndef _build_graph(\n    prerequisites: Dict[Hashable, List[Hashable]],\n    selected: List[Hashable],\n) -> Tuple[Dict[Hashable, List[Hashable]], Dict[Hashable, int]]:\n    \"\"\"Build reverse adjacency and in-degrees restricted to the selected\n    closure.  Only unfinished prerequisites inside the closure create edges,\n    so cycles outside the closure are ignored.\"\"\"\n    selected_set = set(selected)\n    dependents: Dict[Hashable, List[Hashable]] = {task: [] for task in selected}\n    indegree: Dict[Hashable, int] = {}\n    for task in selected:\n        deps = [dep for dep in prerequisites[task] if dep in selected_set]\n        indegree[task] = len(deps)\n        for dep in deps:\n            dependents[dep].append(task)\n    return dependents, indegree\n\n\ndef plan(\n    tasks: Mapping[Hashable, Sequence[Hashable]],\n    completed: Iterable[Hashable] = (),\n    targets: Optional[Iterable[Hashable]] = None,\n) -> List[Hashable]:\n    \"\"\"Return a topological order of the relevant not-yet-completed tasks.\n\n    ``tasks`` maps a task name to the list of prerequisite names that must be\n    completed before it.  ``completed`` names tasks that are already satisfied\n    by an external source; they never appear in the result and their own\n    prerequisites are irrelevant.\n\n    If ``targets`` is ``None``, every unfinished task is included.  Otherwise\n    only the requested targets and their transitive *unfinished* prerequisites\n    are included; completed tasks cut off the dependency chain.  Cycles that\n    lie entirely outside the selected closure are ignored, but unknown\n    prerequisites are validated across the whole ``tasks`` mapping.\n\n    The result is built greedily: at every step the lexicographically smallest\n    task whose remaining prerequisites are all satisfied is chosen.  Duplicate\n    prerequisites are counted only once.\n\n    Args:\n        tasks: Mapping of task name -> iterable of prerequisite names.  The\n            mapping and its values are never mutated.\n        completed: Iterable of task names that are already satisfied.  Every\n            name must be a known task.\n        targets: Iterable of task names to restrict the result to, or ``None``\n            for all unfinished tasks.  Every name must be a known task.\n\n    Returns:\n        A new list of task names in a valid execution order.  Completed tasks\n        and tasks outside the selected closure are omitted.\n\n    Raises:\n        ValueError: If ``tasks`` is not a mapping, if a prerequisite, a\n            completed name, or a target is not a known task, or if the\n            dependencies within the selected closure contain a cycle.\n    \"\"\"\n    prerequisites = _normalize_prerequisites(tasks)\n    _, selected = _resolve_selection(prerequisites, completed, targets)\n    dependents, indegree = _build_graph(prerequisites, selected)\n\n    ready: List[Hashable] = [task for task in selected if indegree[task] == 0]\n    heapq.heapify(ready)\n\n    order: List[Hashable] = []\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n        for nxt in dependents[task]:\n            indegree[nxt] -= 1\n            if indegree[nxt] == 0:\n                heapq.heappush(ready, nxt)\n\n    if len(order) != len(selected):\n        raise ValueError(\"cycle detected in task dependencies\")\n\n    return order\n\n\ndef waves(\n    tasks: Mapping[Hashable, Sequence[Hashable]],\n    completed: Iterable[Hashable] = (),\n    targets: Optional[Iterable[Hashable]] = None,\n) -> List[List[Hashable]]:\n    \"\"\"Return the selected tasks grouped into parallel execution waves.\n\n    ``tasks``, ``completed``, and ``targets`` behave exactly as in :func:`plan`\n    (same validation, same closure rules, same cycle handling).  Instead of a\n    single linear order, the result is a list of waves:\n\n    * Each wave contains every task that is ready at the *start* of that\n      wave, sorted lexicographically.\n    * Tasks enabled by a wave are placed in the *next* wave, never in the\n      same one.\n\n    Args:\n        tasks: Mapping of task name -> iterable of prerequisite names.  The\n            mapping and its values are never mutated.\n        completed: Iterable of task names that are already satisfied.  Every\n            name must be a known task.\n        targets: Iterable of task names to restrict the result to, or ``None``\n            for all unfinished tasks.  Every name must be a known task.\n\n    Returns:\n        A new list of waves, each wave a lexicographically sorted list of task\n        names.  An empty selection yields ``[]``.\n\n    Raises:\n        ValueError: If ``tasks`` is not a mapping, if a prerequisite, a\n            completed name, or a target is not a known task, or if the\n            dependencies within the selected closure contain a cycle.\n    \"\"\"\n    prerequisites = _normalize_prerequisites(tasks)\n    _, selected = _resolve_selection(prerequisites, completed, targets)\n    dependents, indegree = _build_graph(prerequisites, selected)\n\n    result: List[List[Hashable]] = []\n    ready: List[Hashable] = sorted(\n        task for task in selected if indegree[task] == 0\n    )\n    scheduled = 0\n    while ready:\n        result.append(ready)\n        scheduled += len(ready)\n        next_ready: List[Hashable] = []\n        for task in ready:\n            for nxt in dependents[task]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    next_ready.append(nxt)\n        ready = sorted(next_ready)\n\n    if scheduled != len(selected):\n        raise ValueError(\"cycle detected in task dependencies\")\n\n    return result\n\n```"
+  }
+]
