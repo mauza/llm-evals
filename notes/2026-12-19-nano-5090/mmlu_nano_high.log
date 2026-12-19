@@ -1,0 +1,3 @@
+model=m extra={"reasoning_effort":"high","top_p":1.0,"min_p":0.005}
+accuracy 178/210 = 84.8%  errors=0 no_answer=0 truncated=0  completion_tokens=358997 wall=1453s
+  biology:14/15  business:13/15  chemistry:14/15  computer science:14/15  economics:13/15  engineering:12/15  health:9/15  history:12/15  law:12/15  math:15/15  other:9/15  philosophy:12/15  physics:15/15  psychology:14/15

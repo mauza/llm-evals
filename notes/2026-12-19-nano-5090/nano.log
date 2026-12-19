@@ -1,0 +1,45 @@
+--- 08:12:06 nano pre-swap: pswpin=208126 pswpout=1473215 
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 166.8 tok/s, range 154.2-179.5 (n=2)
+aggregate, 8 streams  : median 390.0 tok/s, range 382.5-397.6 (n=2)
+prefill (~16k prompt) : median 10536.9 tok/s, range 9983.8-11090.1 (n=2)
+decode after 16k ctx  : median 161.9 tok/s, range 159.9-164.0 (n=2)
+long prompt tokens: [13862]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 172.3, range 166.5-178.1 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 5512.3, range 4745.4-6279.3 (n=2)  prompt tokens [86305]
+long time to answer        s: median 16.0, range 13.7-18.2 (n=2)
+errors: 0 []
+26844 MiB, 5320 MiB, 172.89 W, 2797 MHz
+ram_used=49974MiB ram_avail=11907MiB swap_used=6735MiB
+--- 08:13:28 nano post-swap: pswpin=208126 pswpout=1473215 
+--- 08:14:41 nano pre-swap: pswpin=208126 pswpout=1473343 
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 172.6 tok/s, range 168.8-176.4 (n=2)
+aggregate, 8 streams  : median 357.8 tok/s, range 323.6-392.1 (n=2)
+prefill (~16k prompt) : median 10547.4 tok/s, range 10007.1-11087.7 (n=2)
+decode after 16k ctx  : median 163.2 tok/s, range 162.9-163.5 (n=2)
+long prompt tokens: [13858]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 183.0, range 167.1-198.9 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 6122.8, range 5981.0-6264.6 (n=2)  prompt tokens [86308]
+long time to answer        s: median 14.1, range 13.8-14.4 (n=2)
+errors: 0 []
+26884 MiB, 5280 MiB, 181.82 W, 2790 MHz
+ram_used=49854MiB ram_avail=12027MiB swap_used=6733MiB
+--- 08:16:01 nano post-swap: pswpin=208126 pswpout=1473343 
+--- 08:17:14 nano pre-swap: pswpin=208126 pswpout=1473471 
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 163.6 tok/s, range 148.4-178.7 (n=2)
+aggregate, 8 streams  : median 341.5 tok/s, range 292.6-390.3 (n=2)
+prefill (~16k prompt) : median 10544.6 tok/s, range 9975.2-11114.0 (n=2)
+decode after 16k ctx  : median 162.2 tok/s, range 154.2-170.3 (n=2)
+long prompt tokens: [13864]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 182.8, range 171.8-193.8 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 6240.9, range 6228.9-6252.9 (n=2)  prompt tokens [86306]
+long time to answer        s: median 13.8, range 13.8-13.9 (n=2)
+errors: 0 []
+26846 MiB, 5318 MiB, 183.95 W, 2790 MHz
+ram_used=50006MiB ram_avail=11875MiB swap_used=6734MiB
+--- 08:18:36 nano post-swap: pswpin=208129 pswpout=1473471 

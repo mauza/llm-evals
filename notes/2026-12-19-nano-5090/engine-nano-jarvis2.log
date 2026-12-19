@@ -1,0 +1,669 @@
+12-19 16:01:54 basalt: system: Linux, CUDA driver 13.5 / runtime 13.0
+12-19 16:01:54 basalt: gpus: RTX 5090 (nvidia-smi 0)
+12-19 16:01:54 basalt load: planning
+12-19 16:01:54 basalt mistral5: draft head: 33280 of 262144 tokens (/opt/basalt/data/draft-vocab/mistral5-mtp.txt, 101 MiB)
+12-19 16:01:54 basalt mistral5: draft head: a 2-bit copy of its 33280 rows, 30 MiB
+12-19 16:01:55 basalt mistral5: image encoder: 3.11 GiB staged in page-locked RAM, a picture takes 0.85 GiB of the card while it is read
+12-19 16:01:55 basalt mistral5: VRAM reserve: 512 MiB (--vram-reserve-mib)
+12-19 16:01:55 basalt mistral5: 8 slots: KV pool 3273 MiB (cells 1668, a slot's state 201), shared scratch 422 MiB
+12-19 16:01:55 basalt generate: RAM floor 2.8 GiB of 46.4 GiB free
+12-19 16:01:55 basalt mistral5: expert homes of 512 per layer: main card 179, second card 0, RAM 333, file 0; main card copies 0 (24698 MiB free as the tier opened)
+12-19 16:01:55 basalt mistral5: VRAM expert tier 16.16 GiB, 179 of 512 experts per layer (35%); CPU pool 7 workers
+12-19 16:01:55 basalt mistral5: weights: 4.28 GiB on the card, experts (MXFP4) 16.16 GiB on the cards (179 of 512 a layer), 30.15 GiB in RAM, embedding 1.50 GiB in RAM; context 262144, int8 KV, MTP drafts 3
+12-19 16:01:55 basalt load: total 55840930684
+12-19 16:01:55 basalt load: weights 0 55840930684
+12-19 16:01:55 basalt load: share cuda0 0 21953379196
+12-19 16:01:55 basalt load: share ram 0 33887551488
+12-19 16:01:55 basalt load: stages cuda0, ram
+12-19 16:01:55 basalt load: into cuda0
+12-19 16:01:55 basalt load: weights 570425344 55840930684
+12-19 16:01:55 basalt load: share cuda0 369098752 21953379196
+12-19 16:01:55 basalt load: weights 1140850688 55840930684
+12-19 16:01:55 basalt load: share cuda0 738197504 21953379196
+12-19 16:01:55 basalt load: weights 1710700856 55840930684
+12-19 16:01:55 basalt load: share cuda0 972503352 21953379196
+12-19 16:01:55 basalt load: weights 2283764516 55840930684
+12-19 16:01:55 basalt load: share cuda0 1193245476 21953379196
+12-19 16:01:55 basalt load: weights 2843205748 55840930684
+12-19 16:01:55 basalt load: share cuda0 1350033524 21953379196
+12-19 16:01:55 basalt load: weights 3407118004 55840930684
+12-19 16:01:55 basalt load: share cuda0 1572568756 21953379196
+12-19 16:01:55 basalt load: weights 3966183680 55840930684
+12-19 16:01:55 basalt load: share cuda0 1854220544 21953379196
+12-19 16:01:55 basalt load: weights 4533477388 55840930684
+12-19 16:01:55 basalt load: share cuda0 2090622988 21953379196
+12-19 16:01:56 basalt load: weights 5098376840 55840930684
+12-19 16:01:56 basalt load: share cuda0 2351369864 21953379196
+12-19 16:01:56 basalt load: weights 5658238164 55840930684
+12-19 16:01:56 basalt load: share cuda0 2620447956 21953379196
+12-19 16:01:56 basalt load: weights 6218379232 55840930684
+12-19 16:01:56 basalt load: share cuda0 2869751776 21953379196
+12-19 16:01:56 basalt load: weights 6779961948 55840930684
+12-19 16:01:56 basalt load: share cuda0 3130524252 21953379196
+12-19 16:01:56 basalt load: weights 7342657704 55840930684
+12-19 16:01:56 basalt load: share cuda0 3395752104 21953379196
+12-19 16:01:56 basalt load: weights 7908816832 55840930684
+12-19 16:01:56 basalt load: share cuda0 3644389312 21953379196
+12-19 16:01:56 basalt load: weights 8468166180 55840930684
+12-19 16:01:56 basalt load: share cuda0 3892901412 21953379196
+12-19 16:01:56 basalt load: weights 9027650684 55840930684
+12-19 16:01:56 basalt load: share cuda0 4191683708 21953379196
+12-19 16:01:56 basalt load: weights 9592923004 55840930684
+12-19 16:01:56 basalt load: share cuda0 4476199804 21953379196
+12-19 16:01:56 basalt load: weights 10154539900 55840930684
+12-19 16:01:56 basalt load: share cuda0 4750375804 21953379196
+12-19 16:01:56 basalt load: weights 10716052348 55840930684
+12-19 16:01:56 basalt load: share cuda0 4967627644 21953379196
+12-19 16:01:56 basalt load: weights 11284249468 55840930684
+12-19 16:01:56 basalt load: share cuda0 5184879484 21953379196
+12-19 16:01:56 basalt load: weights 11852446588 55840930684
+12-19 16:01:56 basalt load: share cuda0 5408815996 21953379196
+12-19 16:01:57 basalt load: weights 12413959036 55840930684
+12-19 16:01:57 basalt load: share cuda0 5646121852 21953379196
+12-19 16:01:57 basalt load: weights 12975471484 55840930684
+12-19 16:01:57 basalt load: share cuda0 5856689020 21953379196
+12-19 16:01:57 basalt load: weights 13540326268 55840930684
+12-19 16:01:57 basalt load: share cuda0 6093994876 21953379196
+12-19 16:01:57 basalt load: weights 14108523388 55840930684
+12-19 16:01:57 basalt load: share cuda0 6321273724 21953379196
+12-19 16:01:57 basalt load: weights 14680062844 55840930684
+12-19 16:01:57 basalt load: share cuda0 6541867900 21953379196
+12-19 16:01:57 basalt load: weights 15241575292 55840930684
+12-19 16:01:57 basalt load: share cuda0 6779173756 21953379196
+12-19 16:01:57 basalt load: weights 15803087740 55840930684
+12-19 16:01:57 basalt load: share cuda0 7013137276 21953379196
+12-19 16:01:57 basalt load: weights 16367942524 55840930684
+12-19 16:01:57 basalt load: share cuda0 7243758460 21953379196
+12-19 16:01:57 basalt load: weights 16929454972 55840930684
+12-19 16:01:57 basalt load: share cuda0 7477721980 21953379196
+12-19 16:01:57 basalt load: weights 17491032956 55840930684
+12-19 16:01:57 basalt load: share cuda0 7711685500 21953379196
+12-19 16:01:57 basalt load: weights 18062506876 55840930684
+12-19 16:01:57 basalt load: share cuda0 7945649020 21953379196
+12-19 16:01:57 basalt load: weights 18634111868 55840930684
+12-19 16:01:57 basalt load: share cuda0 8179612540 21953379196
+12-19 16:01:57 basalt load: weights 19195558780 55840930684
+12-19 16:01:57 basalt load: share cuda0 8400206716 21953379196
+12-19 16:01:58 basalt load: weights 19757071228 55840930684
+12-19 16:01:58 basalt load: share cuda0 8634170236 21953379196
+12-19 16:01:58 basalt load: weights 20321926012 55840930684
+12-19 16:01:58 basalt load: share cuda0 8884845436 21953379196
+12-19 16:01:58 basalt load: weights 20883438460 55840930684
+12-19 16:01:58 basalt load: share cuda0 9098754940 21953379196
+12-19 16:01:58 basalt load: weights 21444950908 55840930684
+12-19 16:01:58 basalt load: share cuda0 9316006780 21953379196
+12-19 16:01:58 basalt load: weights 22019898236 55840930684
+12-19 16:01:58 basalt load: share cuda0 9536600956 21953379196
+12-19 16:01:58 basalt load: weights 22581345148 55840930684
+12-19 16:01:58 basalt load: share cuda0 9780591484 21953379196
+12-19 16:01:58 basalt load: weights 23142857596 55840930684
+12-19 16:01:58 basalt load: share cuda0 10004527996 21953379196
+12-19 16:01:58 basalt load: weights 23704435580 55840930684
+12-19 16:01:58 basalt load: share cuda0 10225122172 21953379196
+12-19 16:01:58 basalt load: weights 24265882492 55840930684
+12-19 16:01:58 basalt load: share cuda0 10452401020 21953379196
+12-19 16:01:58 basalt load: weights 24827394940 55840930684
+12-19 16:01:58 basalt load: share cuda0 10669652860 21953379196
+12-19 16:01:58 basalt load: weights 25388907388 55840930684
+12-19 16:01:58 basalt load: share cuda0 10900274044 21953379196
+12-19 16:01:58 basalt load: weights 25950419836 55840930684
+12-19 16:01:58 basalt load: share cuda0 11120868220 21953379196
+12-19 16:01:58 basalt load: weights 26511932284 55840930684
+12-19 16:01:58 basalt load: share cuda0 11364858748 21953379196
+12-19 16:01:59 basalt load: weights 27080129404 55840930684
+12-19 16:01:59 basalt load: share cuda0 11578768252 21953379196
+12-19 16:01:59 basalt load: weights 27641641852 55840930684
+12-19 16:01:59 basalt load: share cuda0 11812731772 21953379196
+12-19 16:01:59 basalt load: weights 28203154300 55840930684
+12-19 16:01:59 basalt load: share cuda0 12029983612 21953379196
+12-19 16:01:59 basalt load: weights 28764666748 55840930684
+12-19 16:01:59 basalt load: share cuda0 12270631804 21953379196
+12-19 16:01:59 basalt load: weights 29326179196 55840930684
+12-19 16:01:59 basalt load: share cuda0 12491225980 21953379196
+12-19 16:01:59 basalt load: weights 29891033980 55840930684
+12-19 16:01:59 basalt load: share cuda0 12701793148 21953379196
+12-19 16:01:59 basalt load: weights 30452546428 55840930684
+12-19 16:01:59 basalt load: share cuda0 12932414332 21953379196
+12-19 16:01:59 basalt load: weights 31017401212 55840930684
+12-19 16:01:59 basalt load: share cuda0 13156350844 21953379196
+12-19 16:01:59 basalt load: weights 31578913660 55840930684
+12-19 16:01:59 basalt load: share cuda0 13400341372 21953379196
+12-19 16:01:59 basalt load: weights 32140426108 55840930684
+12-19 16:01:59 basalt load: share cuda0 13640989564 21953379196
+12-19 16:01:59 basalt load: weights 32701938556 55840930684
+12-19 16:01:59 basalt load: share cuda0 13864926076 21953379196
+12-19 16:01:59 basalt load: weights 33270135676 55840930684
+12-19 16:01:59 basalt load: share cuda0 14105574268 21953379196
+12-19 16:01:59 basalt load: weights 33841675132 55840930684
+12-19 16:01:59 basalt load: share cuda0 14329510780 21953379196
+12-19 16:02:00 basalt load: weights 34403187580 55840930684
+12-19 16:02:00 basalt load: share cuda0 14550104956 21953379196
+12-19 16:02:00 basalt load: weights 34971515772 55840930684
+12-19 16:02:00 basalt load: share cuda0 14784068476 21953379196
+12-19 16:02:00 basalt load: weights 35532897148 55840930684
+12-19 16:02:00 basalt load: share cuda0 15004662652 21953379196
+12-19 16:02:00 basalt load: weights 36094409596 55840930684
+12-19 16:02:00 basalt load: share cuda0 15241968508 21953379196
+12-19 16:02:00 basalt load: weights 36665949052 55840930684
+12-19 16:02:00 basalt load: share cuda0 15445851004 21953379196
+12-19 16:02:00 basalt load: weights 37227461500 55840930684
+12-19 16:02:00 basalt load: share cuda0 15679814524 21953379196
+12-19 16:02:00 basalt load: weights 37788973948 55840930684
+12-19 16:02:00 basalt load: share cuda0 15917120380 21953379196
+12-19 16:02:00 basalt load: weights 38350486396 55840930684
+12-19 16:02:00 basalt load: share cuda0 16131029884 21953379196
+12-19 16:02:00 basalt load: weights 38922025852 55840930684
+12-19 16:02:00 basalt load: share cuda0 16364993404 21953379196
+12-19 16:02:00 basalt load: weights 39483538300 55840930684
+12-19 16:02:00 basalt load: share cuda0 16582245244 21953379196
+12-19 16:02:00 basalt load: weights 40045050748 55840930684
+12-19 16:02:00 basalt load: share cuda0 16812866428 21953379196
+12-19 16:02:00 basalt load: weights 40606563196 55840930684
+12-19 16:02:00 basalt load: share cuda0 17036802940 21953379196
+12-19 16:02:00 basalt load: weights 41171417980 55840930684
+12-19 16:02:00 basalt load: share cuda0 17270766460 21953379196
+12-19 16:02:01 basalt load: weights 41732995964 55840930684
+12-19 16:02:01 basalt load: share cuda0 17504729980 21953379196
+12-19 16:02:01 basalt load: weights 42294442876 55840930684
+12-19 16:02:01 basalt load: share cuda0 17752062844 21953379196
+12-19 16:02:01 basalt load: weights 42855955324 55840930684
+12-19 16:02:01 basalt load: share cuda0 17989368700 21953379196
+12-19 16:02:01 basalt load: weights 43420810108 55840930684
+12-19 16:02:01 basalt load: share cuda0 18199935868 21953379196
+12-19 16:02:01 basalt load: weights 43982322556 55840930684
+12-19 16:02:01 basalt load: share cuda0 18430557052 21953379196
+12-19 16:02:01 basalt load: weights 44543835004 55840930684
+12-19 16:02:01 basalt load: share cuda0 18684574588 21953379196
+12-19 16:02:01 basalt load: weights 45108689788 55840930684
+12-19 16:02:01 basalt load: share cuda0 18945276796 21953379196
+12-19 16:02:01 basalt load: weights 45670202236 55840930684
+12-19 16:02:01 basalt load: share cuda0 19209321340 21953379196
+12-19 16:02:01 basalt load: weights 46231714684 55840930684
+12-19 16:02:01 basalt load: share cuda0 19480050556 21953379196
+12-19 16:02:01 basalt load: weights 46796569468 55840930684
+12-19 16:02:01 basalt load: share cuda0 19730725756 21953379196
+12-19 16:02:01 basalt load: weights 47358081916 55840930684
+12-19 16:02:01 basalt load: share cuda0 19988085628 21953379196
+12-19 16:02:01 basalt load: weights 47932963708 55840930684
+12-19 16:02:01 basalt load: share cuda0 20228733820 21953379196
+12-19 16:02:01 basalt load: weights 48494541692 55840930684
+12-19 16:02:01 basalt load: share cuda0 20479409020 21953379196
+12-19 16:02:02 basalt load: weights 49055988604 55840930684
+12-19 16:02:02 basalt load: share cuda0 20726741884 21953379196
+12-19 16:02:02 basalt load: weights 49617501052 55840930684
+12-19 16:02:02 basalt load: share cuda0 20970732412 21953379196
+12-19 16:02:02 basalt load: weights 50179013500 55840930684
+12-19 16:02:02 basalt load: share cuda0 21211380604 21953379196
+12-19 16:02:02 basalt load: weights 50747276156 55840930684
+12-19 16:02:02 basalt load: share cuda0 21468740476 21953379196
+12-19 16:02:02 basalt load: weights 51308723068 55840930684
+12-19 16:02:02 basalt load: share cuda0 21722758012 21953379196
+12-19 16:02:02 basalt load: share cuda0 21953379196 21953379196
+12-19 16:02:02 basalt load: into ram
+12-19 16:02:02 basalt loader: the cards' share is read (20.45 GiB in 7.1 s); RAM next
+12-19 16:02:02 basalt load: weights 51876920188 55840930684
+12-19 16:02:02 basalt load: share ram 29923540992 33887551488
+12-19 16:02:02 basalt load: weights 52438432636 55840930684
+12-19 16:02:02 basalt load: share ram 30485053440 33887551488
+12-19 16:02:02 basalt load: weights 53006629756 55840930684
+12-19 16:02:02 basalt load: share ram 31053250560 33887551488
+12-19 16:02:02 basalt load: weights 53571484540 55840930684
+12-19 16:02:02 basalt load: share ram 31618105344 33887551488
+12-19 16:02:02 basalt load: weights 54136339324 55840930684
+12-19 16:02:02 basalt load: share ram 32182960128 33887551488
+12-19 16:02:02 basalt load: weights 54697851772 55840930684
+12-19 16:02:02 basalt load: share ram 32744472576 33887551488
+12-19 16:02:02 basalt load: weights 55264803708 55840930684
+12-19 16:02:02 basalt load: share ram 33311424512 33887551488
+12-19 16:02:02 basalt load: weights 55835229052 55840930684
+12-19 16:02:02 basalt load: share ram 33881849856 33887551488
+12-19 16:02:02 basalt load: share ram 33887551488 33887551488
+12-19 16:02:03 basalt mistral5: RAM expert tier 30.1 GiB (333 of 512 experts per layer) loaded in 8.1 s
+12-19 16:02:03 basalt mistral5: experts: the card's from its tables, the others through the doorbell (7 pool workers)
+12-19 16:02:03 basalt load: weights 55840930684 55840930684
+12-19 16:02:03 basalt serve: checkpoint pool: 36 checkpoints of 30.2 MiB and one for a save, 1117 MiB page-locked
+12-19 16:02:03 basalt serve: 7639 MiB of VRAM free with everything loaded
+12-19 16:02:17 basalt batch: slot 0 takes 7330 tokens (copied in 0.4 ms)
+12-19 16:02:17 basalt serve: prompt 7330 tokens = 0 reused + 7330 read in 3118 ms (2350.8 tok/s), net read in 3118 ms (2350.8 tok/s), 60 generated in 609 ms (98.6 tok/s), drafts accepted 26 of 53, 2 checkpoints
+12-19 16:02:17 basalt serve: decode expert cache hit rate: 76.0% (15748 hits / 20734 lookups)
+12-19 16:02:17 basalt grammar: 34 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.35 us/window)
+12-19 16:02:18 basalt batch: slot 0 takes 7329 tokens (copied in 0.3 ms)
+12-19 16:02:18 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 209 ms (262.5 tok/s), net read in 209 ms (263.6 tok/s), 84 generated in 531 ms (158.2 tok/s), drafts accepted 37 of 63, 2 checkpoints
+12-19 16:02:18 basalt serve: decode expert cache hit rate: 81.6% (21019 hits / 25773 lookups)
+12-19 16:02:18 basalt grammar: 47 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.016 ms in grammar code (0.34 us/window)
+12-19 16:02:18 basalt batch: slot 0 takes 7330 tokens (copied in 0.4 ms)
+12-19 16:02:19 basalt serve: prompt 7330 tokens = 7274 reused + 56 read in 178 ms (315.2 tok/s), net read in 177 ms (316.8 tok/s), 95 generated in 466 ms (204.0 tok/s), drafts accepted 43 of 62, 2 checkpoints
+12-19 16:02:19 basalt serve: decode expert cache hit rate: 86.7% (23763 hits / 27421 lookups)
+12-19 16:02:19 basalt grammar: 52 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.010 ms in grammar code (0.20 us/window)
+12-19 16:02:19 basalt batch: slot 0 takes 7331 tokens (copied in 0.4 ms)
+12-19 16:02:19 basalt serve: prompt 7331 tokens = 7274 reused + 57 read in 140 ms (406.2 tok/s), net read in 140 ms (408.6 tok/s), 75 generated in 380 ms (197.2 tok/s), drafts accepted 34 of 44, 2 checkpoints
+12-19 16:02:19 basalt serve: decode expert cache hit rate: 85.1% (18384 hits / 21613 lookups)
+12-19 16:02:19 basalt grammar: 41 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.089 ms in grammar code (2.16 us/window)
+12-19 16:02:19 basalt batch: slot 0 takes 7415 tokens (copied in 0.0 ms)
+12-19 16:02:20 basalt serve: prompt 7415 tokens = 7405 reused + 10 read in 27 ms (374.0 tok/s), net read in 27 ms (374.3 tok/s), 52 generated in 231 ms (224.6 tok/s), drafts accepted 25 of 32, 3 checkpoints
+12-19 16:02:20 basalt serve: decode expert cache hit rate: 87.0% (13871 hits / 15947 lookups)
+12-19 16:02:20 basalt grammar: 28 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.34 us/window)
+12-19 16:02:20 basalt batch: slot 0 takes 7331 tokens (copied in 0.4 ms)
+12-19 16:02:20 basalt serve: prompt 7331 tokens = 7274 reused + 57 read in 123 ms (464.7 tok/s), net read in 122 ms (467.9 tok/s), 90 generated in 414 ms (217.2 tok/s), drafts accepted 44 of 60, 2 checkpoints
+12-19 16:02:20 basalt serve: decode expert cache hit rate: 87.4% (22743 hits / 26008 lookups)
+12-19 16:02:20 basalt grammar: 46 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.102 ms in grammar code (2.22 us/window)
+12-19 16:02:20 basalt batch: slot 0 takes 7432 tokens (copied in 0.0 ms)
+12-19 16:02:20 basalt serve: prompt 7432 tokens = 7420 reused + 12 read in 27 ms (443.3 tok/s), net read in 27 ms (443.7 tok/s), 62 generated in 267 ms (231.8 tok/s), drafts accepted 32 of 44, 3 checkpoints
+12-19 16:02:20 basalt serve: decode expert cache hit rate: 87.0% (16760 hits / 19263 lookups)
+12-19 16:02:20 basalt grammar: 30 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.23 us/window)
+12-19 16:02:21 basalt batch: slot 0 takes 7339 tokens (copied in 0.4 ms)
+12-19 16:02:21 basalt serve: prompt 7339 tokens = 7274 reused + 65 read in 137 ms (475.9 tok/s), net read in 136 ms (478.8 tok/s), 179 generated in 829 ms (216.0 tok/s), drafts accepted 102 of 138, 2 checkpoints
+12-19 16:02:21 basalt serve: decode expert cache hit rate: 83.9% (41359 hits / 49324 lookups)
+12-19 16:02:21 basalt grammar: 77 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.193 ms in grammar code (2.50 us/window)
+12-19 16:02:21 basalt batch: slot 0 takes 7529 tokens (copied in 0.0 ms)
+12-19 16:02:22 basalt serve: prompt 7529 tokens = 7517 reused + 12 read in 26 ms (468.4 tok/s), net read in 26 ms (468.8 tok/s), 42 generated in 175 ms (240.2 tok/s), drafts accepted 23 of 36, 3 checkpoints
+12-19 16:02:22 basalt serve: decode expert cache hit rate: 88.8% (12870 hits / 14489 lookups)
+12-19 16:02:22 basalt grammar: 20 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.35 us/window)
+12-19 16:02:22 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:22 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 127 ms (434.4 tok/s), net read in 126 ms (437.2 tok/s), 135 generated in 743 ms (181.7 tok/s), drafts accepted 69 of 109, 2 checkpoints
+12-19 16:02:22 basalt serve: decode expert cache hit rate: 82.8% (33805 hits / 40826 lookups)
+12-19 16:02:22 basalt grammar: 67 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.110 ms in grammar code (1.64 us/window)
+12-19 16:02:23 basalt batch: slot 0 takes 7541 tokens (copied in 0.0 ms)
+12-19 16:02:23 basalt serve: prompt 7541 tokens = 7463 reused + 78 read in 184 ms (423.6 tok/s), net read in 184 ms (423.6 tok/s), 81 generated in 476 ms (170.1 tok/s), drafts accepted 36 of 59, 3 checkpoints
+12-19 16:02:23 basalt serve: decode expert cache hit rate: 85.7% (22263 hits / 25986 lookups)
+12-19 16:02:23 basalt grammar: 45 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.014 ms in grammar code (0.30 us/window)
+12-19 16:02:23 basalt batch: slot 0 takes 7676 tokens (copied in 0.0 ms)
+12-19 16:02:24 basalt serve: prompt 7676 tokens = 7621 reused + 55 read in 118 ms (464.8 tok/s), net read in 118 ms (464.9 tok/s), 76 generated in 347 ms (219.1 tok/s), drafts accepted 38 of 47, 4 checkpoints
+12-19 16:02:24 basalt serve: decode expert cache hit rate: 86.5% (18428 hits / 21303 lookups)
+12-19 16:02:24 basalt grammar: 38 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.098 ms in grammar code (2.57 us/window)
+12-19 16:02:24 basalt batch: slot 0 takes 7760 tokens (copied in 0.0 ms)
+12-19 16:02:24 basalt serve: prompt 7760 tokens = 7751 reused + 9 read in 17 ms (526.3 tok/s), net read in 17 ms (527.1 tok/s), 29 generated in 147 ms (197.3 tok/s), drafts accepted 12 of 19, 5 checkpoints
+12-19 16:02:24 basalt serve: decode expert cache hit rate: 87.8% (9298 hits / 10593 lookups)
+12-19 16:02:24 basalt grammar: 18 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.40 us/window)
+12-19 16:02:24 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:24 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 132 ms (418.1 tok/s), net read in 131 ms (420.9 tok/s), 74 generated in 378 ms (195.8 tok/s), drafts accepted 34 of 48, 2 checkpoints
+12-19 16:02:24 basalt serve: decode expert cache hit rate: 84.8% (17887 hits / 21087 lookups)
+12-19 16:02:24 basalt grammar: 40 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.065 ms in grammar code (1.62 us/window)
+12-19 16:02:24 basalt batch: slot 0 takes 7411 tokens (copied in 0.0 ms)
+12-19 16:02:24 basalt serve: prompt 7411 tokens = 7402 reused + 9 read in 21 ms (424.1 tok/s), net read in 21 ms (424.6 tok/s), 27 generated in 126 ms (214.2 tok/s), drafts accepted 13 of 20, 3 checkpoints
+12-19 16:02:24 basalt serve: decode expert cache hit rate: 86.0% (8118 hits / 9436 lookups)
+12-19 16:02:24 basalt grammar: 14 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.31 us/window)
+12-19 16:02:25 basalt batch: slot 0 takes 7332 tokens (copied in 0.4 ms)
+12-19 16:02:25 basalt serve: prompt 7332 tokens = 7274 reused + 58 read in 138 ms (421.5 tok/s), net read in 137 ms (424.1 tok/s), 59 generated in 275 ms (214.5 tok/s), drafts accepted 26 of 36, 2 checkpoints
+12-19 16:02:25 basalt serve: decode expert cache hit rate: 88.0% (15771 hits / 17923 lookups)
+12-19 16:02:25 basalt grammar: 33 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.093 ms in grammar code (2.81 us/window)
+12-19 16:02:25 basalt batch: slot 0 takes 7400 tokens (copied in 0.0 ms)
+12-19 16:02:25 basalt serve: prompt 7400 tokens = 7390 reused + 10 read in 17 ms (597.3 tok/s), net read in 17 ms (598.1 tok/s), 25 generated in 114 ms (219.4 tok/s), drafts accepted 11 of 17, 3 checkpoints
+12-19 16:02:25 basalt serve: decode expert cache hit rate: 90.4% (8567 hits / 9475 lookups)
+12-19 16:02:25 basalt grammar: 15 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.25 us/window)
+12-19 16:02:25 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:26 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 124 ms (444.0 tok/s), net read in 123 ms (447.0 tok/s), 87 generated in 414 ms (210.0 tok/s), drafts accepted 41 of 62, 2 checkpoints
+12-19 16:02:26 basalt serve: decode expert cache hit rate: 87.8% (22840 hits / 26021 lookups)
+12-19 16:02:26 basalt grammar: 47 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.108 ms in grammar code (2.31 us/window)
+12-19 16:02:26 basalt batch: slot 0 takes 7425 tokens (copied in 0.0 ms)
+12-19 16:02:26 basalt serve: prompt 7425 tokens = 7415 reused + 10 read in 17 ms (578.8 tok/s), net read in 17 ms (579.5 tok/s), 27 generated in 109 ms (247.0 tok/s), drafts accepted 14 of 19, 3 checkpoints
+12-19 16:02:26 basalt serve: decode expert cache hit rate: 90.3% (8675 hits / 9608 lookups)
+12-19 16:02:26 basalt grammar: 14 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.31 us/window)
+12-19 16:02:26 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:26 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 121 ms (455.5 tok/s), net read in 120 ms (458.6 tok/s), 90 generated in 467 ms (192.8 tok/s), drafts accepted 40 of 72, 2 checkpoints
+12-19 16:02:26 basalt serve: decode expert cache hit rate: 87.1% (25159 hits / 28875 lookups)
+12-19 16:02:26 basalt grammar: 51 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.087 ms in grammar code (1.70 us/window)
+12-19 16:02:26 basalt batch: slot 0 takes 7428 tokens (copied in 0.0 ms)
+12-19 16:02:27 basalt serve: prompt 7428 tokens = 7418 reused + 10 read in 27 ms (366.4 tok/s), net read in 27 ms (366.7 tok/s), 56 generated in 271 ms (206.6 tok/s), drafts accepted 27 of 47, 3 checkpoints
+12-19 16:02:27 basalt serve: decode expert cache hit rate: 86.0% (16296 hits / 18955 lookups)
+12-19 16:02:27 basalt grammar: 29 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.29 us/window)
+12-19 16:02:27 basalt batch: slot 0 takes 7332 tokens (copied in 0.4 ms)
+12-19 16:02:27 basalt serve: prompt 7332 tokens = 7274 reused + 58 read in 135 ms (430.2 tok/s), net read in 134 ms (433.0 tok/s), 88 generated in 427 ms (205.9 tok/s), drafts accepted 37 of 66, 2 checkpoints
+12-19 16:02:27 basalt serve: decode expert cache hit rate: 88.7% (25254 hits / 28461 lookups)
+12-19 16:02:27 basalt grammar: 51 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.032 ms in grammar code (0.63 us/window)
+12-19 16:02:27 basalt batch: slot 0 takes 7429 tokens (copied in 0.0 ms)
+12-19 16:02:27 basalt serve: prompt 7429 tokens = 7419 reused + 10 read in 19 ms (513.4 tok/s), net read in 19 ms (513.9 tok/s), 35 generated in 146 ms (240.0 tok/s), drafts accepted 17 of 23, 3 checkpoints
+12-19 16:02:27 basalt serve: decode expert cache hit rate: 89.0% (10163 hits / 11420 lookups)
+12-19 16:02:27 basalt grammar: 18 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.23 us/window)
+12-19 16:02:28 basalt batch: slot 0 takes 7330 tokens (copied in 0.4 ms)
+12-19 16:02:28 basalt serve: prompt 7330 tokens = 7274 reused + 56 read in 129 ms (435.5 tok/s), net read in 128 ms (438.3 tok/s), 87 generated in 446 ms (195.3 tok/s), drafts accepted 36 of 72, 2 checkpoints
+12-19 16:02:28 basalt serve: decode expert cache hit rate: 89.0% (26242 hits / 29498 lookups)
+12-19 16:02:28 basalt grammar: 52 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.073 ms in grammar code (1.40 us/window)
+12-19 16:02:28 basalt batch: slot 0 takes 7424 tokens (copied in 0.0 ms)
+12-19 16:02:28 basalt serve: prompt 7424 tokens = 7416 reused + 8 read in 13 ms (626.0 tok/s), net read in 13 ms (627.2 tok/s), 29 generated in 144 ms (200.8 tok/s), drafts accepted 12 of 22, 3 checkpoints
+12-19 16:02:28 basalt serve: decode expert cache hit rate: 89.9% (9503 hits / 10567 lookups)
+12-19 16:02:28 basalt grammar: 18 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.27 us/window)
+12-19 16:02:28 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:29 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 131 ms (418.6 tok/s), net read in 131 ms (421.3 tok/s), 152 generated in 803 ms (189.2 tok/s), drafts accepted 61 of 117, 2 checkpoints
+12-19 16:02:29 basalt serve: decode expert cache hit rate: 88.2% (43397 hits / 49203 lookups)
+12-19 16:02:29 basalt grammar: 92 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.102 ms in grammar code (1.10 us/window)
+12-19 16:02:29 basalt batch: slot 0 takes 7525 tokens (copied in 0.0 ms)
+12-19 16:02:30 basalt serve: prompt 7525 tokens = 7480 reused + 45 read in 114 ms (396.2 tok/s), net read in 114 ms (396.2 tok/s), 92 generated in 473 ms (194.6 tok/s), drafts accepted 39 of 62, 3 checkpoints
+12-19 16:02:30 basalt serve: decode expert cache hit rate: 85.5% (25391 hits / 29708 lookups)
+12-19 16:02:30 basalt grammar: 53 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.013 ms in grammar code (0.25 us/window)
+12-19 16:02:30 basalt batch: slot 0 takes 7672 tokens (copied in 0.0 ms)
+12-19 16:02:30 basalt serve: prompt 7672 tokens = 7616 reused + 56 read in 135 ms (416.2 tok/s), net read in 135 ms (416.3 tok/s), 54 generated in 257 ms (209.7 tok/s), drafts accepted 25 of 37, 4 checkpoints
+12-19 16:02:30 basalt serve: decode expert cache hit rate: 88.2% (15316 hits / 17365 lookups)
+12-19 16:02:30 basalt grammar: 30 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.118 ms in grammar code (3.92 us/window)
+12-19 16:02:30 basalt batch: slot 0 takes 7735 tokens (copied in 0.0 ms)
+12-19 16:02:30 basalt serve: prompt 7735 tokens = 7725 reused + 10 read in 16 ms (640.9 tok/s), net read in 16 ms (641.9 tok/s), 31 generated in 158 ms (195.9 tok/s), drafts accepted 12 of 25, 5 checkpoints
+12-19 16:02:30 basalt serve: decode expert cache hit rate: 89.5% (10811 hits / 12077 lookups)
+12-19 16:02:30 basalt grammar: 19 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.31 us/window)
+12-19 16:02:31 basalt batch: slot 0 takes 7336 tokens (copied in 0.4 ms)
+12-19 16:02:31 basalt serve: prompt 7336 tokens = 7274 reused + 62 read in 166 ms (372.8 tok/s), net read in 165 ms (374.7 tok/s), 161 generated in 751 ms (214.3 tok/s), drafts accepted 76 of 115, 2 checkpoints
+12-19 16:02:31 basalt serve: decode expert cache hit rate: 87.6% (41598 hits / 47507 lookups)
+12-19 16:02:31 basalt grammar: 85 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.122 ms in grammar code (1.44 us/window)
+12-19 16:02:31 basalt batch: slot 0 takes 7503 tokens (copied in 0.0 ms)
+12-19 16:02:32 basalt serve: prompt 7503 tokens = 7496 reused + 7 read in 13 ms (528.5 tok/s), net read in 13 ms (529.5 tok/s), 62 generated in 288 ms (215.6 tok/s), drafts accepted 27 of 43, 3 checkpoints
+12-19 16:02:32 basalt serve: decode expert cache hit rate: 90.8% (17625 hits / 19421 lookups)
+12-19 16:02:32 basalt grammar: 36 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.13 us/window)
+12-19 16:02:32 basalt batch: slot 1 takes 2669 tokens (copied in 0.3 ms)
+12-19 16:02:33 basalt serve: prompt 2670 tokens = 0 reused + 2670 read in 749 ms (3566.5 tok/s), net read in 749 ms (3566.6 tok/s), 192 generated in 1022 ms (187.9 tok/s), drafts accepted 93 of 142, 2 checkpoints
+12-19 16:02:33 basalt serve: decode expert cache hit rate: 84.2% (45407 hits / 53944 lookups)
+12-19 16:02:33 basalt grammar: 99 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.018 ms in grammar code (0.18 us/window)
+12-19 16:02:34 basalt batch: slot 0 takes 7336 tokens (copied in 0.4 ms)
+12-19 16:02:34 basalt serve: prompt 7336 tokens = 7274 reused + 62 read in 167 ms (371.3 tok/s), net read in 166 ms (373.2 tok/s), 62 generated in 305 ms (203.6 tok/s), drafts accepted 29 of 42, 2 checkpoints
+12-19 16:02:34 basalt serve: decode expert cache hit rate: 85.1% (17341 hits / 20384 lookups)
+12-19 16:02:34 basalt grammar: 34 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.084 ms in grammar code (2.46 us/window)
+12-19 16:02:34 basalt batch: slot 0 takes 7413 tokens (copied in 0.0 ms)
+12-19 16:02:34 basalt serve: prompt 7413 tokens = 7397 reused + 16 read in 42 ms (384.8 tok/s), net read in 42 ms (385.0 tok/s), 43 generated in 200 ms (215.0 tok/s), drafts accepted 24 of 27, 3 checkpoints
+12-19 16:02:34 basalt serve: decode expert cache hit rate: 80.9% (11421 hits / 14122 lookups)
+12-19 16:02:34 basalt grammar: 20 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.47 us/window)
+12-19 16:02:34 basalt batch: slot 0 takes 7337 tokens (copied in 0.4 ms)
+12-19 16:02:35 basalt serve: prompt 7337 tokens = 7274 reused + 63 read in 155 ms (405.8 tok/s), net read in 154 ms (408.0 tok/s), 141 generated in 710 ms (198.7 tok/s), drafts accepted 65 of 104, 2 checkpoints
+12-19 16:02:35 basalt serve: decode expert cache hit rate: 86.4% (37748 hits / 43696 lookups)
+12-19 16:02:35 basalt grammar: 76 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.176 ms in grammar code (2.32 us/window)
+12-19 16:02:35 basalt batch: slot 0 takes 7491 tokens (copied in 0.0 ms)
+12-19 16:02:35 basalt serve: prompt 7491 tokens = 7477 reused + 14 read in 27 ms (517.7 tok/s), net read in 27 ms (518.2 tok/s), 40 generated in 187 ms (214.0 tok/s), drafts accepted 18 of 25, 3 checkpoints
+12-19 16:02:35 basalt serve: decode expert cache hit rate: 87.1% (12444 hits / 14283 lookups)
+12-19 16:02:35 basalt grammar: 23 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.33 us/window)
+12-19 16:02:35 basalt batch: slot 0 takes 7336 tokens (copied in 0.4 ms)
+12-19 16:02:37 basalt serve: prompt 7336 tokens = 7274 reused + 62 read in 155 ms (400.9 tok/s), net read in 154 ms (403.1 tok/s), 256 generated in 1286 ms (199.0 tok/s), drafts accepted 107 of 169, 2 checkpoints (cancelled)
+12-19 16:02:37 basalt serve: decode expert cache hit rate: 87.6% (67036 hits / 76551 lookups)
+12-19 16:02:37 basalt grammar: 149 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.06 us/window)
+12-19 16:02:37 basalt batch: slot 0 takes 7593 tokens (copied in 0.0 ms)
+12-19 16:02:37 basalt serve: prompt 7593 tokens = 7591 reused + 2 read in 5 ms (376.5 tok/s), net read in 5 ms (378.3 tok/s), 11 generated in 58 ms (190.3 tok/s), drafts accepted 6 of 7, 2 checkpoints
+12-19 16:02:37 basalt serve: decode expert cache hit rate: 80.9% (1928 hits / 2383 lookups)
+12-19 16:02:37 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.103 ms in grammar code (20.60 us/window)
+12-19 16:02:37 basalt batch: slot 0 takes 7621 tokens (copied in 0.0 ms)
+12-19 16:02:38 basalt serve: prompt 7621 tokens = 7603 reused + 18 read in 46 ms (394.9 tok/s), net read in 46 ms (395.1 tok/s), 256 generated in 1210 ms (211.6 tok/s), drafts accepted 103 of 182, 3 checkpoints (cancelled)
+12-19 16:02:38 basalt serve: decode expert cache hit rate: 90.9% (68919 hits / 75805 lookups)
+12-19 16:02:38 basalt grammar: 153 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.05 us/window)
+12-19 16:02:38 basalt batch: slot 0 takes 7878 tokens (copied in 0.0 ms)
+12-19 16:02:38 basalt serve: prompt 7878 tokens = 7876 reused + 2 read in 7 ms (285.1 tok/s), net read in 7 ms (286.0 tok/s), 28 generated in 182 ms (154.2 tok/s), drafts accepted 14 of 22, 3 checkpoints
+12-19 16:02:38 basalt serve: decode expert cache hit rate: 79.6% (6854 hits / 8613 lookups)
+12-19 16:02:38 basalt grammar: 15 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.240 ms in grammar code (15.98 us/window)
+12-19 16:02:38 basalt batch: slot 0 takes 7919 tokens (copied in 0.0 ms)
+12-19 16:02:39 basalt serve: prompt 7919 tokens = 7905 reused + 14 read in 35 ms (404.8 tok/s), net read in 35 ms (405.0 tok/s), 64 generated in 300 ms (213.1 tok/s), drafts accepted 33 of 44, 4 checkpoints
+12-19 16:02:39 basalt serve: decode expert cache hit rate: 85.0% (17450 hits / 20527 lookups)
+12-19 16:02:39 basalt grammar: 32 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.27 us/window)
+12-19 16:02:39 basalt batch: slot 0 takes 7345 tokens (copied in 0.4 ms)
+12-19 16:02:40 basalt serve: prompt 7345 tokens = 7274 reused + 71 read in 226 ms (313.9 tok/s), net read in 225 ms (315.1 tok/s), 152 generated in 750 ms (202.6 tok/s), drafts accepted 66 of 100, 2 checkpoints
+12-19 16:02:40 basalt serve: decode expert cache hit rate: 87.6% (38554 hits / 44009 lookups)
+12-19 16:02:40 basalt grammar: 86 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.126 ms in grammar code (1.46 us/window)
+12-19 16:02:40 basalt batch: slot 0 takes 7525 tokens (copied in 0.0 ms)
+12-19 16:02:41 basalt serve: prompt 7525 tokens = 7496 reused + 29 read in 75 ms (387.0 tok/s), net read in 75 ms (387.1 tok/s), 257 generated in 1192 ms (215.6 tok/s), drafts accepted 109 of 199, 3 checkpoints (cancelled)
+12-19 16:02:41 basalt serve: decode expert cache hit rate: 90.1% (71437 hits / 79268 lookups)
+12-19 16:02:41 basalt grammar: 148 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.05 us/window)
+12-19 16:02:41 basalt batch: slot 0 takes 7783 tokens (copied in 0.0 ms)
+12-19 16:02:41 basalt serve: prompt 7783 tokens = 7781 reused + 2 read in 5 ms (439.4 tok/s), net read in 5 ms (441.5 tok/s), 12 generated in 40 ms (301.6 tok/s), drafts accepted 7 of 7, 3 checkpoints
+12-19 16:02:41 basalt serve: decode expert cache hit rate: 91.9% (2130 hits / 2317 lookups)
+12-19 16:02:41 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.93 us/window)
+12-19 16:02:41 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:02:42 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 182 ms (301.7 tok/s), net read in 181 ms (303.1 tok/s), 178 generated in 835 ms (213.0 tok/s), drafts accepted 88 of 136, 2 checkpoints
+12-19 16:02:42 basalt serve: decode expert cache hit rate: 87.9% (45694 hits / 51986 lookups)
+12-19 16:02:42 basalt grammar: 91 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.155 ms in grammar code (1.70 us/window)
+12-19 16:02:42 basalt batch: slot 0 takes 7526 tokens (copied in 0.0 ms)
+12-19 16:02:42 basalt serve: prompt 7526 tokens = 7506 reused + 20 read in 42 ms (481.1 tok/s), net read in 42 ms (481.4 tok/s), 87 generated in 395 ms (220.1 tok/s), drafts accepted 43 of 72, 3 checkpoints
+12-19 16:02:42 basalt serve: decode expert cache hit rate: 89.5% (23074 hits / 25793 lookups)
+12-19 16:02:42 basalt grammar: 45 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.19 us/window)
+12-19 16:02:43 basalt batch: slot 0 takes 7337 tokens (copied in 0.4 ms)
+12-19 16:02:44 basalt serve: prompt 7337 tokens = 7274 reused + 63 read in 203 ms (310.0 tok/s), net read in 202 ms (311.2 tok/s), 258 generated in 1165 ms (221.5 tok/s), drafts accepted 124 of 192, 2 checkpoints (cancelled)
+12-19 16:02:44 basalt serve: decode expert cache hit rate: 88.4% (66962 hits / 75784 lookups)
+12-19 16:02:44 basalt grammar: 134 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.06 us/window)
+12-19 16:02:44 basalt batch: slot 0 takes 7596 tokens (copied in 0.0 ms)
+12-19 16:02:44 basalt serve: prompt 7596 tokens = 7594 reused + 2 read in 5 ms (423.6 tok/s), net read in 5 ms (425.5 tok/s), 23 generated in 119 ms (193.6 tok/s), drafts accepted 11 of 16, 2 checkpoints
+12-19 16:02:44 basalt serve: decode expert cache hit rate: 86.2% (5561 hits / 6448 lookups)
+12-19 16:02:44 basalt grammar: 12 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.093 ms in grammar code (7.72 us/window)
+12-19 16:02:44 basalt batch: slot 0 takes 7636 tokens (copied in 0.0 ms)
+12-19 16:02:45 basalt serve: prompt 7636 tokens = 7618 reused + 18 read in 41 ms (443.5 tok/s), net read in 41 ms (443.8 tok/s), 281 generated in 1340 ms (209.7 tok/s), drafts accepted 120 of 234, 3 checkpoints
+12-19 16:02:45 basalt serve: decode expert cache hit rate: 90.9% (78539 hits / 86408 lookups)
+12-19 16:02:45 basalt grammar: 162 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.142 ms in grammar code (0.88 us/window)
+12-19 16:02:45 basalt batch: slot 0 takes 7930 tokens (copied in 0.0 ms)
+12-19 16:02:46 basalt serve: prompt 7930 tokens = 7916 reused + 14 read in 35 ms (395.5 tok/s), net read in 35 ms (395.8 tok/s), 74 generated in 375 ms (197.2 tok/s), drafts accepted 34 of 61, 4 checkpoints
+12-19 16:02:46 basalt serve: decode expert cache hit rate: 85.8% (21884 hits / 25516 lookups)
+12-19 16:02:46 basalt grammar: 40 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.21 us/window)
+12-19 16:02:46 basalt batch: slot 0 takes 7346 tokens (copied in 0.4 ms)
+12-19 16:02:47 basalt serve: prompt 7346 tokens = 7274 reused + 72 read in 237 ms (303.9 tok/s), net read in 236 ms (305.0 tok/s), 279 generated in 1296 ms (215.3 tok/s), drafts accepted 135 of 205, 2 checkpoints
+12-19 16:02:47 basalt serve: decode expert cache hit rate: 88.2% (71049 hits / 80523 lookups)
+12-19 16:02:47 basalt grammar: 144 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.205 ms in grammar code (1.43 us/window)
+12-19 16:02:47 basalt batch: slot 0 takes 7638 tokens (copied in 0.0 ms)
+12-19 16:02:48 basalt serve: prompt 7638 tokens = 7624 reused + 14 read in 27 ms (522.7 tok/s), net read in 27 ms (523.2 tok/s), 68 generated in 331 ms (205.6 tok/s), drafts accepted 29 of 46, 3 checkpoints
+12-19 16:02:48 basalt serve: decode expert cache hit rate: 87.6% (19661 hits / 22433 lookups)
+12-19 16:02:48 basalt grammar: 39 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.22 us/window)
+12-19 16:02:48 basalt batch: slot 0 takes 7338 tokens (copied in 0.4 ms)
+12-19 16:02:49 basalt serve: prompt 7338 tokens = 7274 reused + 64 read in 191 ms (335.8 tok/s), net read in 190 ms (337.4 tok/s), 257 generated in 1146 ms (224.3 tok/s), drafts accepted 120 of 181, 2 checkpoints (cancelled)
+12-19 16:02:49 basalt serve: decode expert cache hit rate: 89.3% (67162 hits / 75172 lookups)
+12-19 16:02:49 basalt grammar: 137 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.07 us/window)
+12-19 16:02:49 basalt batch: slot 0 takes 7596 tokens (copied in 0.0 ms)
+12-19 16:02:49 basalt serve: prompt 7596 tokens = 7594 reused + 2 read in 5 ms (380.7 tok/s), net read in 5 ms (382.2 tok/s), 49 generated in 283 ms (172.9 tok/s), drafts accepted 21 of 37, 2 checkpoints
+12-19 16:02:49 basalt serve: decode expert cache hit rate: 85.1% (12649 hits / 14855 lookups)
+12-19 16:02:49 basalt grammar: 29 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.254 ms in grammar code (8.77 us/window)
+12-19 16:02:49 basalt batch: slot 0 takes 7658 tokens (copied in 0.0 ms)
+12-19 16:02:50 basalt serve: prompt 7658 tokens = 7644 reused + 14 read in 28 ms (495.3 tok/s), net read in 28 ms (495.7 tok/s), 103 generated in 486 ms (211.7 tok/s), drafts accepted 47 of 82, 3 checkpoints
+12-19 16:02:50 basalt serve: decode expert cache hit rate: 88.4% (29399 hits / 33252 lookups)
+12-19 16:02:50 basalt grammar: 56 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.011 ms in grammar code (0.20 us/window)
+12-19 16:02:50 basalt batch: slot 0 takes 7336 tokens (copied in 0.4 ms)
+12-19 16:02:51 basalt serve: prompt 7336 tokens = 7274 reused + 62 read in 196 ms (316.7 tok/s), net read in 195 ms (318.2 tok/s), 121 generated in 569 ms (212.6 tok/s), drafts accepted 59 of 86, 2 checkpoints
+12-19 16:02:51 basalt serve: decode expert cache hit rate: 87.3% (32024 hits / 36674 lookups)
+12-19 16:02:51 basalt grammar: 63 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.259 ms in grammar code (4.11 us/window)
+12-19 16:02:51 basalt batch: slot 0 takes 7466 tokens (copied in 0.0 ms)
+12-19 16:02:51 basalt serve: prompt 7466 tokens = 7456 reused + 10 read in 21 ms (466.9 tok/s), net read in 21 ms (467.6 tok/s), 42 generated in 166 ms (253.1 tok/s), drafts accepted 23 of 27, 3 checkpoints
+12-19 16:02:51 basalt serve: decode expert cache hit rate: 88.4% (10933 hits / 12361 lookups)
+12-19 16:02:51 basalt grammar: 19 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.010 ms in grammar code (0.50 us/window)
+12-19 16:02:51 basalt batch: slot 0 takes 7333 tokens (copied in 0.4 ms)
+12-19 16:02:52 basalt serve: prompt 7333 tokens = 7274 reused + 59 read in 196 ms (301.2 tok/s), net read in 195 ms (302.6 tok/s), 129 generated in 685 ms (188.4 tok/s), drafts accepted 60 of 94, 2 checkpoints
+12-19 16:02:52 basalt serve: decode expert cache hit rate: 86.0% (33592 hits / 39060 lookups)
+12-19 16:02:52 basalt grammar: 70 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.133 ms in grammar code (1.90 us/window)
+12-19 16:02:52 basalt batch: slot 0 takes 7468 tokens (copied in 0.0 ms)
+12-19 16:02:52 basalt serve: prompt 7468 tokens = 7461 reused + 7 read in 14 ms (502.8 tok/s), net read in 14 ms (503.9 tok/s), 34 generated in 148 ms (229.0 tok/s), drafts accepted 16 of 20, 3 checkpoints
+12-19 16:02:52 basalt serve: decode expert cache hit rate: 89.3% (9078 hits / 10169 lookups)
+12-19 16:02:52 basalt grammar: 18 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.36 us/window)
+12-19 16:02:52 basalt batch: slot 0 takes 7331 tokens (copied in 0.4 ms)
+12-19 16:02:53 basalt serve: prompt 7331 tokens = 7274 reused + 57 read in 175 ms (326.4 tok/s), net read in 174 ms (328.0 tok/s), 151 generated in 765 ms (197.5 tok/s), drafts accepted 66 of 110, 2 checkpoints
+12-19 16:02:53 basalt serve: decode expert cache hit rate: 88.6% (41540 hits / 46873 lookups)
+12-19 16:02:53 basalt grammar: 86 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.124 ms in grammar code (1.44 us/window)
+12-19 16:02:53 basalt batch: slot 0 takes 7490 tokens (copied in 0.0 ms)
+12-19 16:02:53 basalt serve: prompt 7490 tokens = 7481 reused + 9 read in 15 ms (588.8 tok/s), net read in 15 ms (589.8 tok/s), 62 generated in 359 ms (172.5 tok/s), drafts accepted 28 of 51, 3 checkpoints
+12-19 16:02:53 basalt serve: decode expert cache hit rate: 89.7% (18385 hits / 20499 lookups)
+12-19 16:02:53 basalt grammar: 35 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.20 us/window)
+12-19 16:02:53 basalt batch: slot 0 takes 7330 tokens (copied in 0.3 ms)
+12-19 16:02:54 basalt serve: prompt 7330 tokens = 7274 reused + 56 read in 180 ms (311.2 tok/s), net read in 179 ms (312.8 tok/s), 169 generated in 835 ms (202.4 tok/s), drafts accepted 75 of 148, 2 checkpoints
+12-19 16:02:54 basalt serve: decode expert cache hit rate: 90.0% (49954 hits / 55506 lookups)
+12-19 16:02:54 basalt grammar: 94 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.105 ms in grammar code (1.12 us/window)
+12-19 16:02:54 basalt batch: slot 0 takes 7542 tokens (copied in 0.0 ms)
+12-19 16:02:55 basalt serve: prompt 7542 tokens = 7498 reused + 44 read in 129 ms (340.4 tok/s), net read in 129 ms (340.5 tok/s), 87 generated in 436 ms (199.7 tok/s), drafts accepted 38 of 64, 3 checkpoints
+12-19 16:02:55 basalt serve: decode expert cache hit rate: 86.3% (24493 hits / 28386 lookups)
+12-19 16:02:55 basalt grammar: 50 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.010 ms in grammar code (0.20 us/window)
+12-19 16:02:55 basalt batch: slot 0 takes 7690 tokens (copied in 0.0 ms)
+12-19 16:02:55 basalt serve: prompt 7690 tokens = 7628 reused + 62 read in 157 ms (393.8 tok/s), net read in 157 ms (393.8 tok/s), 49 generated in 236 ms (207.6 tok/s), drafts accepted 24 of 30, 4 checkpoints
+12-19 16:02:55 basalt serve: decode expert cache hit rate: 85.6% (13340 hits / 15583 lookups)
+12-19 16:02:55 basalt grammar: 26 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.129 ms in grammar code (4.97 us/window)
+12-19 16:02:55 basalt batch: slot 0 takes 7748 tokens (copied in 0.0 ms)
+12-19 16:02:55 basalt serve: prompt 7748 tokens = 7738 reused + 10 read in 17 ms (598.4 tok/s), net read in 17 ms (599.4 tok/s), 43 generated in 182 ms (235.8 tok/s), drafts accepted 22 of 25, 5 checkpoints
+12-19 16:02:55 basalt serve: decode expert cache hit rate: 88.1% (10950 hits / 12425 lookups)
+12-19 16:02:55 basalt grammar: 21 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.32 us/window)
+12-19 16:02:56 basalt batch: slot 0 takes 7334 tokens (copied in 0.4 ms)
+12-19 16:02:56 basalt serve: prompt 7334 tokens = 7274 reused + 60 read in 174 ms (344.9 tok/s), net read in 173 ms (346.6 tok/s), 132 generated in 644 ms (205.1 tok/s), drafts accepted 60 of 91, 2 checkpoints
+12-19 16:02:56 basalt serve: decode expert cache hit rate: 87.1% (34749 hits / 39905 lookups)
+12-19 16:02:56 basalt grammar: 73 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.116 ms in grammar code (1.58 us/window)
+12-19 16:02:56 basalt batch: slot 0 takes 7472 tokens (copied in 0.0 ms)
+12-19 16:02:57 basalt serve: prompt 7472 tokens = 7465 reused + 7 read in 12 ms (572.3 tok/s), net read in 12 ms (573.4 tok/s), 74 generated in 356 ms (208.1 tok/s), drafts accepted 27 of 49, 3 checkpoints
+12-19 16:02:57 basalt serve: decode expert cache hit rate: 91.3% (21598 hits / 23658 lookups)
+12-19 16:02:57 basalt grammar: 47 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.14 us/window)
+12-19 16:02:57 basalt batch: slot 1 takes 2669 tokens (copied in 0.1 ms)
+12-19 16:02:58 basalt serve: prompt 2670 tokens = 2611 reused + 59 read in 167 ms (353.8 tok/s), net read in 166 ms (355.2 tok/s), 258 generated in 1251 ms (206.3 tok/s), drafts accepted 138 of 187, 2 checkpoints (cancelled)
+12-19 16:02:58 basalt serve: decode expert cache hit rate: 84.7% (59517 hits / 70241 lookups)
+12-19 16:02:58 basalt grammar: 120 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.013 ms in grammar code (0.11 us/window)
+12-19 16:02:58 basalt batch: slot 1 takes 2928 tokens (copied in 0.0 ms)
+12-19 16:02:58 basalt serve: prompt 2929 tokens = 2927 reused + 2 read in 5 ms (382.1 tok/s), net read in 5 ms (383.3 tok/s), 37 generated in 172 ms (215.2 tok/s), drafts accepted 18 of 27, 2 checkpoints
+12-19 16:02:58 basalt serve: decode expert cache hit rate: 88.7% (8422 hits / 9490 lookups)
+12-19 16:02:58 basalt grammar: 20 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.59 us/window)
+12-19 16:02:58 basalt batch: slot 0 takes 7332 tokens (copied in 0.4 ms)
+12-19 16:02:59 basalt serve: prompt 7332 tokens = 7274 reused + 58 read in 172 ms (336.3 tok/s), net read in 172 ms (338.0 tok/s), 89 generated in 506 ms (175.7 tok/s), drafts accepted 42 of 69, 2 checkpoints
+12-19 16:02:59 basalt serve: decode expert cache hit rate: 82.6% (23302 hits / 28200 lookups)
+12-19 16:02:59 basalt grammar: 48 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.082 ms in grammar code (1.70 us/window)
+12-19 16:02:59 basalt batch: slot 0 takes 7430 tokens (copied in 0.0 ms)
+12-19 16:02:59 basalt serve: prompt 7430 tokens = 7420 reused + 10 read in 33 ms (299.7 tok/s), net read in 33 ms (299.9 tok/s), 31 generated in 175 ms (176.9 tok/s), drafts accepted 13 of 22, 3 checkpoints
+12-19 16:02:59 basalt serve: decode expert cache hit rate: 80.6% (9170 hits / 11382 lookups)
+12-19 16:02:59 basalt grammar: 18 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.40 us/window)
+12-19 16:02:59 basalt batch: slot 0 takes 7332 tokens (copied in 0.4 ms)
+12-19 16:03:00 basalt serve: prompt 7332 tokens = 7274 reused + 58 read in 171 ms (338.6 tok/s), net read in 170 ms (340.3 tok/s), 100 generated in 545 ms (183.5 tok/s), drafts accepted 44 of 61, 2 checkpoints
+12-19 16:03:00 basalt serve: decode expert cache hit rate: 83.6% (24599 hits / 29429 lookups)
+12-19 16:03:00 basalt grammar: 56 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.092 ms in grammar code (1.64 us/window)
+12-19 16:03:00 basalt batch: slot 0 takes 7443 tokens (copied in 0.0 ms)
+12-19 16:03:00 basalt serve: prompt 7443 tokens = 7431 reused + 12 read in 31 ms (384.9 tok/s), net read in 31 ms (385.2 tok/s), 55 generated in 280 ms (196.7 tok/s), drafts accepted 21 of 33, 3 checkpoints
+12-19 16:03:00 basalt serve: decode expert cache hit rate: 86.7% (16126 hits / 18607 lookups)
+12-19 16:03:00 basalt grammar: 35 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.20 us/window)
+12-19 16:03:00 basalt batch: slot 0 takes 7332 tokens (copied in 0.4 ms)
+12-19 16:03:01 basalt serve: prompt 7332 tokens = 7274 reused + 58 read in 152 ms (381.8 tok/s), net read in 151 ms (383.9 tok/s), 56 generated in 316 ms (177.5 tok/s), drafts accepted 23 of 35, 2 checkpoints
+12-19 16:03:01 basalt serve: decode expert cache hit rate: 82.4% (14902 hits / 18086 lookups)
+12-19 16:03:01 basalt grammar: 34 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.010 ms in grammar code (0.29 us/window)
+12-19 16:03:01 basalt batch: slot 0 takes 7349 tokens (copied in 0.4 ms)
+12-19 16:03:02 basalt serve: prompt 7349 tokens = 7274 reused + 75 read in 185 ms (406.4 tok/s), net read in 184 ms (408.2 tok/s), 190 generated in 991 ms (191.7 tok/s), drafts accepted 95 of 154, 2 checkpoints
+12-19 16:03:02 basalt serve: decode expert cache hit rate: 84.4% (48613 hits / 57612 lookups)
+12-19 16:03:02 basalt grammar: 96 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.175 ms in grammar code (1.82 us/window)
+12-19 16:03:02 basalt batch: slot 0 takes 7575 tokens (copied in 0.0 ms)
+12-19 16:03:03 basalt serve: prompt 7575 tokens = 7538 reused + 37 read in 80 ms (461.8 tok/s), net read in 80 ms (462.0 tok/s), 266 generated in 1076 ms (247.2 tok/s), drafts accepted 158 of 211, 3 checkpoints
+12-19 16:03:03 basalt serve: decode expert cache hit rate: 87.5% (59681 hits / 68238 lookups)
+12-19 16:03:03 basalt grammar: 109 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.023 ms in grammar code (0.21 us/window)
+12-19 16:03:03 basalt batch: slot 0 takes 7341 tokens (copied in 0.4 ms)
+12-19 16:03:04 basalt serve: prompt 7341 tokens = 7274 reused + 67 read in 183 ms (365.9 tok/s), net read in 182 ms (367.7 tok/s), 174 generated in 884 ms (196.9 tok/s), drafts accepted 87 of 135, 2 checkpoints
+12-19 16:03:04 basalt serve: decode expert cache hit rate: 85.3% (42152 hits / 49392 lookups)
+12-19 16:03:04 basalt grammar: 87 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.230 ms in grammar code (2.65 us/window)
+12-19 16:03:04 basalt batch: slot 0 takes 7533 tokens (copied in 0.0 ms)
+12-19 16:03:04 basalt serve: prompt 7533 tokens = 7514 reused + 19 read in 39 ms (488.9 tok/s), net read in 39 ms (489.2 tok/s), 48 generated in 202 ms (237.4 tok/s), drafts accepted 25 of 36, 3 checkpoints
+12-19 16:03:04 basalt serve: decode expert cache hit rate: 90.3% (12187 hits / 13490 lookups)
+12-19 16:03:04 basalt grammar: 24 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.31 us/window)
+12-19 16:03:05 basalt batch: slot 0 takes 7342 tokens (copied in 0.4 ms)
+12-19 16:03:05 basalt serve: prompt 7342 tokens = 7274 reused + 68 read in 181 ms (376.3 tok/s), net read in 180 ms (378.1 tok/s), 181 generated in 828 ms (218.6 tok/s), drafts accepted 95 of 134, 2 checkpoints
+12-19 16:03:05 basalt serve: decode expert cache hit rate: 86.8% (43040 hits / 49597 lookups)
+12-19 16:03:05 basalt grammar: 87 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.251 ms in grammar code (2.89 us/window)
+12-19 16:03:05 basalt batch: slot 0 takes 7545 tokens (copied in 0.0 ms)
+12-19 16:03:06 basalt serve: prompt 7545 tokens = 7522 reused + 23 read in 45 ms (512.1 tok/s), net read in 45 ms (512.5 tok/s), 61 generated in 290 ms (210.7 tok/s), drafts accepted 30 of 53, 3 checkpoints
+12-19 16:03:06 basalt serve: decode expert cache hit rate: 88.9% (17351 hits / 19523 lookups)
+12-19 16:03:06 basalt grammar: 32 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.28 us/window)
+12-19 16:03:06 basalt batch: slot 0 takes 7329 tokens (copied in 0.4 ms)
+12-19 16:03:06 basalt serve: prompt 7329 tokens = 7274 reused + 55 read in 143 ms (385.3 tok/s), net read in 142 ms (387.6 tok/s), 118 generated in 607 ms (194.3 tok/s), drafts accepted 53 of 84, 2 checkpoints
+12-19 16:03:06 basalt serve: decode expert cache hit rate: 86.1% (30225 hits / 35094 lookups)
+12-19 16:03:06 basalt grammar: 66 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.117 ms in grammar code (1.77 us/window)
+12-19 16:03:07 basalt batch: slot 0 takes 7460 tokens (copied in 0.0 ms)
+12-19 16:03:07 basalt serve: prompt 7460 tokens = 7446 reused + 14 read in 28 ms (502.4 tok/s), net read in 28 ms (502.8 tok/s), 59 generated in 278 ms (211.9 tok/s), drafts accepted 26 of 43, 3 checkpoints
+12-19 16:03:07 basalt serve: decode expert cache hit rate: 88.4% (17784 hits / 20117 lookups)
+12-19 16:03:07 basalt grammar: 34 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.18 us/window)
+12-19 16:03:07 basalt batch: slot 0 takes 7331 tokens (copied in 0.4 ms)
+12-19 16:03:07 basalt serve: prompt 7331 tokens = 7274 reused + 57 read in 150 ms (378.8 tok/s), net read in 150 ms (380.9 tok/s), 67 generated in 324 ms (206.8 tok/s), drafts accepted 29 of 42, 2 checkpoints
+12-19 16:03:07 basalt serve: decode expert cache hit rate: 88.1% (18046 hits / 20474 lookups)
+12-19 16:03:07 basalt grammar: 39 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.073 ms in grammar code (1.87 us/window)
+12-19 16:03:07 basalt batch: slot 0 takes 7418 tokens (copied in 0.0 ms)
+12-19 16:03:08 basalt serve: prompt 7418 tokens = 7397 reused + 21 read in 49 ms (425.5 tok/s), net read in 49 ms (425.7 tok/s), 98 generated in 489 ms (200.5 tok/s), drafts accepted 43 of 75, 3 checkpoints
+12-19 16:03:08 basalt serve: decode expert cache hit rate: 88.6% (26891 hits / 30364 lookups)
+12-19 16:03:08 basalt grammar: 56 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.013 ms in grammar code (0.23 us/window)
+12-19 16:03:08 basalt batch: slot 0 takes 7330 tokens (copied in 0.4 ms)
+12-19 16:03:09 basalt serve: prompt 7330 tokens = 7274 reused + 56 read in 148 ms (379.5 tok/s), net read in 147 ms (381.7 tok/s), 186 generated in 910 ms (204.3 tok/s), drafts accepted 83 of 128, 2 checkpoints
+12-19 16:03:09 basalt serve: decode expert cache hit rate: 87.7% (47321 hits / 53956 lookups)
+12-19 16:03:09 basalt grammar: 104 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.127 ms in grammar code (1.22 us/window)
+12-19 16:03:09 basalt batch: slot 0 takes 7523 tokens (copied in 0.0 ms)
+12-19 16:03:09 basalt serve: prompt 7523 tokens = 7515 reused + 8 read in 17 ms (473.2 tok/s), net read in 17 ms (473.8 tok/s), 51 generated in 233 ms (218.7 tok/s), drafts accepted 19 of 30, 3 checkpoints
+12-19 16:03:09 basalt serve: decode expert cache hit rate: 90.8% (14466 hits / 15924 lookups)
+12-19 16:03:09 basalt grammar: 32 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.15 us/window)
+12-19 16:03:09 basalt batch: slot 0 takes 7637 tokens (copied in 0.0 ms)
+12-19 16:03:10 basalt serve: prompt 7637 tokens = 7573 reused + 64 read in 150 ms (427.9 tok/s), net read in 150 ms (428.0 tok/s), 157 generated in 811 ms (193.6 tok/s), drafts accepted 73 of 127, 4 checkpoints
+12-19 16:03:10 basalt serve: decode expert cache hit rate: 86.2% (42835 hits / 49676 lookups)
+12-19 16:03:10 basalt grammar: 85 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.112 ms in grammar code (1.31 us/window)
+12-19 16:03:10 basalt batch: slot 0 takes 7821 tokens (copied in 0.0 ms)
+12-19 16:03:11 basalt serve: prompt 7821 tokens = 7793 reused + 28 read in 65 ms (432.0 tok/s), net read in 65 ms (432.2 tok/s), 86 generated in 347 ms (248.0 tok/s), drafts accepted 49 of 59, 5 checkpoints
+12-19 16:03:11 basalt serve: decode expert cache hit rate: 85.7% (19858 hits / 23175 lookups)
+12-19 16:03:11 basalt grammar: 37 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.013 ms in grammar code (0.34 us/window)
+12-19 16:03:11 basalt batch: slot 0 takes 7330 tokens (copied in 0.4 ms)
+12-19 16:03:11 basalt serve: prompt 7330 tokens = 7274 reused + 56 read in 166 ms (336.8 tok/s), net read in 165 ms (338.6 tok/s), 95 generated in 430 ms (220.8 tok/s), drafts accepted 43 of 61, 2 checkpoints
+12-19 16:03:11 basalt serve: decode expert cache hit rate: 89.5% (24411 hits / 27280 lookups)
+12-19 16:03:11 basalt grammar: 53 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.084 ms in grammar code (1.58 us/window)
+12-19 16:03:11 basalt batch: slot 0 takes 7432 tokens (copied in 0.0 ms)
+12-19 16:03:11 basalt serve: prompt 7432 tokens = 7424 reused + 8 read in 15 ms (547.8 tok/s), net read in 15 ms (548.6 tok/s), 39 generated in 158 ms (246.7 tok/s), drafts accepted 19 of 27, 3 checkpoints
+12-19 16:03:11 basalt serve: decode expert cache hit rate: 90.5% (11038 hits / 12203 lookups)
+12-19 16:03:11 basalt grammar: 20 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.19 us/window)
+12-19 16:03:12 basalt batch: slot 0 takes 7527 tokens (copied in 0.0 ms)
+12-19 16:03:12 basalt serve: prompt 7527 tokens = 7470 reused + 57 read in 135 ms (421.6 tok/s), net read in 135 ms (421.7 tok/s), 112 generated in 499 ms (224.5 tok/s), drafts accepted 56 of 86, 4 checkpoints
+12-19 16:03:12 basalt serve: decode expert cache hit rate: 88.8% (29514 hits / 33228 lookups)
+12-19 16:03:12 basalt grammar: 56 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.050 ms in grammar code (0.90 us/window)
+12-19 16:03:12 basalt batch: slot 0 takes 7670 tokens (copied in 0.0 ms)
+12-19 16:03:13 basalt serve: prompt 7670 tokens = 7638 reused + 32 read in 59 ms (542.6 tok/s), net read in 59 ms (542.9 tok/s), 141 generated in 659 ms (214.1 tok/s), drafts accepted 79 of 100, 5 checkpoints
+12-19 16:03:13 basalt serve: decode expert cache hit rate: 83.9% (32909 hits / 39220 lookups)
+12-19 16:03:13 basalt grammar: 63 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.016 ms in grammar code (0.25 us/window)
+12-19 16:03:13 basalt batch: slot 0 takes 7340 tokens (copied in 0.4 ms)
+12-19 16:03:14 basalt serve: prompt 7340 tokens = 7274 reused + 66 read in 211 ms (313.2 tok/s), net read in 210 ms (314.5 tok/s), 257 generated in 1470 ms (174.8 tok/s), drafts accepted 107 of 187, 2 checkpoints (cancelled)
+12-19 16:03:14 basalt serve: decode expert cache hit rate: 84.4% (63483 hits / 75210 lookups)
+12-19 16:03:14 basalt grammar: 150 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.017 ms in grammar code (0.12 us/window)
+12-19 16:03:14 basalt batch: slot 0 takes 7598 tokens (copied in 0.0 ms)
+12-19 16:03:15 basalt serve: prompt 7598 tokens = 7596 reused + 2 read in 5 ms (386.4 tok/s), net read in 5 ms (387.9 tok/s), 59 generated in 323 ms (182.9 tok/s), drafts accepted 29 of 39, 2 checkpoints
+12-19 16:03:15 basalt serve: decode expert cache hit rate: 83.0% (13168 hits / 15874 lookups)
+12-19 16:03:15 basalt grammar: 31 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.152 ms in grammar code (4.91 us/window)
+12-19 16:03:15 basalt batch: slot 0 takes 7679 tokens (copied in 0.0 ms)
+12-19 16:03:15 basalt serve: prompt 7679 tokens = 7656 reused + 23 read in 43 ms (529.8 tok/s), net read in 43 ms (530.1 tok/s), 62 generated in 269 ms (230.5 tok/s), drafts accepted 33 of 42, 3 checkpoints
+12-19 16:03:15 basalt serve: decode expert cache hit rate: 87.9% (14780 hits / 16809 lookups)
+12-19 16:03:15 basalt grammar: 30 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (0.31 us/window)
+12-19 16:03:15 basalt batch: slot 0 takes 7339 tokens (copied in 0.4 ms)
+12-19 16:03:17 basalt serve: prompt 7339 tokens = 7274 reused + 65 read in 223 ms (290.9 tok/s), net read in 223 ms (292.0 tok/s), 257 generated in 1286 ms (199.8 tok/s), drafts accepted 115 of 175, 2 checkpoints (cancelled)
+12-19 16:03:17 basalt serve: decode expert cache hit rate: 85.8% (64100 hits / 74689 lookups)
+12-19 16:03:17 basalt grammar: 142 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.09 us/window)
+12-19 16:03:17 basalt batch: slot 0 takes 7597 tokens (copied in 0.0 ms)
+12-19 16:03:17 basalt serve: prompt 7597 tokens = 7595 reused + 2 read in 6 ms (354.5 tok/s), net read in 6 ms (355.7 tok/s), 78 generated in 422 ms (185.0 tok/s), drafts accepted 35 of 59, 2 checkpoints
+12-19 16:03:17 basalt serve: decode expert cache hit rate: 86.1% (19978 hits / 23207 lookups)
+12-19 16:03:17 basalt grammar: 44 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.160 ms in grammar code (3.64 us/window)
+12-19 16:03:17 basalt batch: slot 0 takes 7697 tokens (copied in 0.0 ms)
+12-19 16:03:18 basalt serve: prompt 7697 tokens = 7674 reused + 23 read in 44 ms (524.9 tok/s), net read in 44 ms (525.2 tok/s), 83 generated in 412 ms (201.6 tok/s), drafts accepted 39 of 75, 3 checkpoints
+12-19 16:03:18 basalt serve: decode expert cache hit rate: 87.8% (22641 hits / 25798 lookups)
+12-19 16:03:18 basalt grammar: 44 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.27 us/window)
+12-19 16:03:18 basalt batch: slot 0 takes 7345 tokens (copied in 0.4 ms)
+12-19 16:03:19 basalt serve: prompt 7345 tokens = 7274 reused + 71 read in 214 ms (332.5 tok/s), net read in 213 ms (333.8 tok/s), 256 generated in 1208 ms (212.0 tok/s), drafts accepted 119 of 189, 2 checkpoints (cancelled)
+12-19 16:03:19 basalt serve: decode expert cache hit rate: 88.6% (64971 hits / 73372 lookups)
+12-19 16:03:19 basalt grammar: 137 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.06 us/window)
+12-19 16:03:19 basalt batch: slot 0 takes 7602 tokens (copied in 0.0 ms)
+12-19 16:03:19 basalt serve: prompt 7602 tokens = 7600 reused + 2 read in 6 ms (331.8 tok/s), net read in 6 ms (332.9 tok/s), 65 generated in 315 ms (206.7 tok/s), drafts accepted 34 of 45, 2 checkpoints
+12-19 16:03:19 basalt serve: decode expert cache hit rate: 86.0% (14608 hits / 16995 lookups)
+12-19 16:03:19 basalt grammar: 32 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.151 ms in grammar code (4.73 us/window)
+12-19 16:03:19 basalt batch: slot 0 takes 7689 tokens (copied in 0.0 ms)
+12-19 16:03:20 basalt serve: prompt 7689 tokens = 7666 reused + 23 read in 45 ms (510.5 tok/s), net read in 45 ms (510.7 tok/s), 53 generated in 222 ms (238.3 tok/s), drafts accepted 29 of 39, 3 checkpoints
+12-19 16:03:20 basalt serve: decode expert cache hit rate: 89.2% (13182 hits / 14776 lookups)
+12-19 16:03:20 basalt grammar: 25 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.008 ms in grammar code (0.33 us/window)
+12-19 16:03:20 basalt batch: slot 2 takes 7336 tokens (copied in 1.2 ms)
+12-19 16:03:22 basalt serve: prompt 7337 tokens = 0 reused + 7337 read in 810 ms (9061.9 tok/s), net read in 810 ms (9062.1 tok/s), 257 generated in 1201 ms (213.9 tok/s), drafts accepted 128 of 192, 2 checkpoints (cancelled)
+12-19 16:03:22 basalt serve: decode expert cache hit rate: 88.6% (63104 hits / 71231 lookups)
+12-19 16:03:22 basalt grammar: 129 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.018 ms in grammar code (0.14 us/window)
+12-19 16:03:22 basalt batch: slot 2 takes 7594 tokens (copied in 0.0 ms)
+12-19 16:03:22 basalt serve: prompt 7595 tokens = 7593 reused + 2 read in 6 ms (331.8 tok/s), net read in 6 ms (332.9 tok/s), 42 generated in 231 ms (181.5 tok/s), drafts accepted 21 of 29, 2 checkpoints
+12-19 16:03:22 basalt serve: decode expert cache hit rate: 84.5% (9264 hits / 10968 lookups)
+12-19 16:03:22 basalt grammar: 22 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.228 ms in grammar code (10.38 us/window)
+12-19 16:03:22 basalt batch: slot 2 takes 7656 tokens (copied in 0.0 ms)
+12-19 16:03:22 basalt serve: prompt 7657 tokens = 7636 reused + 21 read in 39 ms (534.0 tok/s), net read in 39 ms (534.3 tok/s), 66 generated in 311 ms (212.1 tok/s), drafts accepted 34 of 59, 3 checkpoints
+12-19 16:03:22 basalt serve: decode expert cache hit rate: 89.4% (17279 hits / 19334 lookups)
+12-19 16:03:22 basalt grammar: 33 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.016 ms in grammar code (0.48 us/window)
+12-19 16:03:22 basalt batch: slot 0 takes 7331 tokens (copied in 0.4 ms)
+12-19 16:03:23 basalt serve: prompt 7331 tokens = 7274 reused + 57 read in 200 ms (284.4 tok/s), net read in 200 ms (285.7 tok/s), 66 generated in 358 ms (184.5 tok/s), drafts accepted 31 of 50, 2 checkpoints
+12-19 16:03:23 basalt serve: decode expert cache hit rate: 84.2% (17177 hits / 20399 lookups)
+12-19 16:03:23 basalt grammar: 35 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.016 ms in grammar code (0.44 us/window)
+12-19 16:03:23 basalt batch: slot 0 takes 7334 tokens (copied in 0.4 ms)
+12-19 16:03:24 basalt serve: prompt 7334 tokens = 7274 reused + 60 read in 249 ms (241.2 tok/s), net read in 248 ms (242.1 tok/s), 89 generated in 475 ms (187.3 tok/s), drafts accepted 39 of 58, 2 checkpoints
+12-19 16:03:24 basalt serve: decode expert cache hit rate: 85.4% (23501 hits / 27531 lookups)
+12-19 16:03:24 basalt grammar: 51 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.157 ms in grammar code (3.08 us/window)
+12-19 16:03:24 basalt batch: slot 0 takes 7431 tokens (copied in 0.0 ms)
+12-19 16:03:24 basalt serve: prompt 7431 tokens = 7422 reused + 9 read in 19 ms (474.7 tok/s), net read in 19 ms (475.5 tok/s), 36 generated in 161 ms (223.8 tok/s), drafts accepted 17 of 25, 3 checkpoints
+12-19 16:03:24 basalt serve: decode expert cache hit rate: 88.3% (10340 hits / 11715 lookups)
+12-19 16:03:24 basalt grammar: 19 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.36 us/window)
+12-19 16:03:24 basalt batch: slot 0 takes 7335 tokens (copied in 0.4 ms)
+12-19 16:03:24 basalt serve: prompt 7335 tokens = 7274 reused + 61 read in 159 ms (383.3 tok/s), net read in 158 ms (385.3 tok/s), 121 generated in 572 ms (211.4 tok/s), drafts accepted 59 of 81, 2 checkpoints
+12-19 16:03:24 basalt serve: decode expert cache hit rate: 86.4% (30919 hits / 35800 lookups)
+12-19 16:03:24 basalt grammar: 63 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.120 ms in grammar code (1.91 us/window)
+12-19 16:03:25 basalt batch: slot 0 takes 7480 tokens (copied in 0.0 ms)
+12-19 16:03:26 basalt serve: prompt 7480 tokens = 7455 reused + 25 read in 80 ms (312.2 tok/s), net read in 80 ms (312.3 tok/s), 199 generated in 939 ms (211.9 tok/s), drafts accepted 93 of 147, 3 checkpoints
+12-19 16:03:26 basalt serve: decode expert cache hit rate: 87.3% (50639 hits / 57985 lookups)
+12-19 16:03:26 basalt grammar: 107 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.014 ms in grammar code (0.13 us/window)
+12-19 16:03:26 basalt batch: slot 0 takes 7340 tokens (copied in 0.4 ms)
+12-19 16:03:27 basalt serve: prompt 7340 tokens = 7274 reused + 66 read in 206 ms (320.8 tok/s), net read in 205 ms (322.1 tok/s), 293 generated in 1477 ms (198.4 tok/s), drafts accepted 131 of 194, 2 checkpoints
+12-19 16:03:27 basalt serve: decode expert cache hit rate: 87.0% (71049 hits / 81664 lookups)
+12-19 16:03:27 basalt grammar: 163 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.142 ms in grammar code (0.87 us/window)
+12-19 16:03:27 basalt batch: slot 0 takes 7655 tokens (copied in 0.0 ms)
+12-19 16:03:28 basalt serve: prompt 7655 tokens = 7632 reused + 23 read in 44 ms (524.4 tok/s), net read in 44 ms (524.7 tok/s), 67 generated in 267 ms (250.9 tok/s), drafts accepted 38 of 44, 3 checkpoints
+12-19 16:03:28 basalt serve: decode expert cache hit rate: 88.6% (15375 hits / 17351 lookups)
+12-19 16:03:28 basalt grammar: 30 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.39 us/window)

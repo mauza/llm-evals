@@ -1,0 +1,32 @@
+[
+ {
+  "case": "receipt",
+  "want": "29.54",
+  "got": "29.54",
+  "pass": true
+ },
+ {
+  "case": "chart",
+  "want": "Thu:47",
+  "got": "Thu:47",
+  "pass": true
+ },
+ {
+  "case": "table",
+  "want": "Provo",
+  "got": "Provo",
+  "pass": true
+ },
+ {
+  "case": "shapes",
+  "want": "7",
+  "got": "7",
+  "pass": true
+ },
+ {
+  "case": "sign",
+  "want": "4819",
+  "got": "4819",
+  "pass": true
+ }
+]

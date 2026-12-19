@@ -1,0 +1,117 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] network  http://172.17.0.3:8080/v1
+[server] warning  no api key, open to the network (--api-key KEY)
+[server] m  kv=int8 ctx=262144 reserve=512MiB expert-cache=5200 max-running=8 verify-window=4 temp=1.0 top_p=1.0 min_p=0.005 vision=gpu0
+[server] engine log: /tmp/home/.cache/basalt/1d60ae4189ee0485/engine.log
+[server] planning weight allocation
+[server] auto     ram-experts=32.3GB pool=7
+[server] ram      floor 2.8 GiB of 44.4 GiB free
+[server] placed   cuda0 20.4GiB 7.2s
+[server] placed   ram 31.6GiB 7.7s
+[server] loaded   52.0GiB 8.3s  cuda0=20.4GiB ram=31.6GiB
+[server] slots    slots 8 × up to 262144 ctx, others queue
+[server] weights  loaded, ctx=262144 images=on
+[server] thinking budget 16 tokens, output cap 32 (answer-room auto)
+[server] live | s1 tg=1/32 | total --
+[server] thinking budget reached (16 tokens), wrapping up
+[server] s1 done  pp=38/0c 2.3s  tg=32 114.0t/s acc=33% dl=1.6  ttft=2.4s  end=length  hit=72.0%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget reached (257 tokens), wrapping up
+[server] live | s3 tg=294/512 161.6t/s | total 162t/s
+[server] s3 done  pp=41/0c 0.2s  tg=512 148.0t/s acc=37% dl=1.4  ttft=0.2s  end=length  hit=87.4%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+
+[server] live | s1 tg=1/512 | s4 tg=3/512 2.2t/s | total --
+[server] live | s1 tg=37/512 17.5t/s | s2 tg=44/512 26.6t/s | s3 tg=33/512 20.0t/s | s4 tg=40/512 11.4t/s | s5 tg=40/512 24.2t/s | s6 tg=36/512 21.8t/s | s7 tg=38/512 23.0t/s | s8 tg=29/512 17.6t/s | total 162t/s
+[server] live | s1 tg=106/512 25.6t/s | s2 tg=114/512 30.9t/s | s3 tg=106/512 28.8t/s | s4 tg=108/512 19.5t/s | s5 tg=106/512 28.8t/s | s6 tg=108/512 29.3t/s | s7 tg=106/512 28.8t/s | s8 tg=100/512 27.2t/s | total 219t/s
+[server] live | s1 tg=170/512 27.6t/s | s2 tg=178/512 31.2t/s | s3 tg=171/512 30.0t/s | s4 tg=171/512 22.7t/s | s5 tg=170/512 29.8t/s | s6 tg=173/512 30.4t/s | s7 tg=173/512 30.4t/s | s8 tg=164/512 28.8t/s | total 231t/s
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+
+[server] thinking budget reached (256 tokens), wrapping up[server] thinking budget reached (256 tokens), wrapping up
+
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] live | s1 tg=274/512 33.4t/s | s2 tg=282/512 36.5t/s | s3 tg=274/512 35.4t/s | s4 tg=272/512 28.4t/s | s5 tg=272/512 35.2t/s | s6 tg=274/512 35.5t/s | s7 tg=274/512 35.5t/s | s8 tg=263/512 34.0t/s | total 274t/s
+[server] live | s1 tg=386/512 37.8t/s | s2 tg=394/512 40.4t/s | s3 tg=386/512 39.6t/s | s4 tg=384/512 33.1t/s | s5 tg=384/512 39.4t/s | s6 tg=386/512 39.6t/s | s7 tg=386/512 39.6t/s | s8 tg=375/512 38.5t/s | total 308t/s
+[server] s2 done  pp=40/0c 0.2s  tg=512 42.9t/s  ttft=2.1s  end=length  hit=88.8%  pcie=0.0%
+[server] live | s1 tg=505/512 41.3t/s | s3 tg=506/512 43.0t/s | s4 tg=504/512 37.0t/s | s5 tg=504/512 42.9t/s | s6 tg=506/512 43.0t/s | s7 tg=506/512 43.0t/s | s8 tg=495/512 42.1t/s | total 292t/s
+[server] s7 done  pp=38/0c 0.3s  tg=512 39.9t/s  ttft=2.1s  end=length  hit=88.9%  pcie=0.0%
+[server] s6 done  pp=39/0c 0.3s  tg=512 39.0t/s  ttft=2.1s  end=length  hit=88.9%  pcie=0.0%
+[server] s3 done  pp=41/0c 0.2s  tg=512 43.2t/s  ttft=2.1s  end=length  hit=88.9%  pcie=0.0%
+[server] s1 done  pp=37/0c 0.3s  tg=512 41.6t/s  ttft=1.6s  end=length  hit=88.9%  pcie=0.0%
+[server] s5 done  pp=39/0c 0.3s  tg=512 38.2t/s  ttft=2.1s  end=length  hit=88.9%  pcie=0.0%
+[server] s4 done  pp=40/0c 0.2s  tg=512 37.3t/s  ttft=0.2s  end=length  hit=88.9%  pcie=0.0%
+[server] s8 done  pp=41/0c 0.2s  tg=512 40.5t/s acc=50% dl=1.1  ttft=2.1s  end=length  hit=89.1%  pcie=0.0%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] thinking budget reached (128 tokens), wrapping up
+[server] live | s2 tg=146/256 145.9t/s | total 146t/s
+[server] s2 done  pp=13864/0c 1.3s 10304t/s  tg=256 151.6t/s acc=34% dl=1.5  ttft=1.4s  end=length  hit=88.2%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget reached (257 tokens), wrapping up
+[server] live | s6 tg=326/512 177.3t/s | total 177t/s
+[server] s6 done  pp=38/0c 0.2s  tg=512 178.0t/s acc=45% dl=1.4  ttft=0.2s  end=length  hit=88.3%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] live | s1 tg=1/512 1.5t/s | s7 tg=4/512 3.9t/s | total 5t/s
+[server] live | s1 tg=113/512 41.7t/s | s2 tg=111/512 54.7t/s | s3 tg=111/512 54.7t/s | s4 tg=111/512 54.7t/s | s5 tg=111/512 54.7t/s | s6 tg=111/512 54.7t/s | s7 tg=114/512 37.4t/s | s8 tg=111/512 54.7t/s | total 407t/s
+[server] live | s1 tg=225/512 47.6t/s | s2 tg=225/512 55.5t/s | s3 tg=226/512 55.8t/s | s4 tg=224/512 55.3t/s | s5 tg=225/512 55.5t/s | s6 tg=224/512 55.3t/s | s7 tg=228/512 45.0t/s | s8 tg=227/512 56.0t/s | total 426t/s
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (257 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] thinking budget reached (256 tokens), wrapping up
+[server] live | s1 tg=331/512 48.9t/s | s2 tg=327/512 53.8t/s | s3 tg=331/512 54.4t/s | s4 tg=328/512 53.9t/s | s5 tg=327/512 53.8t/s | s6 tg=326/512 53.6t/s | s7 tg=336/512 47.3t/s | s8 tg=332/512 54.6t/s | total 420t/s
+[server] live | s1 tg=448/512 51.0t/s | s2 tg=437/512 53.9t/s | s3 tg=442/512 54.5t/s | s4 tg=444/512 54.8t/s | s5 tg=448/512 55.3t/s | s6 tg=441/512 54.4t/s | s7 tg=451/512 49.4t/s | s8 tg=438/512 54.1t/s | total 427t/s
+[server] s7 done  pp=37/0c 0.2s  tg=512 50.6t/s acc=85% dl=1.1  ttft=0.2s  end=length  hit=87.4%  pcie=0.0%
+[server] s1 done  pp=41/0c 0.2s  tg=512 52.0t/s acc=81% dl=1.1  ttft=0.5s  end=length  hit=87.5%  pcie=0.0%
+[server] s4 done  pp=42/0c 0.1s  tg=512 53.5t/s acc=83% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] s5 done  pp=40/0c 0.1s  tg=512 52.6t/s acc=74% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] s6 done  pp=37/0c 0.1s  tg=512 55.3t/s acc=81% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] s3 done  pp=37/0c 0.2s  tg=512 50.8t/s acc=76% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] s2 done  pp=39/0c 0.1s  tg=512 54.5t/s acc=70% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] s8 done  pp=38/0c 0.1s  tg=512 53.8t/s acc=68% dl=1.1  ttft=1.2s  end=length  hit=87.5%  pcie=0.0%
+[server] thinking budget 128 tokens, output cap 256 (answer-room auto)
+[server] live | s7 tg=1/256 | total --
+[server] thinking budget reached (128 tokens), wrapping up
+[server] s7 done  pp=13860/0c 1.2s 11464t/s  tg=256 168.3t/s acc=49% dl=1.5  ttft=1.2s  end=length  hit=89.3%  pcie=0.0%
+[server] s1 done  pp=18/0c 0.1s  tg=8 188.7t/s acc=75% dl=2.0  ttft=0.1s  end=length  hit=74.6%  pcie=0.0%
+[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)
+[server] thinking budget 512 tokens, output cap 1024 (answer-room auto)
+[server] live | s4 tg=69/1024 105.9t/s | total 106t/s
+[server] live | s4 tg=370/1024 138.4t/s | total 138t/s
+[server] thinking budget reached (513 tokens), wrapping up
+[server] live | s4 tg=725/1024 154.8t/s | total 155t/s
+[server] s4 done  pp=65/0c 0.3s  tg=1024 170.9t/s acc=78% dl=1.8  ttft=0.4s  end=length  hit=81.3%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] s5 read  pp=36864/86306 6957t/s 5s
+[server] s5 read  pp=73728/86306 6976t/s 11s
+[server] live | s5 tg=1/512 | total --
+[server] s5 done  pp=86306/0c 13.8s 6252t/s  tg=47 97.6t/s acc=63% dl=1.8  ttft=13.8s  end=stop  hit=63.5%  pcie=0.0%
+[server] thinking budget 512 tokens, output cap 1024 (answer-room auto)
+[server] live | s6 tg=280/1024 163.6t/s | total 164t/s
+[server] thinking budget reached (512 tokens), wrapping up
+[server] live | s6 tg=657/1024 176.7t/s | total 177t/s
+[server] s6 done  pp=69/0c 0.3s  tg=1024 193.3t/s acc=79% dl=1.9  ttft=0.3s  end=length  hit=82.8%  pcie=0.0%
+[server] thinking budget 256 tokens, output cap 512 (answer-room auto)
+[server] s3 read  pp=36864/86306 6991t/s 5s
+[server] s3 read  pp=73728/86306 6996t/s 11s
+[server] live | s3 tg=1/512 | total --
+[server] s3 done  pp=86306/0c 13.8s 6273t/s  tg=30 86.7t/s acc=44% dl=1.7  ttft=13.8s  end=stop  hit=62.0%  pcie=0.0%

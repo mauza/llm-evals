@@ -1,0 +1,486 @@
+[
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 1,
+    "seconds": 7.635763893020339,
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 1363,
+      "total_tokens": 1460,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1230
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\ndef ledger(events):\n    \"\"\"Return account balances after applying each unique event once.\"\"\"\n    balances = {}\n    seen = {}\n\n    for event in events:\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        amount = event[\"amount\"]\n        data = (account, amount)\n\n        if event_id in seen:\n            if seen[event_id] != data:\n                raise ValueError(f\"Conflicting duplicate event id: {event_id!r}\")\n            continue\n\n        seen[event_id] = data\n        balances[account] = balances.get(account, 0) + amount\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 2,
+    "seconds": 15.753959493944421,
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 3230,
+      "total_tokens": 3496,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 3024
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\ndef ledger(events, opening=None):\n    \"\"\"Apply unique events in order and return the resulting account balances.\"\"\"\n    balances = dict(opening) if opening is not None else {}\n    seen = {}\n\n    for event in events:\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        amount = event[\"amount\"]\n\n        if isinstance(amount, bool) or not isinstance(amount, int):\n            raise ValueError(\"amount must be an integer number of cents\")\n\n        data = (account, amount)\n        if event_id in seen:\n            if seen[event_id] != data:\n                raise ValueError(f\"Conflicting duplicate event id: {event_id!r}\")\n            continue\n\n        new_balance = balances.get(account, 0) + amount\n        if new_balance < 0:\n            raise ValueError(f\"Negative resulting balance for account {account!r}\")\n\n        seen[event_id] = data\n        balances[account] = new_balance\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 3,
+    "seconds": 48.30992987600621,
+    "usage": {
+      "prompt_tokens": 538,
+      "completion_tokens": 10155,
+      "total_tokens": 10693,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 9678
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      }
+    ],
+    "output": "```python\ndef ledger(events, opening=None):\n    \"\"\"Apply unique events in order and return the resulting account balances.\"\"\"\n    balances = dict(opening) if opening is not None else {}\n    seen = {}\n    ordinary = {}\n    reversed_ids = set()\n\n    for event in events:\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        has_amount = \"amount\" in event\n        has_reversal = \"reversal_of\" in event\n\n        if has_amount == has_reversal:\n            raise ValueError(\"event must have exactly one of amount or reversal_of\")\n\n        if has_amount:\n            amount = event[\"amount\"]\n            if isinstance(amount, bool) or not isinstance(amount, int):\n                raise ValueError(\"amount must be an integer number of cents\")\n            data = (\"amount\", account, amount)\n        else:\n            reversal_of = event[\"reversal_of\"]\n            data = (\"reversal\", account, reversal_of)\n\n        if event_id in seen:\n            if seen[event_id] != data:\n                raise ValueError(f\"Conflicting duplicate event id: {event_id!r}\")\n            continue\n\n        if has_amount:\n            new_balance = balances.get(account, 0) + amount\n            if new_balance < 0:\n                raise ValueError(f\"Negative resulting balance for account {account!r}\")\n\n            balances[account] = new_balance\n            seen[event_id] = data\n            ordinary[event_id] = (account, amount)\n        else:\n            if reversal_of not in ordinary:\n                raise ValueError(\n                    f\"Reversal must reference an earlier ordinary event: {reversal_of!r}\"\n                )\n\n            original_account, original_amount = ordinary[reversal_of]\n            if original_account != account:\n                raise ValueError(\"Reversal and original event must use the same account\")\n            if reversal_of in reversed_ids:\n                raise ValueError(f\"Ordinary event has already been reversed: {reversal_of!r}\")\n\n            new_balance = balances.get(account, 0) - original_amount\n            if new_balance < 0:\n                raise ValueError(f\"Negative resulting balance for account {account!r}\")\n\n            balances[account] = new_balance\n            seen[event_id] = data\n            reversed_ids.add(reversal_of)\n\n    return balances\n```"
+  },
+  {
+    "model": "m",
+    "case": "ledger",
+    "turn": 4,
+    "seconds": 29.925808696076274,
+    "usage": {
+      "prompt_tokens": 1064,
+      "completion_tokens": 6362,
+      "total_tokens": 7426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5814
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\ndef _process(events, opening):\n    balances = dict(opening) if opening is not None else {}\n    seen = {}\n    ordinary = {}\n    reversed_ids = set()\n    applied = 0\n\n    for event in events:\n        event_id = event[\"id\"]\n        account = event[\"account\"]\n        has_amount = \"amount\" in event\n        has_reversal = \"reversal_of\" in event\n\n        if has_amount == has_reversal:\n            raise ValueError(\"event must have exactly one of amount or reversal_of\")\n\n        if has_amount:\n            amount = event[\"amount\"]\n            if isinstance(amount, bool) or not isinstance(amount, int):\n                raise ValueError(\"amount must be an integer number of cents\")\n            data = (\"amount\", account, amount)\n        else:\n            reversal_of = event[\"reversal_of\"]\n            data = (\"reversal\", account, reversal_of)\n\n        if event_id in seen:\n            if seen[event_id] != data:\n                raise ValueError(f\"Conflicting duplicate event id: {event_id!r}\")\n            continue\n\n        if has_amount:\n            new_balance = balances.get(account, 0) + amount\n            if new_balance < 0:\n                raise ValueError(f\"Negative resulting balance for account {account!r}\")\n\n            balances[account] = new_balance\n            ordinary[event_id] = (account, amount)\n        else:\n            if reversal_of not in ordinary:\n                raise ValueError(\n                    f\"Reversal must reference an earlier ordinary event: {reversal_of!r}\"\n                )\n\n            original_account, original_amount = ordinary[reversal_of]\n            if original_account != account:\n                raise ValueError(\"Reversal and original event must use the same account\")\n            if reversal_of in reversed_ids:\n                raise ValueError(f\"Ordinary event has already been reversed: {reversal_of!r}\")\n\n            new_balance = balances.get(account, 0) - original_amount\n            if new_balance < 0:\n                raise ValueError(f\"Negative resulting balance for account {account!r}\")\n\n            balances[account] = new_balance\n            reversed_ids.add(reversal_of)\n\n        seen[event_id] = data\n        applied += 1\n\n    return balances, applied\n\n\ndef ledger(events, opening=None):\n    \"\"\"Apply unique events in order and return the resulting account balances.\"\"\"\n    balances, _ = _process(events, opening)\n    return balances\n\n\ndef reconcile(events, opening=None):\n    \"\"\"Return the resulting balances and the number of unique events applied.\"\"\"\n    balances, applied = _process(events, opening)\n    return {\"balances\": balances, \"applied\": applied}\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 1,
+    "seconds": 9.758480496006086,
+    "usage": {
+      "prompt_tokens": 97,
+      "completion_tokens": 1894,
+      "total_tokens": 1991,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1667
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      }
+    ],
+    "output": "```python\nimport heapq\n\n\ndef plan(tasks):\n    \"\"\"Return a topological order, choosing the lexicographically smallest ready task.\"\"\"\n    dependents = {task: [] for task in tasks}\n    indegree = {}\n\n    for task, prerequisites in tasks.items():\n        indegree[task] = len(prerequisites)\n        for prerequisite in prerequisites:\n            if prerequisite not in tasks:\n                raise ValueError(f\"Unknown prerequisite: {prerequisite!r}\")\n            dependents[prerequisite].append(task)\n\n    ready = [task for task, degree in indegree.items() if degree == 0]\n    heapq.heapify(ready)\n    order = []\n\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(tasks):\n        raise ValueError(\"Task graph contains a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 2,
+    "seconds": 30.759844301035628,
+    "usage": {
+      "prompt_tokens": 372,
+      "completion_tokens": 6225,
+      "total_tokens": 6597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 5902
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      }
+    ],
+    "output": "```python\nimport heapq\n\n\ndef plan(tasks, completed=()):\n    \"\"\"Return a topological order of the incomplete tasks.\"\"\"\n    completed_set = set(completed)\n\n    if not completed_set.issubset(tasks):\n        raise ValueError(\"Completed task names must exist in tasks\")\n\n    prerequisites = {}\n    for task, task_prerequisites in tasks.items():\n        unique_prerequisites = set(task_prerequisites)\n        if any(prerequisite not in tasks for prerequisite in unique_prerequisites):\n            raise ValueError(\"Unknown prerequisite\")\n        prerequisites[task] = unique_prerequisites\n\n    remaining = set(tasks) - completed_set\n    indegree = {task: 0 for task in remaining}\n    dependents = {task: [] for task in remaining}\n\n    for task in remaining:\n        for prerequisite in prerequisites[task]:\n            if prerequisite in completed_set:\n                continue\n            indegree[task] += 1\n            dependents[prerequisite].append(task)\n\n    ready = [task for task in remaining if indegree[task] == 0]\n    heapq.heapify(ready)\n    order = []\n\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(remaining):\n        raise ValueError(\"Task graph contains a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 3,
+    "seconds": 50.18661403702572,
+    "usage": {
+      "prompt_tokens": 752,
+      "completion_tokens": 10616,
+      "total_tokens": 11368,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 10169
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      }
+    ],
+    "output": "```python\nimport heapq\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of the selected unfinished tasks.\"\"\"\n    completed_set = set(completed)\n    if not completed_set.issubset(tasks):\n        raise ValueError(\"Unknown completed task\")\n\n    prerequisites = {}\n    for task, deps in tasks.items():\n        unique_deps = set(deps)\n        if not unique_deps.issubset(tasks):\n            raise ValueError(\"Unknown prerequisite\")\n        prerequisites[task] = unique_deps\n\n    if targets is None:\n        requested = None\n    else:\n        requested = set(targets)\n        if not requested.issubset(tasks):\n            raise ValueError(\"Unknown target\")\n        if not requested:\n            return []\n\n    unfinished = set(tasks) - completed_set\n\n    if requested is None:\n        selected = set(unfinished)\n    else:\n        selected = set()\n        stack = [task for task in requested if task in unfinished]\n\n        while stack:\n            task = stack.pop()\n            if task in selected:\n                continue\n            selected.add(task)\n\n            for prerequisite in prerequisites[task]:\n                if prerequisite in unfinished and prerequisite not in selected:\n                    stack.append(prerequisite)\n\n    indegree = {task: 0 for task in selected}\n    dependents = {task: [] for task in selected}\n\n    for task in selected:\n        for prerequisite in prerequisites[task] & selected:\n            indegree[task] += 1\n            dependents[prerequisite].append(task)\n\n    ready = [task for task in selected if indegree[task] == 0]\n    heapq.heapify(ready)\n    order = []\n\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(selected):\n        raise ValueError(\"Task graph contains a cycle\")\n\n    return order\n```"
+  },
+  {
+    "model": "m",
+    "case": "dependency_planner",
+    "turn": 4,
+    "seconds": 36.90974734304473,
+    "usage": {
+      "prompt_tokens": 1253,
+      "completion_tokens": 7704,
+      "total_tokens": 8957,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7056
+      }
+    },
+    "finish": "stop",
+    "passed": true,
+    "checks": [
+      {
+        "test": 0,
+        "pass": true
+      },
+      {
+        "test": 1,
+        "pass": true
+      },
+      {
+        "test": 2,
+        "pass": true
+      },
+      {
+        "test": 3,
+        "pass": true
+      },
+      {
+        "test": 4,
+        "pass": true
+      },
+      {
+        "test": 5,
+        "pass": true
+      },
+      {
+        "test": 6,
+        "pass": true
+      },
+      {
+        "test": 7,
+        "pass": true
+      },
+      {
+        "test": 8,
+        "pass": true
+      },
+      {
+        "test": 9,
+        "pass": true
+      },
+      {
+        "test": 10,
+        "pass": true
+      },
+      {
+        "test": 11,
+        "pass": true
+      },
+      {
+        "test": 12,
+        "pass": true
+      },
+      {
+        "test": 13,
+        "pass": true
+      },
+      {
+        "test": 14,
+        "pass": true
+      }
+    ],
+    "output": "```python\nimport heapq\n\n\ndef _prepare(tasks, completed, targets):\n    completed_set = set(completed)\n    if not completed_set.issubset(tasks):\n        raise ValueError(\"Unknown completed task\")\n\n    prerequisites = {}\n    for task, deps in tasks.items():\n        unique_deps = set(deps)\n        if not unique_deps.issubset(tasks):\n            raise ValueError(\"Unknown prerequisite\")\n        prerequisites[task] = unique_deps\n\n    if targets is None:\n        requested = None\n    else:\n        requested = set(targets)\n        if not requested.issubset(tasks):\n            raise ValueError(\"Unknown target\")\n\n    unfinished = set(tasks) - completed_set\n\n    if requested is None:\n        selected = set(unfinished)\n    else:\n        selected = set()\n        stack = [task for task in requested if task in unfinished]\n\n        while stack:\n            task = stack.pop()\n            if task in selected:\n                continue\n            selected.add(task)\n\n            for prerequisite in prerequisites[task]:\n                if prerequisite in unfinished and prerequisite not in selected:\n                    stack.append(prerequisite)\n\n    indegree = {task: 0 for task in selected}\n    dependents = {task: [] for task in selected}\n\n    for task in selected:\n        for prerequisite in prerequisites[task] & selected:\n            indegree[task] += 1\n            dependents[prerequisite].append(task)\n\n    return selected, indegree, dependents\n\n\ndef plan(tasks, completed=(), targets=None):\n    \"\"\"Return a topological order of the selected unfinished tasks.\"\"\"\n    selected, indegree, dependents = _prepare(tasks, completed, targets)\n\n    ready = [task for task in selected if indegree[task] == 0]\n    heapq.heapify(ready)\n    order = []\n\n    while ready:\n        task = heapq.heappop(ready)\n        order.append(task)\n\n        for dependent in dependents[task]:\n            indegree[dependent] -= 1\n            if indegree[dependent] == 0:\n                heapq.heappush(ready, dependent)\n\n    if len(order) != len(selected):\n        raise ValueError(\"Task graph contains a cycle\")\n\n    return order\n\n\ndef waves(tasks, completed=(), targets=None):\n    \"\"\"Return sorted parallel execution waves of the selected tasks.\"\"\"\n    selected, indegree, dependents = _prepare(tasks, completed, targets)\n\n    ready = {task for task in selected if indegree[task] == 0}\n    result = []\n    processed = 0\n\n    while ready:\n        wave = sorted(ready)\n        result.append(wave)\n        processed += len(wave)\n        next_ready = set()\n\n        for task in wave:\n            for dependent in dependents[task]:\n                indegree[dependent] -= 1\n                if indegree[dependent] == 0:\n                    next_ready.add(dependent)\n\n        ready = next_ready\n\n    if processed != len(selected):\n        raise ValueError(\"Task graph contains a cycle\")\n\n    return result\n```"
+  }
+]

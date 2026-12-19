@@ -1,0 +1,45 @@
+--- 08:11:24 qwen4 pre-swap: pswpin=208126 pswpout=1473215 
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+decode, 1 stream      : median 390.8 tok/s, range 388.1-393.5 (n=2)
+aggregate, 8 streams  : median 1252.4 tok/s, range 1213.6-1291.2 (n=2)
+prefill (~16k prompt) : median 37654.2 tok/s, range 36178.0-39130.5 (n=2)
+decode after 16k ctx  : median 415.3 tok/s, range 408.8-421.9 (n=2)
+long prompt tokens: [13273]  errors: 0 []
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 908.6, range 885.5-931.8 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 34598.2, range 34224.8-34971.5 (n=2)  prompt tokens [82572]
+long time to answer        s: median 2.4, range 2.4-2.4 (n=2)
+errors: 0 []
+26520 MiB, 5644 MiB, 574.67 W, 2700 MHz
+ram_used=37043MiB ram_avail=24838MiB swap_used=6731MiB
+--- 08:11:44 qwen4 post-swap: pswpin=208126 pswpout=1473215 
+--- 08:14:00 qwen4 pre-swap: pswpin=208126 pswpout=1473215 
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+decode, 1 stream      : median 391.4 tok/s, range 381.7-401.0 (n=2)
+aggregate, 8 streams  : median 1291.4 tok/s, range 1289.8-1292.9 (n=2)
+prefill (~16k prompt) : median 38374.2 tok/s, range 38159.5-38588.8 (n=2)
+decode after 16k ctx  : median 382.8 tok/s, range 377.4-388.1 (n=2)
+long prompt tokens: [13272]  errors: 0 []
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 927.0, range 884.8-969.2 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 33833.6, range 33819.3-33848.0 (n=2)  prompt tokens [82573]
+long time to answer        s: median 2.4, range 2.4-2.4 (n=2)
+errors: 0 []
+26704 MiB, 5460 MiB, 576.68 W, 2670 MHz
+ram_used=36961MiB ram_avail=24920MiB swap_used=6735MiB
+--- 08:14:19 qwen4 post-swap: pswpin=208126 pswpout=1473215 
+--- 08:16:33 qwen4 pre-swap: pswpin=208126 pswpout=1473343 
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+decode, 1 stream      : median 404.1 tok/s, range 393.6-414.5 (n=2)
+aggregate, 8 streams  : median 1298.4 tok/s, range 1287.4-1309.4 (n=2)
+prefill (~16k prompt) : median 38702.5 tok/s, range 38555.2-38849.8 (n=2)
+decode after 16k ctx  : median 376.5 tok/s, range 357.7-395.3 (n=2)
+long prompt tokens: [13272]  errors: 0 []
+model=qwen4-35b-a3b base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 899.6, range 832.7-966.4 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 33867.3, range 33828.3-33906.2 (n=2)  prompt tokens [82573]
+long time to answer        s: median 2.4, range 2.4-2.4 (n=2)
+errors: 0 []
+26704 MiB, 5460 MiB, 574.53 W, 2647 MHz
+ram_used=37041MiB ram_avail=24840MiB swap_used=6733MiB
+--- 08:16:52 qwen4 post-swap: pswpin=208126 pswpout=1473343 
