@@ -1,0 +1,114 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] network  http://172.17.0.3:8080/v1
+[server] warning  no api key, open to the network (--api-key KEY)
+[server] m  kv=nvfp4 ctx=262144 reserve=3072MiB max-running=8 verify-window=16 temp=1.0 top_p=0.95 top_k=64 vision=gpu0
+[server] engine log: /tmp/home/.cache/basalt/fce2ba4b3a6d801c/engine.log
+[server] planning weight allocation
+[server] placed   cuda0 16.3GiB 2.4s
+[server] loaded   16.3GiB 2.6s  cuda0=16.3GiB
+[server] slots    slots 8 × up to 262144 ctx, others queue
+[server] weights  loaded, ctx=262144 images=on
+[server] video    on, FFmpeg 6 (libavformat 60.16.100) from /lib/x86_64-linux-gnu/libavformat.so.60
+[server] s1 done  pp=7384/0c 0.6s 12425t/s  tg=18 230.8t/s acc=20% dl=3.6  ttft=0.6s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=36 299.5t/s acc=26% dl=4.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=50 300.8t/s acc=31% dl=4.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7385/7326c 0.0s  tg=68 585.7t/s acc=64% dl=8.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7480/7452c 0.0s  tg=25 339.7t/s acc=35% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7385/7326c 0.0s  tg=69 595.3t/s acc=65% dl=8.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7483/7453c 0.0s  tg=26 354.7t/s acc=36% dl=5.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7393/7326c 0.0s  tg=158 526.7t/s acc=48% dl=7.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7582/7550c 0.0s  tg=25 413.9t/s acc=46% dl=6.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=78 583.0t/s acc=57% dl=8.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7558/7460c 0.0s  tg=30 332.6t/s acc=30% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7644/7587c 0.0s  tg=131 577.6t/s acc=54% dl=8.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7803/7774c 0.0s  tg=18 406.3t/s acc=44% dl=6.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=51 573.0t/s acc=60% dl=8.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7460/7433c 0.0s  tg=20 466.2t/s acc=61% dl=6.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7386/7326c 0.0s  tg=80 525.6t/s acc=52% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7493/7465c 0.0s  tg=19 739.3t/s acc=81% dl=9.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=85 514.2t/s acc=49% dl=7.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7495/7467c 0.0s  tg=25 241.8t/s acc=22% dl=3.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=61 589.9t/s acc=60% dl=8.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7471/7443c 0.0s  tg=41 266.9t/s acc=25% dl=4.1  ttft=0.1s  end=stop
+[server] s1 done  pp=7386/7326c 0.0s  tg=78 661.0t/s acc=67% dl=9.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7491/7463c 0.0s  tg=19 701.1t/s acc=73% dl=9.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=80 530.2t/s acc=56% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7488/7463c 0.0s  tg=20 341.3t/s acc=37% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7382/7326c 0.0s  tg=150 275.6t/s acc=23% dl=4.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7590/7531c 0.0s  tg=27 363.4t/s acc=31% dl=5.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7673/7616c 0.0s  tg=74 497.0t/s acc=45% dl=7.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7772/7746c 0.0s  tg=16 592.6t/s acc=50% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7390/7326c 0.0s  tg=99 607.4t/s acc=59% dl=9.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7513/7488c 0.0s  tg=16 590.4t/s acc=59% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=3048/0c 0.2s 12295t/s  tg=96 270.5t/s acc=24% dl=4.4  ttft=0.3s  end=stop
+[server] s1 done  pp=7390/7326c 0.0s  tg=62 462.7t/s acc=44% dl=6.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7489/7451c 0.0s  tg=33 365.4t/s acc=33% dl=5.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7391/7326c 0.0s  tg=112 572.3t/s acc=58% dl=8.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7538/7502c 0.0s  tg=22 527.6t/s acc=49% dl=7.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7390/7326c 0.0s  tg=155 402.6t/s acc=36% dl=6.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7580/7544c 0.0s  tg=23 316.4t/s acc=34% dl=4.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7399/7326c 0.0s  tg=115 590.0t/s acc=57% dl=8.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7559/7513c 0.0s  tg=24 558.1t/s acc=70% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=96 533.6t/s acc=51% dl=8.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7516/7478c 0.0s  tg=30 534.8t/s acc=48% dl=7.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7391/7326c 0.0s  tg=150 424.1t/s acc=39% dl=6.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7576/7540c 0.0s  tg=21 365.9t/s acc=42% dl=5.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7400/7326c 0.0s  tg=125 552.6t/s acc=52% dl=8.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7560/7524c 0.0s  tg=23 392.5t/s acc=46% dl=5.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7392/7326c 0.0s  tg=188 337.6t/s acc=30% dl=5.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7615/7579c 0.0s  tg=22 295.3t/s acc=25% dl=4.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7390/7326c 0.0s  tg=107 505.9t/s acc=48% dl=7.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7528/7496c 0.0s  tg=21 232.6t/s acc=17% dl=3.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7387/7326c 0.0s  tg=87 480.1t/s acc=45% dl=7.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7498/7473c 0.0s  tg=20 348.4t/s acc=37% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7385/7326c 0.0s  tg=136 351.9t/s acc=31% dl=5.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7546/7520c 0.0s  tg=26 287.9t/s acc=28% dl=4.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=191 340.5t/s acc=29% dl=5.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7610/7574c 0.0s  tg=104 237.3t/s acc=20% dl=3.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7777/7713c 0.0s  tg=145 345.8t/s acc=30% dl=5.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7979/7921c 0.0s  tg=77 527.0t/s acc=48% dl=7.7  ttft=0.1s  end=stop
+[server] s1 done  pp=8082/8055c 0.0s  tg=27 297.4t/s acc=32% dl=4.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7388/7326c 0.0s  tg=103 455.3t/s acc=42% dl=6.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7515/7490c 0.0s  tg=17 291.1t/s acc=33% dl=4.2  ttft=0.1s  end=stop
+[server] s1 done  pp=3048/2987c 0.0s  tg=152 347.5t/s acc=30% dl=5.2  ttft=0.1s  end=stop
+[server] s1 done  pp=3235/3199c 0.0s  tg=46 308.1t/s acc=26% dl=4.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7386/7326c 0.0s  tg=94 441.5t/s acc=41% dl=6.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7507/7479c 0.0s  tg=28 264.4t/s acc=25% dl=4.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7386/7326c 0.0s  tg=133 411.1t/s acc=37% dl=6.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7554/7518c 0.0s  tg=87 222.0t/s acc=18% dl=3.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=16 216.2t/s acc=23% dl=3.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7403/7326c 0.0s  tg=159 663.3t/s acc=64% dl=9.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7618/7561c 0.0s  tg=48 309.9t/s acc=27% dl=4.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7395/7326c 0.0s  tg=144 639.1t/s acc=61% dl=9.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7577/7538c 0.0s  tg=27 460.8t/s acc=51% dl=6.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7396/7326c 0.0s  tg=175 549.1t/s acc=52% dl=8.3  ttft=0.1s  end=stop
+[server] s1 done  pp=7613/7570c 0.0s  tg=29 389.8t/s acc=41% dl=5.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7383/7326c 0.0s  tg=59 682.1t/s acc=71% dl=9.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7475/7441c 0.0s  tg=20 467.3t/s acc=47% dl=6.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7385/7326c 0.0s  tg=57 550.7t/s acc=56% dl=8.1  ttft=0.1s  end=stop
+[server] s1 done  pp=7484/7441c 0.0s  tg=39 376.4t/s acc=33% dl=5.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=65 481.1t/s acc=46% dl=7.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7476/7448c 0.0s  tg=21 361.4t/s acc=38% dl=5.2  ttft=0.1s  end=stop
+[server] s1 done  pp=7561/7496c 0.0s  tg=90 493.4t/s acc=46% dl=7.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7698/7650c 0.0s  tg=38 520.5t/s acc=55% dl=7.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7384/7326c 0.0s  tg=74 490.7t/s acc=47% dl=7.4  ttft=0.1s  end=stop
+[server] s1 done  pp=7485/7457c 0.0s  tg=23 311.2t/s acc=26% dl=4.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7566/7507c 0.0s  tg=111 454.0t/s acc=42% dl=6.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7728/7676c 0.0s  tg=47 455.4t/s acc=48% dl=6.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7394/7326c 0.0s  tg=138 330.6t/s acc=28% dl=5.1  ttft=0.1s  end=stop
+[server] s1 done  pp=7577/7531c 0.0s  tg=35 329.3t/s acc=29% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7392/7326c 0.0s  tg=123 365.1t/s acc=32% dl=5.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7560/7514c 0.0s  tg=30 332.2t/s acc=35% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7399/7326c 0.0s  tg=139 430.6t/s acc=39% dl=6.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7583/7537c 0.0s  tg=30 402.1t/s acc=36% dl=6.0  ttft=0.1s  end=stop
+[server] live | s3 tg=145/512 | total --
+[server] s3 done  pp=7391/0c 0.6s 12818t/s  tg=174 358.3t/s acc=32% dl=5.6  ttft=0.6s  end=stop
+[server] s1 done  pp=7608/7564c 0.0s  tg=33 309.6t/s acc=27% dl=4.7  ttft=0.1s  end=stop
+[server] s1 done  pp=7385/7326c 0.0s  tg=18 242.9t/s acc=27% dl=3.6  ttft=0.1s  end=stop
+[server] s1 done  pp=7388/7326c 0.0s  tg=84 710.7t/s acc=72% dl=10.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7498/7471c 0.0s  tg=18 420.6t/s acc=51% dl=6.0  ttft=0.1s  end=stop
+[server] s1 done  pp=7389/7326c 0.0s  tg=62 598.5t/s acc=61% dl=8.9  ttft=0.1s  end=stop
+[server] s1 done  pp=7498/7450c 0.0s  tg=38 311.5t/s acc=26% dl=4.8  ttft=0.1s  end=stop
+[server] s1 done  pp=7394/7326c 0.0s  tg=126 354.3t/s acc=31% dl=5.5  ttft=0.1s  end=stop
+[server] s1 done  pp=7565/7519c 0.0s  tg=34 277.8t/s acc=23% dl=4.2  ttft=0.1s  end=stop

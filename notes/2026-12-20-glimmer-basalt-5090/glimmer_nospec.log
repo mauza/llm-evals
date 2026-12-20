@@ -1,0 +1,6 @@
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 97.7 tok/s, range 97.5-97.9 (n=2)
+aggregate, 8 streams  : median 671.4 tok/s, range 671.0-671.7 (n=2)
+prefill (~16k prompt) : median 12488.0 tok/s, range 12462.2-12513.8 (n=2)
+decode after 16k ctx  : median 91.8 tok/s, range 91.3-92.2 (n=2)
+long prompt tokens: [13398]  errors: 0 []

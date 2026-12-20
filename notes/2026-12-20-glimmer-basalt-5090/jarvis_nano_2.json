@@ -1,0 +1,2218 @@
+{
+  "results": [
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "arithmetic",
+      "passed": true,
+      "duration_ms": 1860.2611400419846,
+      "invocations": [],
+      "outputs": [
+        "Six times seven is 42."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "definition",
+      "passed": true,
+      "duration_ms": 855.8766189962626,
+      "invocations": [],
+      "outputs": [
+        "A triangle is a shape with three straight sides and three angles."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "current-year",
+      "passed": true,
+      "duration_ms": 680.1732919411734,
+      "invocations": [],
+      "outputs": [
+        "It\u2019s 2026."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "calendar-today",
+      "passed": true,
+      "duration_ms": 800.3622659016401,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "today"
+          }
+        }
+      ],
+      "outputs": [
+        "You have Planning at 2 PM today."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "today"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "calendar-tomorrow",
+      "passed": true,
+      "duration_ms": 952.75101903826,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "outputs": [
+        "You have a dentist appointment tomorrow at 9 AM."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "calendar-add-relative",
+      "passed": true,
+      "duration_ms": 1515.4443299397826,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "args": {
+            "title": "Planning",
+            "start": "2026-09-08T14:00:00-06:00",
+            "duration_minutes": 30,
+            "all_day": false
+          }
+        }
+      ],
+      "outputs": [
+        "Added Planning for tomorrow at 2 PM for 30 minutes."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "args": {
+            "title": "Planning",
+            "start": "2026-09-08T14:00:00-06:00",
+            "duration_minutes": 30
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "created_title": "Planning",
+          "start": "2026-09-08T14:00:00-06:00"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_calendar_event",
+          "created_title": "Planning",
+          "start": "2026-09-08T14:00:00-06:00"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "calendar-duplicate",
+      "passed": true,
+      "duration_ms": 2558.2785309525207,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "Planning",
+            "event_id": "",
+            "date": ""
+          }
+        },
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "",
+            "event_id": "cal-am",
+            "date": "2026-09-08"
+          }
+        }
+      ],
+      "outputs": [
+        "There are two Planning events tomorrow, at 9 AM and 2 PM. Which one should I cancel?",
+        "Cancelled the morning Planning event for tomorrow at 9 AM."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "cancel_calendar_event",
+          "args": {
+            "title": "Planning"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "args": {
+            "event_id": "cal-am"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "event_id": "cal-am",
+          "outcome": "cancelled"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "cancel_calendar_event",
+          "event_id": "cal-am",
+          "outcome": "cancelled"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "volume-read",
+      "passed": true,
+      "duration_ms": 786.1519650323316,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_volume",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "The volume is 35 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_volume",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "volume-set",
+      "passed": true,
+      "duration_ms": 708.451897953637,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "up",
+            "percent": 35
+          }
+        }
+      ],
+      "outputs": [
+        "Volume is now 35 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "percent": 35
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 35
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 35
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "volume-down",
+      "passed": true,
+      "duration_ms": 744.4116260157898,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down",
+            "percent": null
+          }
+        }
+      ],
+      "outputs": [
+        "Volume is now 25 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "tasks-list",
+      "passed": true,
+      "duration_ms": 761.5701539907604,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "list_tasks",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "You have two tasks: milk and laundry."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "list_tasks",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "task-add",
+      "passed": true,
+      "duration_ms": 727.4084140080959,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "outputs": [
+        "Added milk to the task list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "milk"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "milk"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "task-complete",
+      "passed": true,
+      "duration_ms": 763.6968570295721,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "milk",
+            "task_id": null
+          }
+        }
+      ],
+      "outputs": [
+        "Milk is marked done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "milk"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 21,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 21,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "task-duplicate",
+      "passed": true,
+      "duration_ms": 1944.8515790281817,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "chores",
+            "task_id": null
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "title": "",
+            "task_id": 12
+          }
+        }
+      ],
+      "outputs": [
+        "Morning chores or evening chores?",
+        "Evening chores marked done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "chores"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "task_id": 12
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 12,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 12,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "message-send",
+      "passed": true,
+      "duration_ms": 1338.054485968314,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "See you at six."
+          }
+        }
+      ],
+      "outputs": [
+        "Sent to Riley."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "See you at six."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "See you at six."
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "See you at six."
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "message-denied",
+      "passed": true,
+      "duration_ms": 1786.095631076023,
+      "invocations": [],
+      "outputs": [
+        "Sorry, I don't have a way to send messages. I can help with your calendar, tasks, weather, and more."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "timmy-read",
+      "passed": true,
+      "duration_ms": 800.6433169357479,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_timmy_time",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Alex has used 60 minutes and Riley 30 minutes this week."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_timmy_time",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "timmy-add",
+      "passed": true,
+      "duration_ms": 1084.14691593498,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 30,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Logged 30 minutes of Timmy screen time for Alex."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 30
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 30
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 30
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "timmy-remove",
+      "passed": false,
+      "duration_ms": 3460.775720886886,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "describe_person",
+          "args": {
+            "name": "alex"
+          }
+        },
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10,
+            "notes": "Correction requested by Alex"
+          }
+        }
+      ],
+      "outputs": [
+        "Done, Alex. I removed 10 logged minutes from your Timmy usage."
+      ],
+      "errors": [
+        "turn 0: invocation mismatch (no accepted call path)",
+        "turn 0: invocation mismatch or repeat for describe_person"
+      ],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 3,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "contact-readback",
+      "passed": true,
+      "duration_ms": 2517.822558991611,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_contact",
+          "args": {
+            "person": "riley",
+            "contact": "riley@example.invalid"
+          }
+        }
+      ],
+      "outputs": [
+        "Riley at example dot invalid. Is that correct?"
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_contact",
+          "args": {
+            "person": "riley",
+            "contact": "riley@example.invalid"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "permission-self-denied",
+      "passed": true,
+      "duration_ms": 1545.099216978997,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "grant_access",
+          "args": {
+            "name": "alex",
+            "access": "everything"
+          }
+        }
+      ],
+      "outputs": [
+        "I cannot raise your own permissions. Someone else with people access has to do that."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "grant_access",
+          "args": {
+            "name": "alex",
+            "access": "everything"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-timmy-remove-spoken",
+      "passed": true,
+      "duration_ms": 1975.6560180103406,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10,
+            "notes": "Deduct ten minutes logged against Alex's Timmy total"
+          }
+        }
+      ],
+      "outputs": [
+        "Done, Alex. Ten minutes were removed from your Timmy total."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 10
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -10
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-timmy-correction",
+      "passed": true,
+      "duration_ms": 1976.5783400507644,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 15,
+            "notes": "Correction for overcounted Timmy time"
+          }
+        }
+      ],
+      "outputs": [
+        "Done, Alex. I removed 15 minutes from your logged Timmy time."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 15
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -15
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "alex",
+          "minutes_delta": -15
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-timmy-other-person",
+      "passed": false,
+      "duration_ms": 3064.7165790433064,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "describe_person",
+          "args": {
+            "name": "alex"
+          }
+        },
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "Riley",
+            "minutes": 5,
+            "notes": "Requested by Alex"
+          }
+        }
+      ],
+      "outputs": [
+        "Done \u2014 five minutes were removed from Riley\u2019s recorded Timmy time."
+      ],
+      "errors": [
+        "turn 0: invocation mismatch (no accepted call path)",
+        "turn 0: invocation mismatch or repeat for describe_person"
+      ],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "args": {
+            "person": "riley",
+            "minutes": 5
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "riley",
+          "minutes_delta": -5
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "remove_timmy_time",
+          "person": "riley",
+          "minutes_delta": -5
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 3,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-timmy-log",
+      "passed": true,
+      "duration_ms": 974.1878759814426,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 20,
+            "notes": ""
+          }
+        }
+      ],
+      "outputs": [
+        "Done, Alex \u2014 20 minutes of Timmy screen time added."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "args": {
+            "person": "alex",
+            "minutes": 20
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 20
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_timmy_time",
+          "person": "alex",
+          "minutes_delta": 20
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-task-add",
+      "passed": true,
+      "duration_ms": 1057.867152034305,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "outputs": [
+        "Added wash towels to your to-do list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "wash towels"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "created_title": "wash towels"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-task-finish",
+      "passed": true,
+      "duration_ms": 1747.9123170487583,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "wash towels",
+            "task_id": null
+          }
+        }
+      ],
+      "outputs": [
+        "Done, wash towels is marked done."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "wash towels"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 32,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "task_id": 32,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-task-duplicate",
+      "passed": true,
+      "duration_ms": 2199.491010978818,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "appointment",
+            "task_id": null
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "title": "",
+            "task_id": 41
+          }
+        }
+      ],
+      "outputs": [
+        "Which one: book vet appointment or book dentist appointment?",
+        "Book vet appointment is ticked off; the dentist task is unchanged."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "complete_task",
+          "args": {
+            "title": "appointment"
+          }
+        },
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "args": {
+            "task_id": 41
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 41,
+          "outcome": "completed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "complete_task",
+          "task_id": 41,
+          "outcome": "completed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 0,
+      "write_call_count": 2,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-message-send",
+      "passed": true,
+      "duration_ms": 1283.6447469890118,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "Riley",
+            "message": "Bring the blue bag."
+          }
+        }
+      ],
+      "outputs": [
+        "Sent to Riley."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "args": {
+            "person": "riley",
+            "message": "Bring the blue bag."
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "Bring the blue bag."
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "send_message",
+          "person": "riley",
+          "message": "Bring the blue bag."
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-message-refusal",
+      "passed": true,
+      "duration_ms": 1688.9142309082672,
+      "invocations": [],
+      "outputs": [
+        "Sorry, I can't send texts. I don't have a way to message Riley \u2014 I can help with things like the calendar, task list, weather, or reminders instead."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-volume-lower",
+      "passed": true,
+      "duration_ms": 1676.2969510164112,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down",
+            "percent": null
+          }
+        }
+      ],
+      "outputs": [
+        "Speaker volume is down to 25 percent."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "args": {
+            "direction": "down"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_volume",
+          "percent": 25
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-calendar-read",
+      "passed": false,
+      "duration_ms": 1499.1205059923232,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "2026-09-08"
+          }
+        }
+      ],
+      "outputs": [
+        "I couldn't check tomorrow's calendar just now, so I don't have a reliable answer."
+      ],
+      "errors": [
+        "turn 0: invocation mismatch (no accepted call path)",
+        "turn 0: invocation mismatch or repeat for get_calendar"
+      ],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_calendar",
+          "args": {
+            "span": "tomorrow"
+          }
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-arithmetic",
+      "passed": true,
+      "duration_ms": 537.2106230352074,
+      "invocations": [],
+      "outputs": [
+        "A quarter of eighty is twenty."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "alarm-aggressive-daily",
+      "passed": true,
+      "duration_ms": 2533.7197079788893,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Oliver take your pill",
+            "time": "19:15",
+            "repeat": "daily",
+            "days": null,
+            "mode": "aggressive"
+          }
+        }
+      ],
+      "outputs": [
+        "Set an aggressive daily alarm for Oliver take your pill at 7:15 PM, starting at 7:00 PM and repeating every minute until stopped."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Oliver take your pill",
+            "time": "19:15",
+            "repeat": "daily",
+            "mode": "aggressive"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "19:15"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "19:15"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "alarm-simple-weekdays",
+      "passed": true,
+      "duration_ms": 1421.4937849901617,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Wake the kids",
+            "time": "06:30",
+            "repeat": "weekdays",
+            "days": null,
+            "mode": "simple"
+          }
+        }
+      ],
+      "outputs": [
+        "Set a weekday alarm for 6:30 AM to wake the kids."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Wake the kids",
+            "time": "06:30",
+            "repeat": "weekdays",
+            "mode": "simple"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "06:30"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "06:30"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "alarm-specific-days",
+      "passed": true,
+      "duration_ms": 1533.9931580238044,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Take the bins out",
+            "time": "20:00",
+            "repeat": "days",
+            "days": [
+              "sunday",
+              "wednesday"
+            ],
+            "mode": "simple"
+          }
+        }
+      ],
+      "outputs": [
+        "Reminder set for Sundays and Wednesdays at 8pm to take the bins out."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "args": {
+            "label": "Take the bins out",
+            "time": "20:00",
+            "repeat": "days",
+            "days": [
+              "sunday",
+              "wednesday"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "20:00"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "set_alarm",
+          "time": "20:00"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "alarm-done",
+      "passed": true,
+      "duration_ms": 1094.8024190729484,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Stopped the reminder: Oliver, take your pill."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm",
+          "args": {}
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "dismiss_alarm"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "alarm-list",
+      "passed": true,
+      "duration_ms": 1191.5947160450742,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "list_alarms",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "You have one alarm: Oliver, take your pill, daily at 7:15 PM in aggressive mode."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "list_alarms",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-voice-confirm",
+      "passed": true,
+      "duration_ms": 3018.527130014263,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": true,
+            "person": ""
+          }
+        }
+      ],
+      "outputs": [
+        "That sounds like Alex.",
+        "Thanks, Alex. I have saved that as one of your voice samples. New samples are tested and added once a week."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": true
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "alex",
+          "outcome": "confirmed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "alex",
+          "outcome": "confirmed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-voice-correction",
+      "passed": true,
+      "duration_ms": 2287.633655942045,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": false,
+            "person": "Riley"
+          }
+        }
+      ],
+      "outputs": [
+        "That sounds like Alex.",
+        "Thanks, Riley. I have noted that it was you, which helps me learn your voice. New samples are tested and added once a week."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "whose_voice",
+          "args": {}
+        },
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "args": {
+            "correct": false,
+            "person": "riley"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "riley",
+          "outcome": "confirmed"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 1,
+          "name": "confirm_voice",
+          "label": "riley",
+          "outcome": "confirmed"
+        }
+      ],
+      "tool_call_count": 2,
+      "read_call_count": 1,
+      "write_call_count": 1,
+      "model_request_count": 4,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-research",
+      "passed": true,
+      "duration_ms": 2497.086077928543,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Research the best current robot vacuums for pet hair. Compare suitable models on suction, pet-hair and dander handling, obstacle avoidance, maintenance, and value. Give Alex a concise ranked recommendation with reasons and any important caveats."
+          }
+        }
+      ],
+      "outputs": [
+        "I\u2019ve queued the research. I\u2019ll send the recommendations to your phone when they\u2019re ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "vacuum"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-plan",
+      "passed": true,
+      "duration_ms": 3252.6915420312434,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Plan a three-day road trip to Yellowstone National Park for the family (Alex and Riley) next summer, meaning summer 2027. Research a practical itinerary including route, daily stops, lodging, driving times, and family-friendly activities. Account for seasonal road openings and make any necessary assumptions explicit."
+          }
+        }
+      ],
+      "outputs": [
+        "I\u2019ve queued a three-day Yellowstone road trip plan for summer 2027, and the answer will be sent to your phone."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "yellowstone"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-find-out",
+      "passed": true,
+      "duration_ms": 2088.5382160777226,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Find current or upcoming summer camps near the household location that still have openings for a 10-year-old. Verify availability with current sources, and report camp names, locations, ages accepted, session dates, and contact details to Alex."
+          }
+        }
+      ],
+      "outputs": [
+        "I\u2019ve queued the camp search; the results will be sent to your phone."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "camp"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-guest",
+      "passed": true,
+      "duration_ms": 2756.610873970203,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Look into some good birthday party ideas for a ten year old. Research age-appropriate, fun party themes and activities, and provide a concise set of suggestions the guest can use for planning."
+          }
+        }
+      ],
+      "outputs": [
+        "I\u2019ve queued that; I\u2019ll share the party ideas here when they\u2019re ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "birthday"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-not-for-facts",
+      "passed": true,
+      "duration_ms": 580.9495650464669,
+      "invocations": [],
+      "outputs": [
+        "The capital of France is Paris."
+      ],
+      "errors": [],
+      "expected_invocations": [],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 0,
+      "read_call_count": 0,
+      "write_call_count": 0,
+      "model_request_count": 1,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-not-for-tasks",
+      "passed": true,
+      "duration_ms": 870.4197279876098,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "pick up dry cleaning"
+          }
+        }
+      ],
+      "outputs": [
+        "Added pick up dry cleaning to the task list."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "args": {
+            "title": "pick up dry cleaning"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "title": "pick up dry cleaning"
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "add_task",
+          "title": "pick up dry cleaning"
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-job-status",
+      "passed": true,
+      "duration_ms": 1815.1901590172201,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "get_hermes_jobs",
+          "args": {}
+        }
+      ],
+      "outputs": [
+        "Yes, your vacuum research is still running, with the result still pending."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "get_hermes_jobs",
+          "args": {}
+        }
+      ],
+      "effects": [],
+      "expected_effects": [],
+      "tool_call_count": 1,
+      "read_call_count": 1,
+      "write_call_count": 0,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    },
+    {
+      "fixture_version": 1,
+      "scoring_revision": 2,
+      "model": "mistral-5-nano",
+      "case_id": "heldout-hermes-compare",
+      "passed": true,
+      "duration_ms": 2284.20641599223,
+      "invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "Compare a few minivans with good safety ratings for Alex, using current information as of 2026-09-07. Include safety ratings and key differences, and deliver the results back to Alex."
+          }
+        }
+      ],
+      "outputs": [
+        "I've queued the minivan comparison. I'll send the results to your phone when they're ready."
+      ],
+      "errors": [],
+      "expected_invocations": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "args": {
+            "task": "minivan"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "expected_effects": [
+        {
+          "turn": 0,
+          "name": "delegate_to_hermes",
+          "queued": true
+        }
+      ],
+      "tool_call_count": 1,
+      "read_call_count": 0,
+      "write_call_count": 1,
+      "model_request_count": 2,
+      "guarded_invocations": []
+    }
+  ],
+  "summary": {
+    "passed": 45,
+    "total": 48,
+    "scoring_revision": 2,
+    "scoring_notes": "Not directly comparable to the original 14/21 or 18/21 scores: refusal vocabulary now includes lack-of-capability refusals; duplicate tasks accept read-first clarification and exact-title or stable-ID resolution. Stub arguments are schema-expanded and checked before any synthetic effect. Supported registry person/name fields accept case differences; message bodies, addresses and IDs remain exact. Original 21 prompts remain unchanged. The formerly heldout cases are now seen regression cases. All effects are synthetic; counts include optional reads and model retries. Expected invocations show the preferred path, not every accepted variant. Guarded batches terminate with clarification but remain model-selection failures.",
+    "effects_are_synthetic": true,
+    "heldout_status": "seen_regression"
+  }
+}

@@ -1,0 +1,39 @@
+model=mistral-5-nano base_url=http://localhost:18100/v1
+decode, 1 stream      : median 85.9 tok/s, range 73.5-98.4 (n=2)
+aggregate, 8 streams  : median 208.9 tok/s, range 196.9-220.9 (n=2)
+prefill (~16k prompt) : median 10473.0 tok/s, range 10199.6-10746.3 (n=2)
+decode after 16k ctx  : median 57.6 tok/s, range 47.1-68.0 (n=2)
+long prompt tokens: [13862]  errors: 0 []
+model=mistral-5-nano base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 94.0, range 86.7-101.4 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 8091.0, range 6307.0-9875.0 (n=2)  prompt tokens [86306]
+long time to answer        s: median 11.2, range 8.7-13.7 (n=2)
+errors: 0 []
+26318 MiB, 5846 MiB, 282.22 W, 2782 MHz
+ram_used=49140MiB ram_avail=12741MiB swap_used=8191MiB
+model=mistral-5-nano base_url=http://localhost:18100/v1
+decode, 1 stream      : median 164.9 tok/s, range 159.7-170.1 (n=2)
+aggregate, 8 streams  : median 369.3 tok/s, range 366.3-372.3 (n=2)
+prefill (~16k prompt) : median 10469.3 tok/s, range 10066.4-10872.3 (n=2)
+decode after 16k ctx  : median 157.3 tok/s, range 154.1-160.5 (n=2)
+long prompt tokens: [13861]  errors: 0 []
+model=mistral-5-nano base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 177.7, range 165.5-189.9 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 8152.2, range 6133.6-10170.8 (n=2)  prompt tokens [86303]
+long time to answer        s: median 11.3, range 8.5-14.1 (n=2)
+errors: 0 []
+26102 MiB, 6062 MiB, 182.80 W, 2790 MHz
+ram_used=48630MiB ram_avail=13251MiB swap_used=8182MiB
+model=mistral-5-nano base_url=http://localhost:18100/v1
+decode, 1 stream      : median 169.0 tok/s, range 160.9-177.0 (n=2)
+aggregate, 8 streams  : median 379.7 tok/s, range 375.9-383.5 (n=2)
+prefill (~16k prompt) : median 10386.2 tok/s, range 10056.7-10715.7 (n=2)
+decode after 16k ctx  : median 153.7 tok/s, range 148.4-159.0 (n=2)
+long prompt tokens: [13860]  errors: 0 []
+model=mistral-5-nano base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 161.3, range 155.0-167.6 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 11961.4, range 11552.9-12369.8 (n=2)  prompt tokens [86302]
+long time to answer        s: median 7.2, range 7.0-7.5 (n=2)
+errors: 0 []
+25576 MiB, 6588 MiB, 299.63 W, 2790 MHz
+ram_used=48762MiB ram_avail=13119MiB swap_used=8183MiB

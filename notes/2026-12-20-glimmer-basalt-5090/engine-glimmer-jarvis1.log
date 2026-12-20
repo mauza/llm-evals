@@ -1,0 +1,512 @@
+12-20 05:08:02 basalt: system: Linux, CUDA driver 13.5 / runtime 13.0
+12-20 05:08:02 basalt: gpus: RTX 5090 (nvidia-smi 0)
+12-20 05:08:02 basalt load: planning
+12-20 05:08:02 basalt museglimmer: drafter: DFlash 2, 5 layers, blocks of 16, 1.74 GiB on the card as the release stores it
+12-20 05:08:03 basalt museglimmer: image encoder: 1.62 GiB staged in page-locked RAM, a request's pictures take 0.72 GiB of the card while they are read, 0.50 GiB of it lent by the prompt path's buffers
+12-20 05:08:03 basalt museglimmer: VRAM reserve: 3072 MiB (--vram-reserve-mib)
+12-20 05:08:03 basalt museglimmer: weights: 16.33 GiB of NVFP4 on the card as the release stores them (projections, embedding and head); context 262144 x 8 sessions, nvfp4 KV
+12-20 05:08:03 basalt load: total 17537525336
+12-20 05:08:03 basalt load: weights 0 17537525336
+12-20 05:08:03 basalt load: share cuda0 0 17537525336
+12-20 05:08:03 basalt load: stages cuda0
+12-20 05:08:03 basalt load: into cuda0
+12-20 05:08:03 basalt load: weights 184549376 17537525336
+12-20 05:08:03 basalt load: share cuda0 184549376 17537525336
+12-20 05:08:03 basalt load: weights 369098752 17537525336
+12-20 05:08:03 basalt load: share cuda0 369098752 17537525336
+12-20 05:08:03 basalt load: weights 553648128 17537525336
+12-20 05:08:03 basalt load: share cuda0 553648128 17537525336
+12-20 05:08:03 basalt load: weights 738197504 17537525336
+12-20 05:08:03 basalt load: share cuda0 738197504 17537525336
+12-20 05:08:03 basalt load: weights 924479492 17537525336
+12-20 05:08:03 basalt load: share cuda0 924479492 17537525336
+12-20 05:08:03 basalt load: weights 1109028868 17537525336
+12-20 05:08:03 basalt load: share cuda0 1109028868 17537525336
+12-20 05:08:03 basalt load: weights 1293578244 17537525336
+12-20 05:08:03 basalt load: share cuda0 1293578244 17537525336
+12-20 05:08:03 basalt load: weights 1478127620 17537525336
+12-20 05:08:03 basalt load: share cuda0 1478127620 17537525336
+12-20 05:08:03 basalt load: weights 1658200092 17537525336
+12-20 05:08:03 basalt load: share cuda0 1658200092 17537525336
+12-20 05:08:03 basalt load: weights 1845534748 17537525336
+12-20 05:08:03 basalt load: share cuda0 1845534748 17537525336
+12-20 05:08:03 basalt load: weights 2028527664 17537525336
+12-20 05:08:03 basalt load: share cuda0 2028527664 17537525336
+12-20 05:08:03 basalt load: weights 2210357320 17537525336
+12-20 05:08:03 basalt load: share cuda0 2210357320 17537525336
+12-20 05:08:03 basalt load: weights 2393432144 17537525336
+12-20 05:08:03 basalt load: share cuda0 2393432144 17537525336
+12-20 05:08:03 basalt load: weights 2575261800 17537525336
+12-20 05:08:03 basalt load: share cuda0 2575261800 17537525336
+12-20 05:08:03 basalt load: weights 2763710576 17537525336
+12-20 05:08:03 basalt load: share cuda0 2763710576 17537525336
+12-20 05:08:03 basalt load: weights 2949292164 17537525336
+12-20 05:08:03 basalt load: share cuda0 2949292164 17537525336
+12-20 05:08:03 basalt load: weights 3131121820 17537525336
+12-20 05:08:03 basalt load: share cuda0 3131121820 17537525336
+12-20 05:08:03 basalt load: weights 3314196644 17537525336
+12-20 05:08:03 basalt load: share cuda0 3314196644 17537525336
+12-20 05:08:03 basalt load: weights 3497959604 17537525336
+12-20 05:08:03 basalt load: share cuda0 3497959604 17537525336
+12-20 05:08:03 basalt load: weights 3687719108 17537525336
+12-20 05:08:03 basalt load: share cuda0 3687719108 17537525336
+12-20 05:08:03 basalt load: weights 3869352148 17537525336
+12-20 05:08:03 basalt load: share cuda0 3869352148 17537525336
+12-20 05:08:03 basalt load: weights 4050018540 17537525336
+12-20 05:08:03 basalt load: share cuda0 4050018540 17537525336
+12-20 05:08:03 basalt load: weights 4232126720 17537525336
+12-20 05:08:03 basalt load: share cuda0 4232126720 17537525336
+12-20 05:08:03 basalt load: weights 4413759756 17537525336
+12-20 05:08:03 basalt load: share cuda0 4413759756 17537525336
+12-20 05:08:03 basalt load: weights 4594426148 17537525336
+12-20 05:08:03 basalt load: share cuda0 4594426148 17537525336
+12-20 05:08:03 basalt load: weights 4776534328 17537525336
+12-20 05:08:03 basalt load: share cuda0 4776534328 17537525336
+12-20 05:08:03 basalt load: weights 4958167364 17537525336
+12-20 05:08:03 basalt load: share cuda0 4958167364 17537525336
+12-20 05:08:03 basalt load: weights 5138833756 17537525336
+12-20 05:08:03 basalt load: share cuda0 5138833756 17537525336
+12-20 05:08:03 basalt load: weights 5320941932 17537525336
+12-20 05:08:03 basalt load: share cuda0 5320941932 17537525336
+12-20 05:08:03 basalt load: weights 5502574972 17537525336
+12-20 05:08:03 basalt load: share cuda0 5502574972 17537525336
+12-20 05:08:03 basalt load: weights 5683241364 17537525336
+12-20 05:08:03 basalt load: share cuda0 5683241364 17537525336
+12-20 05:08:03 basalt load: weights 5865349544 17537525336
+12-20 05:08:03 basalt load: share cuda0 5865349544 17537525336
+12-20 05:08:03 basalt load: weights 6046982580 17537525336
+12-20 05:08:03 basalt load: share cuda0 6046982580 17537525336
+12-20 05:08:04 basalt load: weights 6227648972 17537525336
+12-20 05:08:04 basalt load: share cuda0 6227648972 17537525336
+12-20 05:08:04 basalt load: weights 6409757152 17537525336
+12-20 05:08:04 basalt load: share cuda0 6409757152 17537525336
+12-20 05:08:04 basalt load: weights 6591390188 17537525336
+12-20 05:08:04 basalt load: share cuda0 6591390188 17537525336
+12-20 05:08:04 basalt load: weights 6772056580 17537525336
+12-20 05:08:04 basalt load: share cuda0 6772056580 17537525336
+12-20 05:08:04 basalt load: weights 6954164760 17537525336
+12-20 05:08:04 basalt load: share cuda0 6954164760 17537525336
+12-20 05:08:04 basalt load: weights 7135797796 17537525336
+12-20 05:08:04 basalt load: share cuda0 7135797796 17537525336
+12-20 05:08:04 basalt load: weights 7316464188 17537525336
+12-20 05:08:04 basalt load: share cuda0 7316464188 17537525336
+12-20 05:08:04 basalt load: weights 7498572368 17537525336
+12-20 05:08:04 basalt load: share cuda0 7498572368 17537525336
+12-20 05:08:04 basalt load: weights 7680205404 17537525336
+12-20 05:08:04 basalt load: share cuda0 7680205404 17537525336
+12-20 05:08:04 basalt load: weights 7860871796 17537525336
+12-20 05:08:04 basalt load: share cuda0 7860871796 17537525336
+12-20 05:08:04 basalt load: weights 8042979972 17537525336
+12-20 05:08:04 basalt load: share cuda0 8042979972 17537525336
+12-20 05:08:04 basalt load: weights 8224613012 17537525336
+12-20 05:08:04 basalt load: share cuda0 8224613012 17537525336
+12-20 05:08:04 basalt load: weights 8405279404 17537525336
+12-20 05:08:04 basalt load: share cuda0 8405279404 17537525336
+12-20 05:08:04 basalt load: weights 8587387584 17537525336
+12-20 05:08:04 basalt load: share cuda0 8587387584 17537525336
+12-20 05:08:04 basalt load: weights 8769020620 17537525336
+12-20 05:08:04 basalt load: share cuda0 8769020620 17537525336
+12-20 05:08:04 basalt load: weights 8949687012 17537525336
+12-20 05:08:04 basalt load: share cuda0 8949687012 17537525336
+12-20 05:08:04 basalt load: weights 9131795192 17537525336
+12-20 05:08:04 basalt load: share cuda0 9131795192 17537525336
+12-20 05:08:04 basalt load: weights 9313428228 17537525336
+12-20 05:08:04 basalt load: share cuda0 9313428228 17537525336
+12-20 05:08:04 basalt load: weights 9494094620 17537525336
+12-20 05:08:04 basalt load: share cuda0 9494094620 17537525336
+12-20 05:08:04 basalt load: weights 9676202800 17537525336
+12-20 05:08:04 basalt load: share cuda0 9676202800 17537525336
+12-20 05:08:04 basalt load: weights 9857835836 17537525336
+12-20 05:08:04 basalt load: share cuda0 9857835836 17537525336
+12-20 05:08:04 basalt load: weights 10038502228 17537525336
+12-20 05:08:04 basalt load: share cuda0 10038502228 17537525336
+12-20 05:08:04 basalt load: weights 10220610408 17537525336
+12-20 05:08:04 basalt load: share cuda0 10220610408 17537525336
+12-20 05:08:04 basalt load: weights 10402243444 17537525336
+12-20 05:08:04 basalt load: share cuda0 10402243444 17537525336
+12-20 05:08:04 basalt load: weights 10582909832 17537525336
+12-20 05:08:04 basalt load: share cuda0 10582909832 17537525336
+12-20 05:08:04 basalt load: weights 10765018016 17537525336
+12-20 05:08:04 basalt load: share cuda0 10765018016 17537525336
+12-20 05:08:04 basalt load: weights 10946651052 17537525336
+12-20 05:08:04 basalt load: share cuda0 10946651052 17537525336
+12-20 05:08:04 basalt load: weights 11127317444 17537525336
+12-20 05:08:04 basalt load: share cuda0 11127317444 17537525336
+12-20 05:08:04 basalt load: weights 11309425624 17537525336
+12-20 05:08:04 basalt load: share cuda0 11309425624 17537525336
+12-20 05:08:04 basalt load: weights 11491058660 17537525336
+12-20 05:08:04 basalt load: share cuda0 11491058660 17537525336
+12-20 05:08:04 basalt load: weights 11671725052 17537525336
+12-20 05:08:04 basalt load: share cuda0 11671725052 17537525336
+12-20 05:08:04 basalt load: weights 11853833232 17537525336
+12-20 05:08:04 basalt load: share cuda0 11853833232 17537525336
+12-20 05:08:04 basalt load: weights 12035466268 17537525336
+12-20 05:08:04 basalt load: share cuda0 12035466268 17537525336
+12-20 05:08:04 basalt load: weights 12216132660 17537525336
+12-20 05:08:04 basalt load: share cuda0 12216132660 17537525336
+12-20 05:08:04 basalt load: weights 12398240836 17537525336
+12-20 05:08:04 basalt load: share cuda0 12398240836 17537525336
+12-20 05:08:04 basalt load: weights 12579873876 17537525336
+12-20 05:08:04 basalt load: share cuda0 12579873876 17537525336
+12-20 05:08:04 basalt load: weights 12760540268 17537525336
+12-20 05:08:04 basalt load: share cuda0 12760540268 17537525336
+12-20 05:08:04 basalt load: weights 12942648448 17537525336
+12-20 05:08:04 basalt load: share cuda0 12942648448 17537525336
+12-20 05:08:04 basalt load: weights 13124281484 17537525336
+12-20 05:08:04 basalt load: share cuda0 13124281484 17537525336
+12-20 05:08:04 basalt load: weights 13304947876 17537525336
+12-20 05:08:04 basalt load: share cuda0 13304947876 17537525336
+12-20 05:08:05 basalt load: weights 13487056056 17537525336
+12-20 05:08:05 basalt load: share cuda0 13487056056 17537525336
+12-20 05:08:05 basalt load: weights 13668689092 17537525336
+12-20 05:08:05 basalt load: share cuda0 13668689092 17537525336
+12-20 05:08:05 basalt load: weights 13849355484 17537525336
+12-20 05:08:05 basalt load: share cuda0 13849355484 17537525336
+12-20 05:08:05 basalt load: weights 14031463664 17537525336
+12-20 05:08:05 basalt load: share cuda0 14031463664 17537525336
+12-20 05:08:05 basalt load: weights 14213096700 17537525336
+12-20 05:08:05 basalt load: share cuda0 14213096700 17537525336
+12-20 05:08:05 basalt load: weights 14393763092 17537525336
+12-20 05:08:05 basalt load: share cuda0 14393763092 17537525336
+12-20 05:08:05 basalt load: weights 14575871268 17537525336
+12-20 05:08:05 basalt load: share cuda0 14575871268 17537525336
+12-20 05:08:05 basalt load: weights 14757504308 17537525336
+12-20 05:08:05 basalt load: share cuda0 14757504308 17537525336
+12-20 05:08:05 basalt load: weights 14938170700 17537525336
+12-20 05:08:05 basalt load: share cuda0 14938170700 17537525336
+12-20 05:08:05 basalt load: weights 15120278880 17537525336
+12-20 05:08:05 basalt load: share cuda0 15120278880 17537525336
+12-20 05:08:05 basalt load: weights 15301911916 17537525336
+12-20 05:08:05 basalt load: share cuda0 15301911916 17537525336
+12-20 05:08:05 basalt load: weights 15482578308 17537525336
+12-20 05:08:05 basalt load: share cuda0 15482578308 17537525336
+12-20 05:08:05 basalt load: weights 15664686488 17537525336
+12-20 05:08:05 basalt load: share cuda0 15664686488 17537525336
+12-20 05:08:05 basalt load: weights 15846319524 17537525336
+12-20 05:08:05 basalt load: share cuda0 15846319524 17537525336
+12-20 05:08:05 basalt load: weights 16026985916 17537525336
+12-20 05:08:05 basalt load: share cuda0 16026985916 17537525336
+12-20 05:08:05 basalt load: weights 16209094096 17537525336
+12-20 05:08:05 basalt load: share cuda0 16209094096 17537525336
+12-20 05:08:05 basalt load: weights 16390727132 17537525336
+12-20 05:08:05 basalt load: share cuda0 16390727132 17537525336
+12-20 05:08:05 basalt load: weights 16571393524 17537525336
+12-20 05:08:05 basalt load: share cuda0 16571393524 17537525336
+12-20 05:08:05 basalt load: weights 16753501704 17537525336
+12-20 05:08:05 basalt load: share cuda0 16753501704 17537525336
+12-20 05:08:05 basalt load: weights 16935134740 17537525336
+12-20 05:08:05 basalt load: share cuda0 16935134740 17537525336
+12-20 05:08:05 basalt load: weights 17115801132 17537525336
+12-20 05:08:05 basalt load: share cuda0 17115801132 17537525336
+12-20 05:08:05 basalt load: weights 17297909312 17537525336
+12-20 05:08:05 basalt load: share cuda0 17297909312 17537525336
+12-20 05:08:05 basalt load: weights 17479542348 17537525336
+12-20 05:08:05 basalt load: share cuda0 17479542348 17537525336
+12-20 05:08:05 basalt load: share cuda0 17537525336 17537525336
+12-20 05:08:05 basalt museglimmer: KV pool: 7.41 GiB for the running slots' logits (106 MiB each at least), rings and cells, 2124054 positions in all (3.7 KiB each)
+12-20 05:08:05 basalt load: weights 17537525336 17537525336
+12-20 05:08:05 basalt serve: checkpoint pool: 36 checkpoints of 78.0 MiB and one for a save, 2886 MiB page-locked
+12-20 05:08:05 basalt serve: 10801 MiB of VRAM free with everything loaded
+12-20 05:08:17 basalt batch: slot 0 takes 7384 tokens (copied in 0.6 ms)
+12-20 05:08:17 basalt serve: prompt 7384 tokens = 0 reused + 7384 read in 594 ms (12424.0 tok/s), net read in 594 ms (12424.5 tok/s), 18 generated in 89 ms (202.1 tok/s), drafts accepted 12 of 60, 2 checkpoints
+12-20 05:08:17 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.009 ms in grammar code (1.55 us/window)
+12-20 05:08:17 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:17 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 44 ms (1301.4 tok/s), net read in 42 ms (1356.4 tok/s), 36 generated in 131 ms (274.8 tok/s), drafts accepted 27 of 105, 2 checkpoints
+12-20 05:08:17 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.69 us/window)
+12-20 05:08:17 basalt batch: slot 0 takes 7384 tokens (copied in 0.3 ms)
+12-20 05:08:17 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1391.7 tok/s), net read in 40 ms (1453.5 tok/s), 50 generated in 177 ms (282.4 tok/s), drafts accepted 44 of 141, 2 checkpoints
+12-20 05:08:17 basalt grammar: 12 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.49 us/window)
+12-20 05:08:17 basalt batch: slot 0 takes 7385 tokens (copied in 0.2 ms)
+12-20 05:08:17 basalt serve: prompt 7385 tokens = 7326 reused + 59 read in 42 ms (1416.4 tok/s), net read in 40 ms (1479.3 tok/s), 68 generated in 127 ms (535.8 tok/s), drafts accepted 60 of 94, 2 checkpoints
+12-20 05:08:17 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.269 ms in grammar code (29.86 us/window)
+12-20 05:08:17 basalt batch: slot 0 takes 7480 tokens (copied in 0.0 ms)
+12-20 05:08:18 basalt serve: prompt 7480 tokens = 7452 reused + 28 read in 47 ms (592.4 tok/s), net read in 47 ms (592.6 tok/s), 25 generated in 84 ms (296.0 tok/s), drafts accepted 23 of 66, 3 checkpoints
+12-20 05:08:18 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.76 us/window)
+12-20 05:08:18 basalt batch: slot 0 takes 7385 tokens (copied in 0.3 ms)
+12-20 05:08:18 basalt serve: prompt 7385 tokens = 7326 reused + 59 read in 42 ms (1418.3 tok/s), net read in 40 ms (1481.5 tok/s), 69 generated in 127 ms (544.4 tok/s), drafts accepted 61 of 94, 2 checkpoints
+12-20 05:08:18 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.238 ms in grammar code (26.44 us/window)
+12-20 05:08:18 basalt batch: slot 0 takes 7483 tokens (copied in 0.0 ms)
+12-20 05:08:18 basalt serve: prompt 7483 tokens = 7453 reused + 30 read in 48 ms (621.1 tok/s), net read in 48 ms (621.3 tok/s), 26 generated in 84 ms (309.0 tok/s), drafts accepted 24 of 67, 3 checkpoints
+12-20 05:08:18 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.86 us/window)
+12-20 05:08:18 basalt batch: slot 0 takes 7393 tokens (copied in 0.3 ms)
+12-20 05:08:18 basalt serve: prompt 7393 tokens = 7326 reused + 67 read in 41 ms (1651.8 tok/s), net read in 39 ms (1727.5 tok/s), 158 generated in 311 ms (508.2 tok/s), drafts accepted 138 of 285, 2 checkpoints
+12-20 05:08:18 basalt grammar: 21 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.615 ms in grammar code (29.29 us/window)
+12-20 05:08:18 basalt batch: slot 0 takes 7582 tokens (copied in 0.0 ms)
+12-20 05:08:18 basalt serve: prompt 7582 tokens = 7550 reused + 32 read in 49 ms (659.8 tok/s), net read in 48 ms (660.0 tok/s), 25 generated in 71 ms (350.9 tok/s), drafts accepted 24 of 52, 3 checkpoints
+12-20 05:08:18 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.71 us/window)
+12-20 05:08:18 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:19 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1368.9 tok/s), net read in 40 ms (1430.0 tok/s), 78 generated in 145 ms (539.2 tok/s), drafts accepted 69 of 120, 2 checkpoints
+12-20 05:08:19 basalt grammar: 10 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.467 ms in grammar code (46.70 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7558 tokens (copied in 0.0 ms)
+12-20 05:08:19 basalt serve: prompt 7558 tokens = 7460 reused + 98 read in 40 ms (2470.0 tok/s), net read in 40 ms (2471.1 tok/s), 30 generated in 101 ms (296.8 tok/s), drafts accepted 24 of 81, 3 checkpoints
+12-20 05:08:19 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.81 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7644 tokens (copied in 0.0 ms)
+12-20 05:08:19 basalt serve: prompt 7644 tokens = 7587 reused + 57 read in 40 ms (1422.1 tok/s), net read in 40 ms (1422.8 tok/s), 131 generated in 238 ms (551.2 tok/s), drafts accepted 116 of 216, 4 checkpoints
+12-20 05:08:19 basalt grammar: 16 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.413 ms in grammar code (25.81 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7803 tokens (copied in 0.0 ms)
+12-20 05:08:19 basalt serve: prompt 7803 tokens = 7774 reused + 29 read in 49 ms (592.7 tok/s), net read in 49 ms (593.0 tok/s), 18 generated in 55 ms (326.3 tok/s), drafts accepted 20 of 45, 5 checkpoints
+12-20 05:08:19 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.54 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:19 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1369.3 tok/s), net read in 40 ms (1430.0 tok/s), 51 generated in 100 ms (510.5 tok/s), drafts accepted 45 of 75, 2 checkpoints
+12-20 05:08:19 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.301 ms in grammar code (42.99 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7460 tokens (copied in 0.0 ms)
+12-20 05:08:19 basalt serve: prompt 7460 tokens = 7433 reused + 27 read in 49 ms (553.5 tok/s), net read in 49 ms (553.7 tok/s), 20 generated in 54 ms (372.2 tok/s), drafts accepted 22 of 36, 3 checkpoints
+12-20 05:08:19 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.63 us/window)
+12-20 05:08:19 basalt batch: slot 0 takes 7386 tokens (copied in 0.2 ms)
+12-20 05:08:20 basalt serve: prompt 7386 tokens = 7326 reused + 60 read in 42 ms (1444.8 tok/s), net read in 40 ms (1509.2 tok/s), 80 generated in 163 ms (490.6 tok/s), drafts accepted 70 of 135, 2 checkpoints
+12-20 05:08:20 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.298 ms in grammar code (27.11 us/window)
+12-20 05:08:20 basalt batch: slot 0 takes 7493 tokens (copied in 0.0 ms)
+12-20 05:08:20 basalt serve: prompt 7493 tokens = 7465 reused + 28 read in 47 ms (594.3 tok/s), net read in 47 ms (594.6 tok/s), 19 generated in 37 ms (519.3 tok/s), drafts accepted 17 of 21, 3 checkpoints
+12-20 05:08:20 basalt grammar: 3 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (1.08 us/window)
+12-20 05:08:20 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:20 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1372.8 tok/s), net read in 40 ms (1433.6 tok/s), 85 generated in 176 ms (482.4 tok/s), drafts accepted 74 of 150, 2 checkpoints
+12-20 05:08:20 basalt grammar: 12 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.281 ms in grammar code (23.38 us/window)
+12-20 05:08:20 basalt batch: slot 0 takes 7495 tokens (copied in 0.0 ms)
+12-20 05:08:20 basalt serve: prompt 7495 tokens = 7467 reused + 28 read in 47 ms (594.5 tok/s), net read in 47 ms (594.7 tok/s), 25 generated in 114 ms (218.8 tok/s), drafts accepted 21 of 96, 3 checkpoints
+12-20 05:08:20 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.44 us/window)
+12-20 05:08:20 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:20 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1371.4 tok/s), net read in 40 ms (1432.6 tok/s), 61 generated in 114 ms (533.8 tok/s), drafts accepted 54 of 90, 2 checkpoints
+12-20 05:08:20 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.254 ms in grammar code (31.74 us/window)
+12-20 05:08:20 basalt batch: slot 0 takes 7471 tokens (copied in 0.0 ms)
+12-20 05:08:21 basalt serve: prompt 7471 tokens = 7443 reused + 28 read in 47 ms (594.6 tok/s), net read in 47 ms (594.8 tok/s), 41 generated in 164 ms (249.3 tok/s), drafts accepted 36 of 142, 3 checkpoints
+12-20 05:08:21 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.55 us/window)
+12-20 05:08:21 basalt batch: slot 0 takes 7386 tokens (copied in 0.2 ms)
+12-20 05:08:21 basalt serve: prompt 7386 tokens = 7326 reused + 60 read in 42 ms (1445.6 tok/s), net read in 40 ms (1510.2 tok/s), 78 generated in 129 ms (605.2 tok/s), drafts accepted 70 of 105, 2 checkpoints
+12-20 05:08:21 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.346 ms in grammar code (38.48 us/window)
+12-20 05:08:21 basalt batch: slot 0 takes 7491 tokens (copied in 0.0 ms)
+12-20 05:08:21 basalt serve: prompt 7491 tokens = 7463 reused + 28 read in 47 ms (594.4 tok/s), net read in 47 ms (594.7 tok/s), 19 generated in 38 ms (501.2 tok/s), drafts accepted 16 of 22, 3 checkpoints
+12-20 05:08:21 basalt grammar: 3 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.79 us/window)
+12-20 05:08:21 basalt batch: slot 0 takes 7384 tokens (copied in 0.3 ms)
+12-20 05:08:21 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1394.6 tok/s), net read in 40 ms (1457.0 tok/s), 80 generated in 162 ms (494.5 tok/s), drafts accepted 76 of 135, 2 checkpoints
+12-20 05:08:21 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.287 ms in grammar code (26.13 us/window)
+12-20 05:08:21 basalt batch: slot 0 takes 7488 tokens (copied in 0.0 ms)
+12-20 05:08:21 basalt serve: prompt 7488 tokens = 7463 reused + 25 read in 48 ms (518.4 tok/s), net read in 48 ms (518.6 tok/s), 20 generated in 69 ms (288.4 tok/s), drafts accepted 19 of 52, 3 checkpoints
+12-20 05:08:21 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.51 us/window)
+12-20 05:08:21 basalt batch: slot 0 takes 7382 tokens (copied in 0.2 ms)
+12-20 05:08:22 basalt serve: prompt 7382 tokens = 7326 reused + 56 read in 42 ms (1348.2 tok/s), net read in 40 ms (1408.0 tok/s), 150 generated in 555 ms (270.2 tok/s), drafts accepted 115 of 510, 2 checkpoints
+12-20 05:08:22 basalt grammar: 36 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.322 ms in grammar code (8.93 us/window)
+12-20 05:08:22 basalt batch: slot 0 takes 7590 tokens (copied in 0.0 ms)
+12-20 05:08:22 basalt serve: prompt 7590 tokens = 7531 reused + 59 read in 40 ms (1479.2 tok/s), net read in 40 ms (1479.8 tok/s), 27 generated in 85 ms (316.9 tok/s), drafts accepted 21 of 67, 3 checkpoints
+12-20 05:08:22 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.49 us/window)
+12-20 05:08:22 basalt batch: slot 0 takes 7673 tokens (copied in 0.0 ms)
+12-20 05:08:22 basalt serve: prompt 7673 tokens = 7616 reused + 57 read in 40 ms (1424.9 tok/s), net read in 40 ms (1425.6 tok/s), 74 generated in 160 ms (463.3 tok/s), drafts accepted 64 of 142, 4 checkpoints
+12-20 05:08:22 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.275 ms in grammar code (24.97 us/window)
+12-20 05:08:22 basalt batch: slot 0 takes 7772 tokens (copied in 0.0 ms)
+12-20 05:08:22 basalt serve: prompt 7772 tokens = 7746 reused + 26 read in 47 ms (547.4 tok/s), net read in 47 ms (547.6 tok/s), 16 generated in 38 ms (422.1 tok/s), drafts accepted 13 of 26, 5 checkpoints
+12-20 05:08:22 basalt grammar: 3 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.82 us/window)
+12-20 05:08:22 basalt batch: slot 0 takes 7390 tokens (copied in 0.2 ms)
+12-20 05:08:22 basalt serve: prompt 7390 tokens = 7326 reused + 64 read in 42 ms (1535.3 tok/s), net read in 40 ms (1603.8 tok/s), 99 generated in 174 ms (569.5 tok/s), drafts accepted 88 of 150, 2 checkpoints
+12-20 05:08:22 basalt grammar: 12 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.345 ms in grammar code (28.76 us/window)
+12-20 05:08:22 basalt batch: slot 0 takes 7513 tokens (copied in 0.0 ms)
+12-20 05:08:23 basalt serve: prompt 7513 tokens = 7488 reused + 25 read in 48 ms (518.0 tok/s), net read in 48 ms (518.2 tok/s), 16 generated in 38 ms (421.3 tok/s), drafts accepted 13 of 22, 3 checkpoints
+12-20 05:08:23 basalt grammar: 3 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (1.04 us/window)
+12-20 05:08:23 basalt batch: slot 1 takes 3047 tokens (copied in 0.1 ms)
+12-20 05:08:23 basalt serve: prompt 3048 tokens = 0 reused + 3048 read in 248 ms (12295.9 tok/s), net read in 248 ms (12296.7 tok/s), 96 generated in 355 ms (270.5 tok/s), drafts accepted 75 of 315, 2 checkpoints
+12-20 05:08:23 basalt grammar: 22 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.014 ms in grammar code (0.62 us/window)
+12-20 05:08:23 basalt batch: slot 0 takes 7390 tokens (copied in 0.3 ms)
+12-20 05:08:23 basalt serve: prompt 7390 tokens = 7326 reused + 64 read in 42 ms (1527.9 tok/s), net read in 40 ms (1595.7 tok/s), 62 generated in 145 ms (428.0 tok/s), drafts accepted 53 of 120, 2 checkpoints
+12-20 05:08:23 basalt grammar: 10 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.495 ms in grammar code (49.47 us/window)
+12-20 05:08:23 basalt batch: slot 0 takes 7489 tokens (copied in 0.0 ms)
+12-20 05:08:23 basalt serve: prompt 7489 tokens = 7451 reused + 38 read in 47 ms (807.7 tok/s), net read in 47 ms (808.0 tok/s), 33 generated in 101 ms (326.1 tok/s), drafts accepted 27 of 82, 3 checkpoints
+12-20 05:08:23 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.58 us/window)
+12-20 05:08:24 basalt batch: slot 0 takes 7391 tokens (copied in 0.3 ms)
+12-20 05:08:24 basalt serve: prompt 7391 tokens = 7326 reused + 65 read in 42 ms (1551.9 tok/s), net read in 40 ms (1620.2 tok/s), 112 generated in 207 ms (542.1 tok/s), drafts accepted 104 of 180, 2 checkpoints
+12-20 05:08:24 basalt grammar: 14 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.336 ms in grammar code (23.97 us/window)
+12-20 05:08:24 basalt batch: slot 0 takes 7538 tokens (copied in 0.0 ms)
+12-20 05:08:24 basalt serve: prompt 7538 tokens = 7502 reused + 36 read in 48 ms (750.3 tok/s), net read in 48 ms (750.6 tok/s), 22 generated in 53 ms (418.6 tok/s), drafts accepted 18 of 37, 3 checkpoints
+12-20 05:08:24 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.86 us/window)
+12-20 05:08:24 basalt batch: slot 0 takes 7390 tokens (copied in 0.2 ms)
+12-20 05:08:24 basalt serve: prompt 7390 tokens = 7326 reused + 64 read in 42 ms (1528.4 tok/s), net read in 40 ms (1595.9 tok/s), 155 generated in 396 ms (391.6 tok/s), drafts accepted 130 of 360, 2 checkpoints
+12-20 05:08:24 basalt grammar: 26 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.339 ms in grammar code (13.05 us/window)
+12-20 05:08:24 basalt batch: slot 0 takes 7580 tokens (copied in 0.0 ms)
+12-20 05:08:24 basalt serve: prompt 7580 tokens = 7544 reused + 36 read in 48 ms (749.1 tok/s), net read in 48 ms (749.4 tok/s), 23 generated in 84 ms (275.2 tok/s), drafts accepted 23 of 68, 3 checkpoints
+12-20 05:08:24 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.59 us/window)
+12-20 05:08:25 basalt batch: slot 0 takes 7399 tokens (copied in 0.3 ms)
+12-20 05:08:25 basalt serve: prompt 7399 tokens = 7326 reused + 73 read in 41 ms (1783.7 tok/s), net read in 39 ms (1864.6 tok/s), 115 generated in 206 ms (558.9 tok/s), drafts accepted 102 of 180, 2 checkpoints
+12-20 05:08:25 basalt grammar: 14 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.618 ms in grammar code (44.14 us/window)
+12-20 05:08:25 basalt batch: slot 0 takes 7559 tokens (copied in 0.0 ms)
+12-20 05:08:25 basalt serve: prompt 7559 tokens = 7513 reused + 46 read in 39 ms (1178.1 tok/s), net read in 39 ms (1179.0 tok/s), 24 generated in 54 ms (445.8 tok/s), drafts accepted 26 of 37, 3 checkpoints
+12-20 05:08:25 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.76 us/window)
+12-20 05:08:25 basalt batch: slot 0 takes 7383 tokens (copied in 0.3 ms)
+12-20 05:08:25 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1365.3 tok/s), net read in 40 ms (1425.7 tok/s), 96 generated in 191 ms (503.3 tok/s), drafts accepted 84 of 165, 2 checkpoints
+12-20 05:08:25 basalt grammar: 13 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.324 ms in grammar code (24.93 us/window)
+12-20 05:08:25 basalt batch: slot 0 takes 7516 tokens (copied in 0.0 ms)
+12-20 05:08:25 basalt serve: prompt 7516 tokens = 7478 reused + 38 read in 47 ms (805.3 tok/s), net read in 47 ms (805.6 tok/s), 30 generated in 67 ms (447.8 tok/s), drafts accepted 25 of 52, 3 checkpoints
+12-20 05:08:25 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.56 us/window)
+12-20 05:08:25 basalt batch: slot 0 takes 7391 tokens (copied in 0.2 ms)
+12-20 05:08:26 basalt serve: prompt 7391 tokens = 7326 reused + 65 read in 42 ms (1551.3 tok/s), net read in 40 ms (1619.7 tok/s), 150 generated in 365 ms (411.5 tok/s), drafts accepted 130 of 330, 2 checkpoints
+12-20 05:08:26 basalt grammar: 24 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.314 ms in grammar code (13.08 us/window)
+12-20 05:08:26 basalt batch: slot 0 takes 7576 tokens (copied in 0.0 ms)
+12-20 05:08:26 basalt serve: prompt 7576 tokens = 7540 reused + 36 read in 48 ms (749.9 tok/s), net read in 48 ms (750.2 tok/s), 21 generated in 68 ms (307.5 tok/s), drafts accepted 22 of 52, 3 checkpoints
+12-20 05:08:26 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.48 us/window)
+12-20 05:08:26 basalt batch: slot 0 takes 7400 tokens (copied in 0.3 ms)
+12-20 05:08:26 basalt serve: prompt 7400 tokens = 7326 reused + 74 read in 41 ms (1805.3 tok/s), net read in 39 ms (1886.8 tok/s), 125 generated in 237 ms (527.2 tok/s), drafts accepted 110 of 210, 2 checkpoints
+12-20 05:08:26 basalt grammar: 16 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.344 ms in grammar code (21.47 us/window)
+12-20 05:08:26 basalt batch: slot 0 takes 7560 tokens (copied in 0.0 ms)
+12-20 05:08:26 basalt serve: prompt 7560 tokens = 7524 reused + 36 read in 48 ms (749.9 tok/s), net read in 48 ms (750.1 tok/s), 23 generated in 69 ms (331.0 tok/s), drafts accepted 24 of 52, 3 checkpoints
+12-20 05:08:26 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.47 us/window)
+12-20 05:08:26 basalt batch: slot 0 takes 7392 tokens (copied in 0.2 ms)
+12-20 05:08:27 basalt serve: prompt 7392 tokens = 7326 reused + 66 read in 41 ms (1596.1 tok/s), net read in 40 ms (1667.4 tok/s), 188 generated in 568 ms (331.2 tok/s), drafts accepted 155 of 525, 2 checkpoints
+12-20 05:08:27 basalt grammar: 37 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.331 ms in grammar code (8.96 us/window)
+12-20 05:08:27 basalt batch: slot 0 takes 7615 tokens (copied in 0.0 ms)
+12-20 05:08:27 basalt serve: prompt 7615 tokens = 7579 reused + 36 read in 48 ms (752.7 tok/s), net read in 48 ms (753.0 tok/s), 22 generated in 85 ms (257.8 tok/s), drafts accepted 17 of 67, 3 checkpoints
+12-20 05:08:27 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.37 us/window)
+12-20 05:08:27 basalt batch: slot 0 takes 7390 tokens (copied in 0.3 ms)
+12-20 05:08:27 basalt serve: prompt 7390 tokens = 7326 reused + 64 read in 42 ms (1535.8 tok/s), net read in 40 ms (1603.7 tok/s), 107 generated in 222 ms (481.1 tok/s), drafts accepted 93 of 195, 2 checkpoints
+12-20 05:08:27 basalt grammar: 15 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.313 ms in grammar code (20.87 us/window)
+12-20 05:08:27 basalt batch: slot 0 takes 7528 tokens (copied in 0.0 ms)
+12-20 05:08:27 basalt serve: prompt 7528 tokens = 7496 reused + 32 read in 48 ms (661.6 tok/s), net read in 48 ms (661.9 tok/s), 21 generated in 101 ms (207.6 tok/s), drafts accepted 14 of 82, 3 checkpoints
+12-20 05:08:27 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.41 us/window)
+12-20 05:08:27 basalt batch: slot 0 takes 7387 tokens (copied in 0.2 ms)
+12-20 05:08:28 basalt serve: prompt 7387 tokens = 7326 reused + 61 read in 42 ms (1466.0 tok/s), net read in 40 ms (1531.0 tok/s), 87 generated in 192 ms (453.1 tok/s), drafts accepted 75 of 165, 2 checkpoints
+12-20 05:08:28 basalt grammar: 13 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.337 ms in grammar code (25.93 us/window)
+12-20 05:08:28 basalt batch: slot 0 takes 7498 tokens (copied in 0.0 ms)
+12-20 05:08:28 basalt serve: prompt 7498 tokens = 7473 reused + 25 read in 48 ms (517.7 tok/s), net read in 48 ms (517.9 tok/s), 20 generated in 68 ms (293.1 tok/s), drafts accepted 19 of 52, 3 checkpoints
+12-20 05:08:28 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.56 us/window)
+12-20 05:08:28 basalt batch: slot 0 takes 7385 tokens (copied in 0.2 ms)
+12-20 05:08:28 basalt serve: prompt 7385 tokens = 7326 reused + 59 read in 41 ms (1422.7 tok/s), net read in 40 ms (1485.8 tok/s), 136 generated in 397 ms (342.3 tok/s), drafts accepted 111 of 360, 2 checkpoints
+12-20 05:08:28 basalt grammar: 26 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.340 ms in grammar code (13.09 us/window)
+12-20 05:08:28 basalt batch: slot 0 takes 7546 tokens (copied in 0.0 ms)
+12-20 05:08:28 basalt serve: prompt 7546 tokens = 7520 reused + 26 read in 47 ms (548.6 tok/s), net read in 47 ms (548.9 tok/s), 26 generated in 101 ms (256.9 tok/s), drafts accepted 23 of 82, 3 checkpoints
+12-20 05:08:28 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.66 us/window)
+12-20 05:08:28 basalt batch: slot 0 takes 7384 tokens (copied in 0.3 ms)
+12-20 05:08:29 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1394.2 tok/s), net read in 40 ms (1456.7 tok/s), 191 generated in 572 ms (334.1 tok/s), drafts accepted 154 of 525, 2 checkpoints
+12-20 05:08:29 basalt grammar: 37 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.590 ms in grammar code (15.96 us/window)
+12-20 05:08:29 basalt batch: slot 0 takes 7610 tokens (copied in 0.0 ms)
+12-20 05:08:30 basalt serve: prompt 7610 tokens = 7574 reused + 36 read in 48 ms (752.2 tok/s), net read in 48 ms (752.6 tok/s), 104 generated in 449 ms (231.5 tok/s), drafts accepted 81 of 412, 3 checkpoints
+12-20 05:08:30 basalt grammar: 29 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.014 ms in grammar code (0.47 us/window)
+12-20 05:08:30 basalt batch: slot 0 takes 7777 tokens (copied in 0.0 ms)
+12-20 05:08:30 basalt serve: prompt 7777 tokens = 7713 reused + 64 read in 40 ms (1596.7 tok/s), net read in 40 ms (1597.8 tok/s), 145 generated in 430 ms (337.1 tok/s), drafts accepted 118 of 397, 4 checkpoints
+12-20 05:08:30 basalt grammar: 28 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.301 ms in grammar code (10.76 us/window)
+12-20 05:08:30 basalt batch: slot 0 takes 7979 tokens (copied in 0.0 ms)
+12-20 05:08:30 basalt serve: prompt 7979 tokens = 7921 reused + 58 read in 40 ms (1439.2 tok/s), net read in 40 ms (1440.1 tok/s), 77 generated in 157 ms (490.4 tok/s), drafts accepted 67 of 139, 5 checkpoints
+12-20 05:08:30 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.268 ms in grammar code (24.36 us/window)
+12-20 05:08:30 basalt batch: slot 0 takes 8082 tokens (copied in 0.0 ms)
+12-20 05:08:30 basalt serve: prompt 8082 tokens = 8055 reused + 27 read in 49 ms (551.2 tok/s), net read in 49 ms (551.5 tok/s), 27 generated in 102 ms (265.5 tok/s), drafts accepted 26 of 80, 5 checkpoints
+12-20 05:08:30 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.78 us/window)
+12-20 05:08:30 basalt batch: slot 0 takes 7388 tokens (copied in 0.3 ms)
+12-20 05:08:31 basalt serve: prompt 7388 tokens = 7326 reused + 62 read in 42 ms (1487.0 tok/s), net read in 40 ms (1556.4 tok/s), 103 generated in 237 ms (434.5 tok/s), drafts accepted 88 of 210, 2 checkpoints
+12-20 05:08:31 basalt grammar: 16 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.349 ms in grammar code (21.84 us/window)
+12-20 05:08:31 basalt batch: slot 0 takes 7515 tokens (copied in 0.0 ms)
+12-20 05:08:31 basalt serve: prompt 7515 tokens = 7490 reused + 25 read in 48 ms (517.9 tok/s), net read in 48 ms (518.1 tok/s), 17 generated in 69 ms (245.3 tok/s), drafts accepted 16 of 49, 3 checkpoints
+12-20 05:08:31 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.45 us/window)
+12-20 05:08:31 basalt batch: slot 1 takes 3047 tokens (copied in 0.1 ms)
+12-20 05:08:31 basalt serve: prompt 3048 tokens = 2987 reused + 61 read in 40 ms (1512.9 tok/s), net read in 38 ms (1586.7 tok/s), 152 generated in 437 ms (347.5 tok/s), drafts accepted 124 of 420, 2 checkpoints
+12-20 05:08:31 basalt grammar: 29 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.266 ms in grammar code (9.17 us/window)
+12-20 05:08:31 basalt batch: slot 1 takes 3234 tokens (copied in 0.0 ms)
+12-20 05:08:31 basalt serve: prompt 3235 tokens = 3199 reused + 36 read in 45 ms (807.0 tok/s), net read in 45 ms (807.3 tok/s), 46 generated in 149 ms (308.1 tok/s), drafts accepted 37 of 143, 3 checkpoints
+12-20 05:08:31 basalt grammar: 10 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.60 us/window)
+12-20 05:08:32 basalt batch: slot 0 takes 7386 tokens (copied in 0.3 ms)
+12-20 05:08:32 basalt serve: prompt 7386 tokens = 7326 reused + 60 read in 42 ms (1444.7 tok/s), net read in 40 ms (1509.1 tok/s), 94 generated in 224 ms (420.1 tok/s), drafts accepted 80 of 195, 2 checkpoints
+12-20 05:08:32 basalt grammar: 15 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.467 ms in grammar code (31.11 us/window)
+12-20 05:08:32 basalt batch: slot 0 takes 7507 tokens (copied in 0.0 ms)
+12-20 05:08:32 basalt serve: prompt 7507 tokens = 7479 reused + 28 read in 47 ms (593.9 tok/s), net read in 47 ms (594.2 tok/s), 28 generated in 117 ms (239.7 tok/s), drafts accepted 24 of 96, 3 checkpoints
+12-20 05:08:32 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.47 us/window)
+12-20 05:08:32 basalt batch: slot 0 takes 7386 tokens (copied in 0.2 ms)
+12-20 05:08:32 basalt serve: prompt 7386 tokens = 7326 reused + 60 read in 42 ms (1443.1 tok/s), net read in 40 ms (1507.5 tok/s), 133 generated in 334 ms (397.8 tok/s), drafts accepted 112 of 300, 2 checkpoints
+12-20 05:08:32 basalt grammar: 22 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.320 ms in grammar code (14.55 us/window)
+12-20 05:08:32 basalt batch: slot 0 takes 7554 tokens (copied in 0.0 ms)
+12-20 05:08:33 basalt serve: prompt 7554 tokens = 7518 reused + 36 read in 48 ms (753.2 tok/s), net read in 48 ms (753.4 tok/s), 87 generated in 403 ms (216.0 tok/s), drafts accepted 65 of 365, 3 checkpoints
+12-20 05:08:33 basalt grammar: 26 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.012 ms in grammar code (0.47 us/window)
+12-20 05:08:33 basalt batch: slot 0 takes 7384 tokens (copied in 0.3 ms)
+12-20 05:08:33 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1394.5 tok/s), net read in 40 ms (1457.4 tok/s), 16 generated in 85 ms (188.4 tok/s), drafts accepted 14 of 60, 2 checkpoints
+12-20 05:08:33 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.49 us/window)
+12-20 05:08:33 basalt batch: slot 0 takes 7403 tokens (copied in 0.2 ms)
+12-20 05:08:33 basalt serve: prompt 7403 tokens = 7326 reused + 77 read in 41 ms (1888.1 tok/s), net read in 39 ms (1974.1 tok/s), 159 generated in 251 ms (634.6 tok/s), drafts accepted 143 of 225, 2 checkpoints
+12-20 05:08:33 basalt grammar: 17 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.566 ms in grammar code (33.32 us/window)
+12-20 05:08:33 basalt batch: slot 0 takes 7618 tokens (copied in 0.0 ms)
+12-20 05:08:33 basalt serve: prompt 7618 tokens = 7561 reused + 57 read in 40 ms (1426.0 tok/s), net read in 40 ms (1426.7 tok/s), 48 generated in 166 ms (289.5 tok/s), drafts accepted 38 of 143, 3 checkpoints
+12-20 05:08:33 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.007 ms in grammar code (0.66 us/window)
+12-20 05:08:33 basalt batch: slot 0 takes 7395 tokens (copied in 0.2 ms)
+12-20 05:08:34 basalt serve: prompt 7395 tokens = 7326 reused + 69 read in 41 ms (1696.6 tok/s), net read in 39 ms (1773.5 tok/s), 144 generated in 236 ms (609.6 tok/s), drafts accepted 129 of 210, 2 checkpoints
+12-20 05:08:34 basalt grammar: 16 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.495 ms in grammar code (30.95 us/window)
+12-20 05:08:34 basalt batch: slot 0 takes 7577 tokens (copied in 0.0 ms)
+12-20 05:08:34 basalt serve: prompt 7577 tokens = 7538 reused + 39 read in 48 ms (807.4 tok/s), net read in 48 ms (807.7 tok/s), 27 generated in 70 ms (388.4 tok/s), drafts accepted 26 of 51, 3 checkpoints
+12-20 05:08:34 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.44 us/window)
+12-20 05:08:34 basalt batch: slot 0 takes 7396 tokens (copied in 0.2 ms)
+12-20 05:08:34 basalt serve: prompt 7396 tokens = 7326 reused + 70 read in 41 ms (1722.0 tok/s), net read in 39 ms (1800.4 tok/s), 175 generated in 330 ms (531.0 tok/s), drafts accepted 157 of 300, 2 checkpoints
+12-20 05:08:34 basalt grammar: 22 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.387 ms in grammar code (17.61 us/window)
+12-20 05:08:34 basalt batch: slot 0 takes 7613 tokens (copied in 0.0 ms)
+12-20 05:08:34 basalt serve: prompt 7613 tokens = 7570 reused + 43 read in 39 ms (1107.2 tok/s), net read in 39 ms (1107.7 tok/s), 29 generated in 85 ms (339.9 tok/s), drafts accepted 27 of 66, 3 checkpoints
+12-20 05:08:34 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.50 us/window)
+12-20 05:08:34 basalt batch: slot 0 takes 7383 tokens (copied in 0.2 ms)
+12-20 05:08:35 basalt serve: prompt 7383 tokens = 7326 reused + 57 read in 42 ms (1372.5 tok/s), net read in 40 ms (1433.6 tok/s), 59 generated in 97 ms (605.8 tok/s), drafts accepted 53 of 75, 2 checkpoints
+12-20 05:08:35 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.255 ms in grammar code (36.40 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7475 tokens (copied in 0.0 ms)
+12-20 05:08:35 basalt serve: prompt 7475 tokens = 7441 reused + 34 read in 48 ms (702.9 tok/s), net read in 48 ms (703.2 tok/s), 20 generated in 54 ms (372.5 tok/s), drafts accepted 17 of 36, 3 checkpoints
+12-20 05:08:35 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.55 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7385 tokens (copied in 0.2 ms)
+12-20 05:08:35 basalt serve: prompt 7385 tokens = 7326 reused + 59 read in 41 ms (1422.0 tok/s), net read in 40 ms (1485.4 tok/s), 57 generated in 114 ms (498.3 tok/s), drafts accepted 50 of 90, 2 checkpoints
+12-20 05:08:35 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.389 ms in grammar code (48.59 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7484 tokens (copied in 0.0 ms)
+12-20 05:08:35 basalt serve: prompt 7484 tokens = 7441 reused + 43 read in 39 ms (1110.7 tok/s), net read in 39 ms (1111.3 tok/s), 39 generated in 114 ms (340.8 tok/s), drafts accepted 32 of 96, 3 checkpoints
+12-20 05:08:35 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.60 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7384 tokens (copied in 0.2 ms)
+12-20 05:08:35 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1395.5 tok/s), net read in 40 ms (1457.5 tok/s), 65 generated in 146 ms (445.3 tok/s), drafts accepted 55 of 120, 2 checkpoints
+12-20 05:08:35 basalt grammar: 10 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.266 ms in grammar code (26.65 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7476 tokens (copied in 0.0 ms)
+12-20 05:08:35 basalt serve: prompt 7476 tokens = 7448 reused + 28 read in 47 ms (594.2 tok/s), net read in 47 ms (594.4 tok/s), 21 generated in 69 ms (304.4 tok/s), drafts accepted 20 of 53, 3 checkpoints
+12-20 05:08:35 basalt grammar: 5 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.64 us/window)
+12-20 05:08:35 basalt batch: slot 0 takes 7561 tokens (copied in 0.0 ms)
+12-20 05:08:36 basalt serve: prompt 7561 tokens = 7496 reused + 65 read in 40 ms (1621.6 tok/s), net read in 40 ms (1622.4 tok/s), 90 generated in 193 ms (465.7 tok/s), drafts accepted 80 of 173, 4 checkpoints
+12-20 05:08:36 basalt grammar: 13 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.270 ms in grammar code (20.74 us/window)
+12-20 05:08:36 basalt batch: slot 0 takes 7698 tokens (copied in 0.0 ms)
+12-20 05:08:36 basalt serve: prompt 7698 tokens = 7650 reused + 48 read in 39 ms (1230.9 tok/s), net read in 39 ms (1231.5 tok/s), 38 generated in 84 ms (453.1 tok/s), drafts accepted 38 of 69, 5 checkpoints
+12-20 05:08:36 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.62 us/window)
+12-20 05:08:36 basalt batch: slot 0 takes 7384 tokens (copied in 0.2 ms)
+12-20 05:08:36 basalt serve: prompt 7384 tokens = 7326 reused + 58 read in 42 ms (1394.3 tok/s), net read in 40 ms (1456.3 tok/s), 74 generated in 162 ms (457.7 tok/s), drafts accepted 64 of 135, 2 checkpoints
+12-20 05:08:36 basalt grammar: 11 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.273 ms in grammar code (24.81 us/window)
+12-20 05:08:36 basalt batch: slot 0 takes 7485 tokens (copied in 0.0 ms)
+12-20 05:08:36 basalt serve: prompt 7485 tokens = 7457 reused + 28 read in 47 ms (593.8 tok/s), net read in 47 ms (594.0 tok/s), 23 generated in 85 ms (271.3 tok/s), drafts accepted 18 of 68, 3 checkpoints
+12-20 05:08:36 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.52 us/window)
+12-20 05:08:36 basalt batch: slot 0 takes 7566 tokens (copied in 0.0 ms)
+12-20 05:08:36 basalt serve: prompt 7566 tokens = 7507 reused + 59 read in 40 ms (1478.3 tok/s), net read in 40 ms (1479.0 tok/s), 111 generated in 255 ms (434.6 tok/s), drafts accepted 98 of 233, 4 checkpoints
+12-20 05:08:36 basalt grammar: 17 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.302 ms in grammar code (17.74 us/window)
+12-20 05:08:36 basalt batch: slot 0 takes 7728 tokens (copied in 0.0 ms)
+12-20 05:08:37 basalt serve: prompt 7728 tokens = 7676 reused + 52 read in 40 ms (1301.1 tok/s), net read in 40 ms (1301.7 tok/s), 47 generated in 114 ms (412.5 tok/s), drafts accepted 47 of 98, 5 checkpoints
+12-20 05:08:37 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.77 us/window)
+12-20 05:08:37 basalt batch: slot 0 takes 7394 tokens (copied in 0.2 ms)
+12-20 05:08:37 basalt serve: prompt 7394 tokens = 7326 reused + 68 read in 41 ms (1672.5 tok/s), net read in 39 ms (1748.8 tok/s), 138 generated in 428 ms (322.2 tok/s), drafts accepted 111 of 390, 2 checkpoints
+12-20 05:08:37 basalt grammar: 28 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.305 ms in grammar code (10.90 us/window)
+12-20 05:08:37 basalt batch: slot 0 takes 7577 tokens (copied in 0.0 ms)
+12-20 05:08:37 basalt serve: prompt 7577 tokens = 7531 reused + 46 read in 39 ms (1182.7 tok/s), net read in 39 ms (1183.3 tok/s), 35 generated in 117 ms (298.8 tok/s), drafts accepted 28 of 97, 3 checkpoints
+12-20 05:08:37 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.55 us/window)
+12-20 05:08:37 basalt batch: slot 0 takes 7392 tokens (copied in 0.2 ms)
+12-20 05:08:38 basalt serve: prompt 7392 tokens = 7326 reused + 66 read in 41 ms (1603.1 tok/s), net read in 39 ms (1675.0 tok/s), 123 generated in 348 ms (353.8 tok/s), drafts accepted 100 of 315, 2 checkpoints
+12-20 05:08:38 basalt grammar: 23 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.300 ms in grammar code (13.04 us/window)
+12-20 05:08:38 basalt batch: slot 0 takes 7560 tokens (copied in 0.0 ms)
+12-20 05:08:38 basalt serve: prompt 7560 tokens = 7514 reused + 46 read in 39 ms (1183.1 tok/s), net read in 39 ms (1183.7 tok/s), 30 generated in 101 ms (296.5 tok/s), drafts accepted 29 of 82, 3 checkpoints
+12-20 05:08:38 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.56 us/window)
+12-20 05:08:38 basalt batch: slot 0 takes 7399 tokens (copied in 0.3 ms)
+12-20 05:08:38 basalt serve: prompt 7399 tokens = 7326 reused + 73 read in 41 ms (1793.0 tok/s), net read in 39 ms (1874.1 tok/s), 139 generated in 334 ms (416.6 tok/s), drafts accepted 117 of 300, 2 checkpoints
+12-20 05:08:38 basalt grammar: 22 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.306 ms in grammar code (13.90 us/window)
+12-20 05:08:38 basalt batch: slot 0 takes 7583 tokens (copied in 0.0 ms)
+12-20 05:08:38 basalt serve: prompt 7583 tokens = 7537 reused + 46 read in 39 ms (1182.8 tok/s), net read in 39 ms (1183.3 tok/s), 30 generated in 85 ms (350.9 tok/s), drafts accepted 24 of 67, 3 checkpoints
+12-20 05:08:38 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.003 ms in grammar code (0.56 us/window)
+12-20 05:08:39 basalt batch: slot 2 takes 7390 tokens (copied in 0.6 ms)
+12-20 05:08:39 basalt serve: prompt 7391 tokens = 0 reused + 7391 read in 577 ms (12817.7 tok/s), net read in 577 ms (12818.1 tok/s), 174 generated in 486 ms (358.3 tok/s), drafts accepted 144 of 450, 2 checkpoints
+12-20 05:08:39 basalt grammar: 31 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.515 ms in grammar code (16.62 us/window)
+12-20 05:08:39 basalt batch: slot 2 takes 7607 tokens (copied in 0.0 ms)
+12-20 05:08:39 basalt serve: prompt 7608 tokens = 7564 reused + 44 read in 41 ms (1071.2 tok/s), net read in 41 ms (1071.7 tok/s), 33 generated in 107 ms (309.5 tok/s), drafts accepted 26 of 97, 3 checkpoints
+12-20 05:08:39 basalt grammar: 7 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.004 ms in grammar code (0.57 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7385 tokens (copied in 0.2 ms)
+12-20 05:08:40 basalt serve: prompt 7385 tokens = 7326 reused + 59 read in 42 ms (1420.0 tok/s), net read in 40 ms (1483.2 tok/s), 18 generated in 85 ms (211.7 tok/s), drafts accepted 16 of 60, 2 checkpoints
+12-20 05:08:40 basalt grammar: 6 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.76 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7388 tokens (copied in 0.3 ms)
+12-20 05:08:40 basalt serve: prompt 7388 tokens = 7326 reused + 62 read in 42 ms (1489.0 tok/s), net read in 40 ms (1555.0 tok/s), 84 generated in 129 ms (650.9 tok/s), drafts accepted 76 of 105, 2 checkpoints
+12-20 05:08:40 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.449 ms in grammar code (49.90 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7498 tokens (copied in 0.0 ms)
+12-20 05:08:40 basalt serve: prompt 7498 tokens = 7471 reused + 27 read in 49 ms (555.9 tok/s), net read in 49 ms (556.1 tok/s), 18 generated in 54 ms (335.4 tok/s), drafts accepted 19 of 37, 3 checkpoints
+12-20 05:08:40 basalt grammar: 4 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.002 ms in grammar code (0.44 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7389 tokens (copied in 0.2 ms)
+12-20 05:08:40 basalt serve: prompt 7389 tokens = 7326 reused + 63 read in 42 ms (1512.8 tok/s), net read in 40 ms (1579.7 tok/s), 62 generated in 114 ms (541.7 tok/s), drafts accepted 55 of 90, 2 checkpoints
+12-20 05:08:40 basalt grammar: 8 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.262 ms in grammar code (32.79 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7498 tokens (copied in 0.0 ms)
+12-20 05:08:40 basalt serve: prompt 7498 tokens = 7450 reused + 48 read in 39 ms (1234.7 tok/s), net read in 39 ms (1235.2 tok/s), 38 generated in 133 ms (285.9 tok/s), drafts accepted 29 of 112, 3 checkpoints
+12-20 05:08:40 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.006 ms in grammar code (0.62 us/window)
+12-20 05:08:40 basalt batch: slot 0 takes 7394 tokens (copied in 0.2 ms)
+12-20 05:08:41 basalt serve: prompt 7394 tokens = 7326 reused + 68 read in 41 ms (1674.0 tok/s), net read in 39 ms (1750.6 tok/s), 126 generated in 366 ms (343.8 tok/s), drafts accepted 103 of 330, 2 checkpoints
+12-20 05:08:41 basalt grammar: 24 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.553 ms in grammar code (23.05 us/window)
+12-20 05:08:41 basalt batch: slot 0 takes 7565 tokens (copied in 0.0 ms)
+12-20 05:08:41 basalt serve: prompt 7565 tokens = 7519 reused + 46 read in 39 ms (1182.3 tok/s), net read in 39 ms (1183.1 tok/s), 34 generated in 133 ms (255.0 tok/s), drafts accepted 26 of 112, 3 checkpoints
+12-20 05:08:41 basalt grammar: 9 windows checked, 0 masked resamples, 0 drafts pruned, 0 forced, 0.005 ms in grammar code (0.51 us/window)

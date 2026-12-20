@@ -1,0 +1,263 @@
+12-20 04:53:46 basalt: system: Linux, CUDA driver 13.5 / runtime 13.0
+12-20 04:53:46 basalt: gpus: RTX 5090 (nvidia-smi 0)
+12-20 04:53:46 basalt load: planning
+12-20 04:53:46 basalt museglimmer: drafter: DFlash 2, 5 layers, blocks of 16, 1.74 GiB on the card as the release stores it
+12-20 04:53:47 basalt museglimmer: image encoder: 1.62 GiB staged in page-locked RAM, a request's pictures take 0.72 GiB of the card while they are read, 0.50 GiB of it lent by the prompt path's buffers
+12-20 04:53:47 basalt museglimmer: VRAM reserve: 3072 MiB (--vram-reserve-mib)
+12-20 04:53:47 basalt museglimmer: weights: 16.33 GiB of NVFP4 on the card as the release stores them (projections, embedding and head); context 262144 x 8 sessions, nvfp4 KV
+12-20 04:53:47 basalt load: total 17537525336
+12-20 04:53:47 basalt load: weights 0 17537525336
+12-20 04:53:47 basalt load: share cuda0 0 17537525336
+12-20 04:53:47 basalt load: stages cuda0
+12-20 04:53:47 basalt load: into cuda0
+12-20 04:53:47 basalt load: weights 184549376 17537525336
+12-20 04:53:47 basalt load: share cuda0 184549376 17537525336
+12-20 04:53:47 basalt load: weights 369098752 17537525336
+12-20 04:53:47 basalt load: share cuda0 369098752 17537525336
+12-20 04:53:47 basalt load: weights 553648128 17537525336
+12-20 04:53:47 basalt load: share cuda0 553648128 17537525336
+12-20 04:53:47 basalt load: weights 738197504 17537525336
+12-20 04:53:47 basalt load: share cuda0 738197504 17537525336
+12-20 04:53:47 basalt load: weights 924479492 17537525336
+12-20 04:53:47 basalt load: share cuda0 924479492 17537525336
+12-20 04:53:47 basalt load: weights 1109028868 17537525336
+12-20 04:53:47 basalt load: share cuda0 1109028868 17537525336
+12-20 04:53:47 basalt load: weights 1293578244 17537525336
+12-20 04:53:47 basalt load: share cuda0 1293578244 17537525336
+12-20 04:53:47 basalt load: weights 1478127620 17537525336
+12-20 04:53:47 basalt load: share cuda0 1478127620 17537525336
+12-20 04:53:47 basalt load: weights 1658200092 17537525336
+12-20 04:53:47 basalt load: share cuda0 1658200092 17537525336
+12-20 04:53:47 basalt load: weights 1845534748 17537525336
+12-20 04:53:47 basalt load: share cuda0 1845534748 17537525336
+12-20 04:53:47 basalt load: weights 2028527664 17537525336
+12-20 04:53:47 basalt load: share cuda0 2028527664 17537525336
+12-20 04:53:47 basalt load: weights 2210357320 17537525336
+12-20 04:53:47 basalt load: share cuda0 2210357320 17537525336
+12-20 04:53:47 basalt load: weights 2393432144 17537525336
+12-20 04:53:47 basalt load: share cuda0 2393432144 17537525336
+12-20 04:53:47 basalt load: weights 2575261800 17537525336
+12-20 04:53:47 basalt load: share cuda0 2575261800 17537525336
+12-20 04:53:47 basalt load: weights 2763710576 17537525336
+12-20 04:53:47 basalt load: share cuda0 2763710576 17537525336
+12-20 04:53:47 basalt load: weights 2949292164 17537525336
+12-20 04:53:47 basalt load: share cuda0 2949292164 17537525336
+12-20 04:53:48 basalt load: weights 3131121820 17537525336
+12-20 04:53:48 basalt load: share cuda0 3131121820 17537525336
+12-20 04:53:48 basalt load: weights 3314196644 17537525336
+12-20 04:53:48 basalt load: share cuda0 3314196644 17537525336
+12-20 04:53:48 basalt load: weights 3497959604 17537525336
+12-20 04:53:48 basalt load: share cuda0 3497959604 17537525336
+12-20 04:53:48 basalt load: weights 3687719112 17537525336
+12-20 04:53:48 basalt load: share cuda0 3687719112 17537525336
+12-20 04:53:48 basalt load: weights 3869352148 17537525336
+12-20 04:53:48 basalt load: share cuda0 3869352148 17537525336
+12-20 04:53:48 basalt load: weights 4050018540 17537525336
+12-20 04:53:48 basalt load: share cuda0 4050018540 17537525336
+12-20 04:53:48 basalt load: weights 4232126716 17537525336
+12-20 04:53:48 basalt load: share cuda0 4232126716 17537525336
+12-20 04:53:48 basalt load: weights 4413759756 17537525336
+12-20 04:53:48 basalt load: share cuda0 4413759756 17537525336
+12-20 04:53:48 basalt load: weights 4594426148 17537525336
+12-20 04:53:48 basalt load: share cuda0 4594426148 17537525336
+12-20 04:53:48 basalt load: weights 4776534328 17537525336
+12-20 04:53:48 basalt load: share cuda0 4776534328 17537525336
+12-20 04:53:48 basalt load: weights 4958167364 17537525336
+12-20 04:53:48 basalt load: share cuda0 4958167364 17537525336
+12-20 04:53:48 basalt load: weights 5138833756 17537525336
+12-20 04:53:48 basalt load: share cuda0 5138833756 17537525336
+12-20 04:53:48 basalt load: weights 5320941932 17537525336
+12-20 04:53:48 basalt load: share cuda0 5320941932 17537525336
+12-20 04:53:48 basalt load: weights 5502574972 17537525336
+12-20 04:53:48 basalt load: share cuda0 5502574972 17537525336
+12-20 04:53:48 basalt load: weights 5683241364 17537525336
+12-20 04:53:48 basalt load: share cuda0 5683241364 17537525336
+12-20 04:53:48 basalt load: weights 5865349544 17537525336
+12-20 04:53:48 basalt load: share cuda0 5865349544 17537525336
+12-20 04:53:48 basalt load: weights 6046982580 17537525336
+12-20 04:53:48 basalt load: share cuda0 6046982580 17537525336
+12-20 04:53:48 basalt load: weights 6227648972 17537525336
+12-20 04:53:48 basalt load: share cuda0 6227648972 17537525336
+12-20 04:53:48 basalt load: weights 6409757148 17537525336
+12-20 04:53:48 basalt load: share cuda0 6409757148 17537525336
+12-20 04:53:48 basalt load: weights 6591390188 17537525336
+12-20 04:53:48 basalt load: share cuda0 6591390188 17537525336
+12-20 04:53:48 basalt load: weights 6772056580 17537525336
+12-20 04:53:48 basalt load: share cuda0 6772056580 17537525336
+12-20 04:53:48 basalt load: weights 6954164760 17537525336
+12-20 04:53:48 basalt load: share cuda0 6954164760 17537525336
+12-20 04:53:48 basalt load: weights 7135797796 17537525336
+12-20 04:53:48 basalt load: share cuda0 7135797796 17537525336
+12-20 04:53:48 basalt load: weights 7316464188 17537525336
+12-20 04:53:48 basalt load: share cuda0 7316464188 17537525336
+12-20 04:53:48 basalt load: weights 7498572368 17537525336
+12-20 04:53:48 basalt load: share cuda0 7498572368 17537525336
+12-20 04:53:48 basalt load: weights 7680205404 17537525336
+12-20 04:53:48 basalt load: share cuda0 7680205404 17537525336
+12-20 04:53:48 basalt load: weights 7860871796 17537525336
+12-20 04:53:48 basalt load: share cuda0 7860871796 17537525336
+12-20 04:53:48 basalt load: weights 8042979972 17537525336
+12-20 04:53:48 basalt load: share cuda0 8042979972 17537525336
+12-20 04:53:48 basalt load: weights 8224613012 17537525336
+12-20 04:53:48 basalt load: share cuda0 8224613012 17537525336
+12-20 04:53:48 basalt load: weights 8405279404 17537525336
+12-20 04:53:48 basalt load: share cuda0 8405279404 17537525336
+12-20 04:53:48 basalt load: weights 8587387584 17537525336
+12-20 04:53:48 basalt load: share cuda0 8587387584 17537525336
+12-20 04:53:48 basalt load: weights 8769020620 17537525336
+12-20 04:53:48 basalt load: share cuda0 8769020620 17537525336
+12-20 04:53:48 basalt load: weights 8949687012 17537525336
+12-20 04:53:48 basalt load: share cuda0 8949687012 17537525336
+12-20 04:53:48 basalt load: weights 9131795192 17537525336
+12-20 04:53:48 basalt load: share cuda0 9131795192 17537525336
+12-20 04:53:48 basalt load: weights 9313428228 17537525336
+12-20 04:53:48 basalt load: share cuda0 9313428228 17537525336
+12-20 04:53:48 basalt load: weights 9494094620 17537525336
+12-20 04:53:48 basalt load: share cuda0 9494094620 17537525336
+12-20 04:53:48 basalt load: weights 9676202800 17537525336
+12-20 04:53:48 basalt load: share cuda0 9676202800 17537525336
+12-20 04:53:48 basalt load: weights 9857835836 17537525336
+12-20 04:53:48 basalt load: share cuda0 9857835836 17537525336
+12-20 04:53:48 basalt load: weights 10038502228 17537525336
+12-20 04:53:48 basalt load: share cuda0 10038502228 17537525336
+12-20 04:53:48 basalt load: weights 10220610408 17537525336
+12-20 04:53:48 basalt load: share cuda0 10220610408 17537525336
+12-20 04:53:48 basalt load: weights 10402243444 17537525336
+12-20 04:53:48 basalt load: share cuda0 10402243444 17537525336
+12-20 04:53:49 basalt load: weights 10582909836 17537525336
+12-20 04:53:49 basalt load: share cuda0 10582909836 17537525336
+12-20 04:53:49 basalt load: weights 10765018016 17537525336
+12-20 04:53:49 basalt load: share cuda0 10765018016 17537525336
+12-20 04:53:49 basalt load: weights 10946651052 17537525336
+12-20 04:53:49 basalt load: share cuda0 10946651052 17537525336
+12-20 04:53:49 basalt load: weights 11127317444 17537525336
+12-20 04:53:49 basalt load: share cuda0 11127317444 17537525336
+12-20 04:53:49 basalt load: weights 11309425624 17537525336
+12-20 04:53:49 basalt load: share cuda0 11309425624 17537525336
+12-20 04:53:49 basalt load: weights 11491058660 17537525336
+12-20 04:53:49 basalt load: share cuda0 11491058660 17537525336
+12-20 04:53:49 basalt load: weights 11671725052 17537525336
+12-20 04:53:49 basalt load: share cuda0 11671725052 17537525336
+12-20 04:53:49 basalt load: weights 11853833228 17537525336
+12-20 04:53:49 basalt load: share cuda0 11853833228 17537525336
+12-20 04:53:49 basalt load: weights 12035466268 17537525336
+12-20 04:53:49 basalt load: share cuda0 12035466268 17537525336
+12-20 04:53:49 basalt load: weights 12216132660 17537525336
+12-20 04:53:49 basalt load: share cuda0 12216132660 17537525336
+12-20 04:53:49 basalt load: weights 12398240840 17537525336
+12-20 04:53:49 basalt load: share cuda0 12398240840 17537525336
+12-20 04:53:49 basalt load: weights 12579873876 17537525336
+12-20 04:53:49 basalt load: share cuda0 12579873876 17537525336
+12-20 04:53:49 basalt load: weights 12760540264 17537525336
+12-20 04:53:49 basalt load: share cuda0 12760540264 17537525336
+12-20 04:53:49 basalt load: weights 12942648448 17537525336
+12-20 04:53:49 basalt load: share cuda0 12942648448 17537525336
+12-20 04:53:49 basalt load: weights 13124281484 17537525336
+12-20 04:53:49 basalt load: share cuda0 13124281484 17537525336
+12-20 04:53:49 basalt load: weights 13304947872 17537525336
+12-20 04:53:49 basalt load: share cuda0 13304947872 17537525336
+12-20 04:53:49 basalt load: weights 13487056052 17537525336
+12-20 04:53:49 basalt load: share cuda0 13487056052 17537525336
+12-20 04:53:49 basalt load: weights 13668689092 17537525336
+12-20 04:53:49 basalt load: share cuda0 13668689092 17537525336
+12-20 04:53:49 basalt load: weights 13849355484 17537525336
+12-20 04:53:49 basalt load: share cuda0 13849355484 17537525336
+12-20 04:53:49 basalt load: weights 14031463664 17537525336
+12-20 04:53:49 basalt load: share cuda0 14031463664 17537525336
+12-20 04:53:49 basalt load: weights 14213096700 17537525336
+12-20 04:53:49 basalt load: share cuda0 14213096700 17537525336
+12-20 04:53:49 basalt load: weights 14393763092 17537525336
+12-20 04:53:49 basalt load: share cuda0 14393763092 17537525336
+12-20 04:53:49 basalt load: weights 14575871268 17537525336
+12-20 04:53:49 basalt load: share cuda0 14575871268 17537525336
+12-20 04:53:49 basalt load: weights 14757504308 17537525336
+12-20 04:53:49 basalt load: share cuda0 14757504308 17537525336
+12-20 04:53:49 basalt load: weights 14938170700 17537525336
+12-20 04:53:49 basalt load: share cuda0 14938170700 17537525336
+12-20 04:53:49 basalt load: weights 15120278880 17537525336
+12-20 04:53:49 basalt load: share cuda0 15120278880 17537525336
+12-20 04:53:49 basalt load: weights 15301911916 17537525336
+12-20 04:53:49 basalt load: share cuda0 15301911916 17537525336
+12-20 04:53:49 basalt load: weights 15482578308 17537525336
+12-20 04:53:49 basalt load: share cuda0 15482578308 17537525336
+12-20 04:53:49 basalt load: weights 15664686488 17537525336
+12-20 04:53:49 basalt load: share cuda0 15664686488 17537525336
+12-20 04:53:49 basalt load: weights 15846319524 17537525336
+12-20 04:53:49 basalt load: share cuda0 15846319524 17537525336
+12-20 04:53:49 basalt load: weights 16026985916 17537525336
+12-20 04:53:49 basalt load: share cuda0 16026985916 17537525336
+12-20 04:53:49 basalt load: weights 16209094096 17537525336
+12-20 04:53:49 basalt load: share cuda0 16209094096 17537525336
+12-20 04:53:49 basalt load: weights 16390727132 17537525336
+12-20 04:53:49 basalt load: share cuda0 16390727132 17537525336
+12-20 04:53:49 basalt load: weights 16571393524 17537525336
+12-20 04:53:49 basalt load: share cuda0 16571393524 17537525336
+12-20 04:53:49 basalt load: weights 16753501704 17537525336
+12-20 04:53:49 basalt load: share cuda0 16753501704 17537525336
+12-20 04:53:49 basalt load: weights 16935134740 17537525336
+12-20 04:53:49 basalt load: share cuda0 16935134740 17537525336
+12-20 04:53:49 basalt load: weights 17115801132 17537525336
+12-20 04:53:49 basalt load: share cuda0 17115801132 17537525336
+12-20 04:53:49 basalt load: weights 17297909312 17537525336
+12-20 04:53:49 basalt load: share cuda0 17297909312 17537525336
+12-20 04:53:49 basalt load: weights 17479542348 17537525336
+12-20 04:53:49 basalt load: share cuda0 17479542348 17537525336
+12-20 04:53:49 basalt load: share cuda0 17537525336 17537525336
+12-20 04:53:49 basalt museglimmer: KV pool: 7.44 GiB for the running slots' logits (106 MiB each at least), rings and cells, 2134714 positions in all (3.7 KiB each)
+12-20 04:53:49 basalt load: weights 17537525336 17537525336
+12-20 04:53:50 basalt serve: checkpoint pool: 36 checkpoints of 78.0 MiB and one for a save, 2886 MiB page-locked
+12-20 04:53:50 basalt serve: 10839 MiB of VRAM free with everything loaded
+12-20 04:54:00 basalt batch: slot 0 takes 174 tokens (copied in 0.1 ms)
+12-20 04:54:00 basalt serve: prompt 174 tokens = 0 reused + 174 read in 59 ms (2972.5 tok/s), net read in 59 ms (2973.9 tok/s), 18 generated in 54 ms (334.4 tok/s), drafts accepted 14 of 30, 1 checkpoints (cancelled)
+12-20 04:54:00 basalt batch: slot 0 takes 195 tokens (copied in 0.0 ms)
+12-20 04:54:00 basalt serve: prompt 195 tokens = 191 reused + 4 read in 10 ms (397.1 tok/s), net read in 10 ms (398.0 tok/s), 11 generated in 103 ms (107.1 tok/s), drafts accepted 5 of 95, 1 checkpoints
+12-20 04:54:00 basalt batch: slot 1 takes 174 tokens (copied in 0.1 ms)
+12-20 04:54:03 basalt serve: prompt 175 tokens = 0 reused + 175 read in 32 ms (5388.5 tok/s), net read in 32 ms (5391.3 tok/s), 512 generated in 2688 ms (190.5 tok/s), drafts accepted 319 of 2895, 1 checkpoints
+12-20 04:54:03 basalt batch: slot 2 takes 173 tokens (copied in 0.2 ms)
+12-20 04:54:03 basalt batch: slot 3 takes 175 tokens (copied in 0.2 ms)
+12-20 04:54:03 basalt batch: slot 4 takes 174 tokens (copied in 0.1 ms)
+12-20 04:54:03 basalt batch: slot 5 takes 173 tokens (copied in 0.1 ms)
+12-20 04:54:03 basalt batch: slot 6 takes 173 tokens (copied in 0.1 ms)
+12-20 04:54:03 basalt batch: slot 7 takes 174 tokens (copied in 0.1 ms)
+12-20 04:54:03 basalt batch: slot 0 takes 174 tokens (copied in 0.0 ms)
+12-20 04:54:03 basalt batch: slot 1 takes 174 tokens (copied in 0.0 ms)
+12-20 04:54:09 basalt serve: prompt 174 tokens = 0 reused + 174 read in 32 ms (5360.9 tok/s), net read in 32 ms (5363.0 tok/s), 512 generated in 6215 ms (82.4 tok/s), drafts accepted 245 of 552, 1 checkpoints
+12-20 04:54:09 basalt serve: prompt 174 tokens = 0 reused + 174 read in 32 ms (5358.5 tok/s), net read in 32 ms (5372.9 tok/s), 512 generated in 6188 ms (82.7 tok/s), drafts accepted 242 of 564, 1 checkpoints
+12-20 04:54:09 basalt serve: prompt 175 tokens = 0 reused + 175 read in 33 ms (5335.1 tok/s), net read in 32 ms (5385.7 tok/s), 512 generated in 6145 ms (83.3 tok/s), drafts accepted 242 of 569, 1 checkpoints
+12-20 04:54:10 basalt serve: prompt 174 tokens = 0 reused + 174 read in 32 ms (5409.1 tok/s), net read in 32 ms (5412.9 tok/s), 512 generated in 6548 ms (78.2 tok/s), drafts accepted 233 of 595, 1 checkpoints
+12-20 04:54:10 basalt serve: prompt 176 tokens = 0 reused + 176 read in 33 ms (5395.6 tok/s), net read in 33 ms (5399.7 tok/s), 512 generated in 6537 ms (78.3 tok/s), drafts accepted 235 of 580, 1 checkpoints
+12-20 04:54:10 basalt serve: prompt 175 tokens = 0 reused + 175 read in 32 ms (5386.4 tok/s), net read in 32 ms (5389.1 tok/s), 512 generated in 6504 ms (78.7 tok/s), drafts accepted 233 of 582, 1 checkpoints
+12-20 04:54:10 basalt serve: prompt 174 tokens = 0 reused + 174 read in 32 ms (5364.2 tok/s), net read in 32 ms (5366.8 tok/s), 512 generated in 6471 ms (79.1 tok/s), drafts accepted 233 of 573, 1 checkpoints
+12-20 04:54:10 basalt serve: prompt 175 tokens = 0 reused + 175 read in 32 ms (5388.7 tok/s), net read in 32 ms (5391.2 tok/s), 512 generated in 6405 ms (79.9 tok/s), drafts accepted 233 of 581, 1 checkpoints
+12-20 04:54:11 basalt batch: slot 6 takes 13396 tokens (copied in 0.3 ms)
+12-20 04:54:12 basalt serve: prompt 13397 tokens = 0 reused + 13397 read in 969 ms (13821.5 tok/s), net read in 969 ms (13821.9 tok/s), 256 generated in 1647 ms (155.5 tok/s), drafts accepted 159 of 1455, 1 checkpoints
+12-20 04:54:12 basalt batch: slot 1 takes 172 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt serve: prompt 173 tokens = 0 reused + 173 read in 35 ms (4979.5 tok/s), net read in 34 ms (5038.5 tok/s), 512 generated in 2773 ms (184.6 tok/s), drafts accepted 315 of 2973, 1 checkpoints
+12-20 04:54:15 basalt batch: slot 0 takes 173 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 2 takes 176 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 7 takes 176 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 3 takes 174 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 4 takes 172 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 5 takes 173 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 6 takes 174 tokens (copied in 0.0 ms)
+12-20 04:54:15 basalt batch: slot 1 takes 176 tokens (copied in 0.0 ms)
+12-20 04:54:21 basalt serve: prompt 175 tokens = 0 reused + 175 read in 33 ms (5287.8 tok/s), net read in 32 ms (5408.2 tok/s), 512 generated in 6079 ms (84.2 tok/s), drafts accepted 248 of 553, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 177 tokens = 0 reused + 177 read in 33 ms (5421.2 tok/s), net read in 32 ms (5469.7 tok/s), 512 generated in 6345 ms (80.7 tok/s), drafts accepted 241 of 557, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 173 tokens = 0 reused + 173 read in 33 ms (5316.4 tok/s), net read in 32 ms (5363.6 tok/s), 512 generated in 6300 ms (81.3 tok/s), drafts accepted 240 of 572, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 177 tokens = 0 reused + 177 read in 33 ms (5398.8 tok/s), net read in 32 ms (5449.0 tok/s), 512 generated in 6456 ms (79.3 tok/s), drafts accepted 238 of 569, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 175 tokens = 0 reused + 175 read in 33 ms (5355.4 tok/s), net read in 32 ms (5404.3 tok/s), 512 generated in 6422 ms (79.7 tok/s), drafts accepted 235 of 577, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 173 tokens = 0 reused + 173 read in 34 ms (5051.6 tok/s), net read in 34 ms (5105.5 tok/s), 512 generated in 6600 ms (77.6 tok/s), drafts accepted 229 of 592, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 177 tokens = 0 reused + 177 read in 33 ms (5420.2 tok/s), net read in 32 ms (5470.4 tok/s), 512 generated in 6454 ms (79.3 tok/s), drafts accepted 223 of 584, 1 checkpoints
+12-20 04:54:22 basalt serve: prompt 174 tokens = 0 reused + 174 read in 33 ms (5338.0 tok/s), net read in 32 ms (5382.1 tok/s), 512 generated in 6592 ms (77.7 tok/s), drafts accepted 221 of 658, 1 checkpoints
+12-20 04:54:23 basalt batch: slot 6 takes 13395 tokens (copied in 0.2 ms)
+12-20 04:54:24 basalt serve: prompt 13396 tokens = 0 reused + 13396 read in 977 ms (13705.1 tok/s), net read in 977 ms (13705.5 tok/s), 256 generated in 1599 ms (160.1 tok/s), drafts accepted 162 of 1395, 1 checkpoints
+12-20 04:54:25 basalt batch: slot 7 takes 154 tokens (copied in 0.0 ms)
+12-20 04:54:25 basalt serve: prompt 155 tokens = 0 reused + 155 read in 32 ms (4814.2 tok/s), net read in 32 ms (4879.8 tok/s), 8 generated in 24 ms (332.9 tok/s), drafts accepted 7 of 15, 1 checkpoints
+12-20 04:54:25 basalt batch: slot 4 takes 204 tokens (copied in 0.0 ms)
+12-20 04:54:27 basalt serve: prompt 205 tokens = 0 reused + 205 read in 35 ms (5850.0 tok/s), net read in 35 ms (5904.3 tok/s), 1024 generated in 2271 ms (450.9 tok/s), drafts accepted 863 of 2444, 1 checkpoints
+12-20 04:54:38 basalt batch: slot 2 takes 82690 tokens (copied in 1.4 ms)
+12-20 04:54:38 basalt serve: prompt 82691 tokens = 0 reused + 82691 read in 10373 ms (7971.5 tok/s), net read in 10373 ms (7971.5 tok/s), 46 generated in 209 ms (219.8 tok/s), drafts accepted 41 of 114, 1 checkpoints
+12-20 04:54:38 basalt batch: slot 3 takes 206 tokens (copied in 0.0 ms)
+12-20 04:54:40 basalt serve: prompt 207 tokens = 0 reused + 207 read in 34 ms (6071.5 tok/s), net read in 34 ms (6140.6 tok/s), 1024 generated in 1987 ms (515.2 tok/s), drafts accepted 884 of 2134, 1 checkpoints
+12-20 04:54:50 basalt batch: slot 0 takes 82690 tokens (copied in 1.5 ms)
+12-20 04:54:50 basalt serve: prompt 82690 tokens = 0 reused + 82690 read in 10349 ms (7990.0 tok/s), net read in 10349 ms (7990.0 tok/s), 47 generated in 233 ms (201.8 tok/s), drafts accepted 41 of 120, 1 checkpoints

@@ -1,0 +1,6 @@
+receipt  want='29.54'    got='29.54' tok=105 PASS
+chart    want='Thu:47'   got='Thu:47' tok=66 PASS
+table    want='Provo'    got='Provo' tok=59 PASS
+shapes   want='7'        got='7' tok=83 PASS
+sign     want='4819'     got='4819' tok=72 PASS
+vision 5/5

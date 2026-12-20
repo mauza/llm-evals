@@ -1,0 +1,39 @@
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 188.9 tok/s, range 186.0-191.9 (n=2)
+aggregate, 8 streams  : median 608.2 tok/s, range 599.1-617.3 (n=2)
+prefill (~16k prompt) : median 13313.1 tok/s, range 13247.5-13378.7 (n=2)
+decode after 16k ctx  : median 160.0 tok/s, range 157.5-162.5 (n=2)
+long prompt tokens: [13397]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 488.1, range 455.3-520.9 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 7938.6, range 7935.6-7941.7 (n=2)  prompt tokens [82691]
+long time to answer        s: median 10.4, range 10.4-10.4 (n=2)
+errors: 0 []
+23198 MiB, 8966 MiB, 525.70 W, 2730 MHz
+ram_used=16974MiB ram_avail=44907MiB swap_used=8191MiB
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 189.2 tok/s, range 180.4-198.0 (n=2)
+aggregate, 8 streams  : median 601.4 tok/s, range 597.4-605.5 (n=2)
+prefill (~16k prompt) : median 12233.3 tok/s, range 12203.2-12263.4 (n=2)
+decode after 16k ctx  : median 174.6 tok/s, range 168.8-180.4 (n=2)
+long prompt tokens: [13397]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 486.1, range 480.7-491.5 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 7542.7, range 7532.1-7553.2 (n=2)  prompt tokens [82690]
+long time to answer        s: median 11.0, range 10.9-11.0 (n=2)
+errors: 0 []
+23200 MiB, 8964 MiB, 532.07 W, 2737 MHz
+ram_used=17078MiB ram_avail=44803MiB swap_used=8182MiB
+model=m base_url=http://localhost:18100/v1
+decode, 1 stream      : median 186.9 tok/s, range 184.6-189.2 (n=2)
+aggregate, 8 streams  : median 604.1 tok/s, range 600.8-607.3 (n=2)
+prefill (~16k prompt) : median 13321.8 tok/s, range 13290.0-13353.6 (n=2)
+decode after 16k ctx  : median 155.1 tok/s, range 145.7-164.4 (n=2)
+long prompt tokens: [13398]  errors: 0 []
+model=m base_url=http://localhost:18100/v1
+code decode, 1 stream  tok/s: median 514.8, range 499.1-530.5 (n=2)  tokens [1024, 1024]
+long prefill           tok/s: median 7976.6, range 7975.2-7977.9 (n=2)  prompt tokens [82691]
+long time to answer        s: median 10.4, range 10.4-10.4 (n=2)
+errors: 0 []
+23184 MiB, 8980 MiB, 520.85 W, 2730 MHz
+ram_used=16957MiB ram_avail=44924MiB swap_used=8182MiB

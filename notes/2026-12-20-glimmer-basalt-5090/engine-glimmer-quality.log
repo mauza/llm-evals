@@ -1,0 +1,655 @@
+12-20 05:01:15 basalt: system: Linux, CUDA driver 13.5 / runtime 13.0
+12-20 05:01:15 basalt: gpus: RTX 5090 (nvidia-smi 0)
+12-20 05:01:15 basalt load: planning
+12-20 05:01:15 basalt museglimmer: drafter: DFlash 2, 5 layers, blocks of 16, 1.74 GiB on the card as the release stores it
+12-20 05:01:16 basalt museglimmer: image encoder: 1.62 GiB staged in page-locked RAM, a request's pictures take 0.72 GiB of the card while they are read, 0.50 GiB of it lent by the prompt path's buffers
+12-20 05:01:16 basalt museglimmer: VRAM reserve: 3072 MiB (--vram-reserve-mib)
+12-20 05:01:16 basalt museglimmer: weights: 16.33 GiB of NVFP4 on the card as the release stores them (projections, embedding and head); context 262144 x 8 sessions, nvfp4 KV
+12-20 05:01:16 basalt load: total 17537525336
+12-20 05:01:16 basalt load: weights 0 17537525336
+12-20 05:01:16 basalt load: share cuda0 0 17537525336
+12-20 05:01:16 basalt load: stages cuda0
+12-20 05:01:16 basalt load: into cuda0
+12-20 05:01:16 basalt load: weights 184549376 17537525336
+12-20 05:01:16 basalt load: share cuda0 184549376 17537525336
+12-20 05:01:16 basalt load: weights 369098752 17537525336
+12-20 05:01:16 basalt load: share cuda0 369098752 17537525336
+12-20 05:01:16 basalt load: weights 553648128 17537525336
+12-20 05:01:16 basalt load: share cuda0 553648128 17537525336
+12-20 05:01:16 basalt load: weights 738197504 17537525336
+12-20 05:01:16 basalt load: share cuda0 738197504 17537525336
+12-20 05:01:16 basalt load: weights 924479492 17537525336
+12-20 05:01:16 basalt load: share cuda0 924479492 17537525336
+12-20 05:01:16 basalt load: weights 1109028868 17537525336
+12-20 05:01:16 basalt load: share cuda0 1109028868 17537525336
+12-20 05:01:16 basalt load: weights 1293578244 17537525336
+12-20 05:01:16 basalt load: share cuda0 1293578244 17537525336
+12-20 05:01:16 basalt load: weights 1478127620 17537525336
+12-20 05:01:16 basalt load: share cuda0 1478127620 17537525336
+12-20 05:01:16 basalt load: weights 1658200092 17537525336
+12-20 05:01:16 basalt load: share cuda0 1658200092 17537525336
+12-20 05:01:16 basalt load: weights 1845534748 17537525336
+12-20 05:01:16 basalt load: share cuda0 1845534748 17537525336
+12-20 05:01:16 basalt load: weights 2028527664 17537525336
+12-20 05:01:16 basalt load: share cuda0 2028527664 17537525336
+12-20 05:01:16 basalt load: weights 2210357320 17537525336
+12-20 05:01:16 basalt load: share cuda0 2210357320 17537525336
+12-20 05:01:16 basalt load: weights 2393432144 17537525336
+12-20 05:01:16 basalt load: share cuda0 2393432144 17537525336
+12-20 05:01:16 basalt load: weights 2575261800 17537525336
+12-20 05:01:16 basalt load: share cuda0 2575261800 17537525336
+12-20 05:01:16 basalt load: weights 2763710576 17537525336
+12-20 05:01:16 basalt load: share cuda0 2763710576 17537525336
+12-20 05:01:16 basalt load: weights 2949292164 17537525336
+12-20 05:01:16 basalt load: share cuda0 2949292164 17537525336
+12-20 05:01:16 basalt load: weights 3131121820 17537525336
+12-20 05:01:16 basalt load: share cuda0 3131121820 17537525336
+12-20 05:01:16 basalt load: weights 3314196644 17537525336
+12-20 05:01:16 basalt load: share cuda0 3314196644 17537525336
+12-20 05:01:16 basalt load: weights 3497959604 17537525336
+12-20 05:01:16 basalt load: share cuda0 3497959604 17537525336
+12-20 05:01:16 basalt load: weights 3687719112 17537525336
+12-20 05:01:16 basalt load: share cuda0 3687719112 17537525336
+12-20 05:01:16 basalt load: weights 3869352148 17537525336
+12-20 05:01:16 basalt load: share cuda0 3869352148 17537525336
+12-20 05:01:17 basalt load: weights 4050018540 17537525336
+12-20 05:01:17 basalt load: share cuda0 4050018540 17537525336
+12-20 05:01:17 basalt load: weights 4232126720 17537525336
+12-20 05:01:17 basalt load: share cuda0 4232126720 17537525336
+12-20 05:01:17 basalt load: weights 4413759756 17537525336
+12-20 05:01:17 basalt load: share cuda0 4413759756 17537525336
+12-20 05:01:17 basalt load: weights 4594426148 17537525336
+12-20 05:01:17 basalt load: share cuda0 4594426148 17537525336
+12-20 05:01:17 basalt load: weights 4776534328 17537525336
+12-20 05:01:17 basalt load: share cuda0 4776534328 17537525336
+12-20 05:01:17 basalt load: weights 4958167364 17537525336
+12-20 05:01:17 basalt load: share cuda0 4958167364 17537525336
+12-20 05:01:17 basalt load: weights 5138833756 17537525336
+12-20 05:01:17 basalt load: share cuda0 5138833756 17537525336
+12-20 05:01:17 basalt load: weights 5320941932 17537525336
+12-20 05:01:17 basalt load: share cuda0 5320941932 17537525336
+12-20 05:01:17 basalt load: weights 5502574972 17537525336
+12-20 05:01:17 basalt load: share cuda0 5502574972 17537525336
+12-20 05:01:17 basalt load: weights 5683241364 17537525336
+12-20 05:01:17 basalt load: share cuda0 5683241364 17537525336
+12-20 05:01:17 basalt load: weights 5865349544 17537525336
+12-20 05:01:17 basalt load: share cuda0 5865349544 17537525336
+12-20 05:01:17 basalt load: weights 6046982580 17537525336
+12-20 05:01:17 basalt load: share cuda0 6046982580 17537525336
+12-20 05:01:17 basalt load: weights 6227648972 17537525336
+12-20 05:01:17 basalt load: share cuda0 6227648972 17537525336
+12-20 05:01:17 basalt load: weights 6409757148 17537525336
+12-20 05:01:17 basalt load: share cuda0 6409757148 17537525336
+12-20 05:01:17 basalt load: weights 6591390188 17537525336
+12-20 05:01:17 basalt load: share cuda0 6591390188 17537525336
+12-20 05:01:17 basalt load: weights 6772056580 17537525336
+12-20 05:01:17 basalt load: share cuda0 6772056580 17537525336
+12-20 05:01:17 basalt load: weights 6954164760 17537525336
+12-20 05:01:17 basalt load: share cuda0 6954164760 17537525336
+12-20 05:01:17 basalt load: weights 7135797796 17537525336
+12-20 05:01:17 basalt load: share cuda0 7135797796 17537525336
+12-20 05:01:17 basalt load: weights 7316464188 17537525336
+12-20 05:01:17 basalt load: share cuda0 7316464188 17537525336
+12-20 05:01:17 basalt load: weights 7498572368 17537525336
+12-20 05:01:17 basalt load: share cuda0 7498572368 17537525336
+12-20 05:01:17 basalt load: weights 7680205404 17537525336
+12-20 05:01:17 basalt load: share cuda0 7680205404 17537525336
+12-20 05:01:17 basalt load: weights 7860871796 17537525336
+12-20 05:01:17 basalt load: share cuda0 7860871796 17537525336
+12-20 05:01:17 basalt load: weights 8042979976 17537525336
+12-20 05:01:17 basalt load: share cuda0 8042979976 17537525336
+12-20 05:01:17 basalt load: weights 8224613012 17537525336
+12-20 05:01:17 basalt load: share cuda0 8224613012 17537525336
+12-20 05:01:17 basalt load: weights 8405279404 17537525336
+12-20 05:01:17 basalt load: share cuda0 8405279404 17537525336
+12-20 05:01:17 basalt load: weights 8587387584 17537525336
+12-20 05:01:17 basalt load: share cuda0 8587387584 17537525336
+12-20 05:01:17 basalt load: weights 8769020620 17537525336
+12-20 05:01:17 basalt load: share cuda0 8769020620 17537525336
+12-20 05:01:17 basalt load: weights 8949687012 17537525336
+12-20 05:01:17 basalt load: share cuda0 8949687012 17537525336
+12-20 05:01:17 basalt load: weights 9131795192 17537525336
+12-20 05:01:17 basalt load: share cuda0 9131795192 17537525336
+12-20 05:01:17 basalt load: weights 9313428228 17537525336
+12-20 05:01:17 basalt load: share cuda0 9313428228 17537525336
+12-20 05:01:17 basalt load: weights 9494094620 17537525336
+12-20 05:01:17 basalt load: share cuda0 9494094620 17537525336
+12-20 05:01:17 basalt load: weights 9676202800 17537525336
+12-20 05:01:17 basalt load: share cuda0 9676202800 17537525336
+12-20 05:01:17 basalt load: weights 9857835836 17537525336
+12-20 05:01:17 basalt load: share cuda0 9857835836 17537525336
+12-20 05:01:17 basalt load: weights 10038502228 17537525336
+12-20 05:01:17 basalt load: share cuda0 10038502228 17537525336
+12-20 05:01:17 basalt load: weights 10220610408 17537525336
+12-20 05:01:17 basalt load: share cuda0 10220610408 17537525336
+12-20 05:01:17 basalt load: weights 10402243444 17537525336
+12-20 05:01:17 basalt load: share cuda0 10402243444 17537525336
+12-20 05:01:17 basalt load: weights 10582909832 17537525336
+12-20 05:01:17 basalt load: share cuda0 10582909832 17537525336
+12-20 05:01:17 basalt load: weights 10765018016 17537525336
+12-20 05:01:17 basalt load: share cuda0 10765018016 17537525336
+12-20 05:01:17 basalt load: weights 10946651052 17537525336
+12-20 05:01:17 basalt load: share cuda0 10946651052 17537525336
+12-20 05:01:17 basalt load: weights 11127317444 17537525336
+12-20 05:01:17 basalt load: share cuda0 11127317444 17537525336
+12-20 05:01:18 basalt load: weights 11309425624 17537525336
+12-20 05:01:18 basalt load: share cuda0 11309425624 17537525336
+12-20 05:01:18 basalt load: weights 11491058660 17537525336
+12-20 05:01:18 basalt load: share cuda0 11491058660 17537525336
+12-20 05:01:18 basalt load: weights 11671725052 17537525336
+12-20 05:01:18 basalt load: share cuda0 11671725052 17537525336
+12-20 05:01:18 basalt load: weights 11853833228 17537525336
+12-20 05:01:18 basalt load: share cuda0 11853833228 17537525336
+12-20 05:01:18 basalt load: weights 12035466268 17537525336
+12-20 05:01:18 basalt load: share cuda0 12035466268 17537525336
+12-20 05:01:18 basalt load: weights 12216132660 17537525336
+12-20 05:01:18 basalt load: share cuda0 12216132660 17537525336
+12-20 05:01:18 basalt load: weights 12398240840 17537525336
+12-20 05:01:18 basalt load: share cuda0 12398240840 17537525336
+12-20 05:01:18 basalt load: weights 12579873876 17537525336
+12-20 05:01:18 basalt load: share cuda0 12579873876 17537525336
+12-20 05:01:18 basalt load: weights 12760540268 17537525336
+12-20 05:01:18 basalt load: share cuda0 12760540268 17537525336
+12-20 05:01:18 basalt load: weights 12942648448 17537525336
+12-20 05:01:18 basalt load: share cuda0 12942648448 17537525336
+12-20 05:01:18 basalt load: weights 13124281484 17537525336
+12-20 05:01:18 basalt load: share cuda0 13124281484 17537525336
+12-20 05:01:18 basalt load: weights 13304947876 17537525336
+12-20 05:01:18 basalt load: share cuda0 13304947876 17537525336
+12-20 05:01:18 basalt load: weights 13487056056 17537525336
+12-20 05:01:18 basalt load: share cuda0 13487056056 17537525336
+12-20 05:01:18 basalt load: weights 13668689092 17537525336
+12-20 05:01:18 basalt load: share cuda0 13668689092 17537525336
+12-20 05:01:18 basalt load: weights 13849355484 17537525336
+12-20 05:01:18 basalt load: share cuda0 13849355484 17537525336
+12-20 05:01:18 basalt load: weights 14031463664 17537525336
+12-20 05:01:18 basalt load: share cuda0 14031463664 17537525336
+12-20 05:01:18 basalt load: weights 14213096700 17537525336
+12-20 05:01:18 basalt load: share cuda0 14213096700 17537525336
+12-20 05:01:18 basalt load: weights 14393763092 17537525336
+12-20 05:01:18 basalt load: share cuda0 14393763092 17537525336
+12-20 05:01:18 basalt load: weights 14575871268 17537525336
+12-20 05:01:18 basalt load: share cuda0 14575871268 17537525336
+12-20 05:01:18 basalt load: weights 14757504308 17537525336
+12-20 05:01:18 basalt load: share cuda0 14757504308 17537525336
+12-20 05:01:18 basalt load: weights 14938170700 17537525336
+12-20 05:01:18 basalt load: share cuda0 14938170700 17537525336
+12-20 05:01:18 basalt load: weights 15120278880 17537525336
+12-20 05:01:18 basalt load: share cuda0 15120278880 17537525336
+12-20 05:01:18 basalt load: weights 15301911916 17537525336
+12-20 05:01:18 basalt load: share cuda0 15301911916 17537525336
+12-20 05:01:18 basalt load: weights 15482578308 17537525336
+12-20 05:01:18 basalt load: share cuda0 15482578308 17537525336
+12-20 05:01:18 basalt load: weights 15664686488 17537525336
+12-20 05:01:18 basalt load: share cuda0 15664686488 17537525336
+12-20 05:01:18 basalt load: weights 15846319524 17537525336
+12-20 05:01:18 basalt load: share cuda0 15846319524 17537525336
+12-20 05:01:18 basalt load: weights 16026985916 17537525336
+12-20 05:01:18 basalt load: share cuda0 16026985916 17537525336
+12-20 05:01:18 basalt load: weights 16209094096 17537525336
+12-20 05:01:18 basalt load: share cuda0 16209094096 17537525336
+12-20 05:01:18 basalt load: weights 16390727132 17537525336
+12-20 05:01:18 basalt load: share cuda0 16390727132 17537525336
+12-20 05:01:18 basalt load: weights 16571393520 17537525336
+12-20 05:01:18 basalt load: share cuda0 16571393520 17537525336
+12-20 05:01:18 basalt load: weights 16753501704 17537525336
+12-20 05:01:18 basalt load: share cuda0 16753501704 17537525336
+12-20 05:01:18 basalt load: weights 16935134740 17537525336
+12-20 05:01:18 basalt load: share cuda0 16935134740 17537525336
+12-20 05:01:18 basalt load: weights 17115801132 17537525336
+12-20 05:01:18 basalt load: share cuda0 17115801132 17537525336
+12-20 05:01:18 basalt load: weights 17297909312 17537525336
+12-20 05:01:18 basalt load: share cuda0 17297909312 17537525336
+12-20 05:01:18 basalt load: weights 17479542348 17537525336
+12-20 05:01:18 basalt load: share cuda0 17479542348 17537525336
+12-20 05:01:18 basalt load: share cuda0 17537525336 17537525336
+12-20 05:01:18 basalt museglimmer: KV pool: 7.45 GiB for the running slots' logits (106 MiB each at least), rings and cells, 2135257 positions in all (3.7 KiB each)
+12-20 05:01:18 basalt load: weights 17537525336 17537525336
+12-20 05:01:19 basalt serve: checkpoint pool: 36 checkpoints of 78.0 MiB and one for a save, 2886 MiB page-locked
+12-20 05:01:19 basalt serve: 10841 MiB of VRAM free with everything loaded
+12-20 05:01:29 basalt batch: slot 0 takes 453 tokens (copied in 0.0 ms)
+12-20 05:01:30 basalt serve: prompt 453 tokens = 0 reused + 453 read in 72 ms (6280.9 tok/s), net read in 72 ms (6283.1 tok/s), 105 generated in 353 ms (297.6 tok/s), drafts accepted 83 of 354, 2 checkpoints
+12-20 05:01:30 basalt batch: slot 1 takes 494 tokens (copied in 0.0 ms)
+12-20 05:01:30 basalt serve: prompt 495 tokens = 0 reused + 495 read in 90 ms (5517.5 tok/s), net read in 90 ms (5518.7 tok/s), 66 generated in 135 ms (487.8 tok/s), drafts accepted 57 of 135, 2 checkpoints
+12-20 05:01:30 basalt batch: slot 2 takes 383 tokens (copied in 0.1 ms)
+12-20 05:01:30 basalt serve: prompt 384 tokens = 0 reused + 384 read in 82 ms (4671.8 tok/s), net read in 82 ms (4672.8 tok/s), 59 generated in 161 ms (365.5 tok/s), drafts accepted 53 of 165, 2 checkpoints
+12-20 05:01:31 basalt batch: slot 3 takes 462 tokens (copied in 0.0 ms)
+12-20 05:01:31 basalt serve: prompt 463 tokens = 0 reused + 463 read in 89 ms (5209.2 tok/s), net read in 89 ms (5210.3 tok/s), 83 generated in 204 ms (406.6 tok/s), drafts accepted 72 of 210, 2 checkpoints
+12-20 05:01:31 basalt batch: slot 4 takes 356 tokens (copied in 0.0 ms)
+12-20 05:01:31 basalt serve: prompt 357 tokens = 0 reused + 357 read in 83 ms (4318.8 tok/s), net read in 83 ms (4319.6 tok/s), 72 generated in 175 ms (412.3 tok/s), drafts accepted 59 of 180, 2 checkpoints
+12-20 05:01:32 basalt batch: slot 5 takes 251 tokens (copied in 0.1 ms)
+12-20 05:01:32 basalt batch: slot 6 takes 386 tokens (copied in 0.1 ms)
+12-20 05:01:32 basalt batch: slot 7 takes 381 tokens (copied in 0.1 ms)
+12-20 05:01:32 basalt batch: slot 0 takes 399 tokens (copied in 0.0 ms)
+12-20 05:01:32 basalt batch: slot 1 takes 271 tokens (copied in 0.0 ms)
+12-20 05:01:32 basalt batch: slot 2 takes 305 tokens (copied in 0.0 ms)
+12-20 05:01:32 basalt batch: slot 3 takes 357 tokens (copied in 0.0 ms)
+12-20 05:01:32 basalt batch: slot 4 takes 921 tokens (copied in 0.1 ms)
+12-20 05:01:33 basalt serve: prompt 272 tokens = 0 reused + 272 read in 39 ms (6949.7 tok/s), net read in 39 ms (6967.7 tok/s), 170 generated in 1391 ms (122.3 tok/s), drafts accepted 120 of 159, 1 checkpoints
+12-20 05:01:33 basalt batch: slot 1 takes 358 tokens (copied in 0.0 ms)
+12-20 05:01:33 basalt serve: prompt 358 tokens = 0 reused + 358 read in 40 ms (8878.1 tok/s), net read in 40 ms (8890.0 tok/s), 153 generated in 1497 ms (102.2 tok/s), drafts accepted 97 of 159, 1 checkpoints
+12-20 05:01:33 basalt serve: prompt 252 tokens = 0 reused + 252 read in 35 ms (7228.3 tok/s), net read in 35 ms (7236.4 tok/s), 187 generated in 1753 ms (106.7 tok/s), drafts accepted 131 of 163, 1 checkpoints
+12-20 05:01:34 basalt batch: slot 3 takes 382 tokens (copied in 0.0 ms)
+12-20 05:01:34 basalt batch: slot 5 takes 283 tokens (copied in 0.0 ms)
+12-20 05:01:34 basalt serve: prompt 387 tokens = 0 reused + 387 read in 42 ms (9223.1 tok/s), net read in 42 ms (9226.8 tok/s), 150 generated in 1857 ms (80.8 tok/s), drafts accepted 94 of 145, 1 checkpoints
+12-20 05:01:34 basalt batch: slot 6 takes 406 tokens (copied in 0.0 ms)
+12-20 05:01:34 basalt serve: prompt 382 tokens = 0 reused + 382 read in 41 ms (9286.0 tok/s), net read in 41 ms (9289.2 tok/s), 177 generated in 1981 ms (89.4 tok/s), drafts accepted 114 of 178, 1 checkpoints
+12-20 05:01:34 basalt batch: slot 7 takes 250 tokens (copied in 0.0 ms)
+12-20 05:01:34 basalt serve: prompt 284 tokens = 0 reused + 284 read in 39 ms (7251.2 tok/s), net read in 39 ms (7273.7 tok/s), 81 generated in 705 ms (115.0 tok/s), drafts accepted 59 of 74, 1 checkpoints
+12-20 05:01:34 basalt batch: slot 5 takes 309 tokens (copied in 0.0 ms)
+12-20 05:01:35 basalt serve: prompt 359 tokens = 0 reused + 359 read in 40 ms (8875.5 tok/s), net read in 40 ms (8881.4 tok/s), 134 generated in 1442 ms (92.9 tok/s), drafts accepted 82 of 131, 1 checkpoints
+12-20 05:01:35 basalt batch: slot 1 takes 525 tokens (copied in 0.0 ms)
+12-20 05:01:35 basalt serve: prompt 399 tokens = 0 reused + 399 read in 41 ms (9729.9 tok/s), net read in 41 ms (9765.5 tok/s), 299 generated in 3105 ms (96.3 tok/s), drafts accepted 190 of 291, 1 checkpoints
+12-20 05:01:35 basalt batch: slot 0 takes 292 tokens (copied in 0.0 ms)
+12-20 05:01:35 basalt serve: prompt 383 tokens = 0 reused + 383 read in 41 ms (9436.2 tok/s), net read in 41 ms (9441.2 tok/s), 176 generated in 1729 ms (101.8 tok/s), drafts accepted 114 of 159, 1 checkpoints
+12-20 05:01:35 basalt batch: slot 3 takes 340 tokens (copied in 0.0 ms)
+12-20 05:01:35 basalt serve: prompt 251 tokens = 0 reused + 251 read in 34 ms (7293.8 tok/s), net read in 34 ms (7321.5 tok/s), 188 generated in 1585 ms (118.6 tok/s), drafts accepted 129 of 163, 1 checkpoints
+12-20 05:01:36 basalt batch: slot 7 takes 329 tokens (copied in 0.0 ms)
+12-20 05:01:36 basalt serve: prompt 292 tokens = 0 reused + 292 read in 40 ms (7388.8 tok/s), net read in 39 ms (7425.8 tok/s), 89 generated in 692 ms (128.7 tok/s), drafts accepted 65 of 78, 1 checkpoints
+12-20 05:01:36 basalt batch: slot 0 takes 292 tokens (copied in 0.0 ms)
+12-20 05:01:36 basalt serve: prompt 407 tokens = 0 reused + 407 read in 41 ms (9881.8 tok/s), net read in 41 ms (9902.1 tok/s), 205 generated in 2130 ms (96.2 tok/s), drafts accepted 130 of 190, 1 checkpoints
+12-20 05:01:36 basalt batch: slot 6 takes 363 tokens (copied in 0.0 ms)
+12-20 05:01:36 basalt serve: prompt 306 tokens = 0 reused + 306 read in 39 ms (7768.3 tok/s), net read in 39 ms (7779.9 tok/s), 354 generated in 4248 ms (83.3 tok/s), drafts accepted 205 of 357, 1 checkpoints
+12-20 05:01:36 basalt batch: slot 2 takes 398 tokens (copied in 0.0 ms)
+12-20 05:01:37 basalt serve: prompt 526 tokens = 0 reused + 526 read in 51 ms (10251.0 tok/s), net read in 51 ms (10256.4 tok/s), 187 generated in 1765 ms (105.9 tok/s), drafts accepted 128 of 163, 1 checkpoints
+12-20 05:01:37 basalt batch: slot 1 takes 320 tokens (copied in 0.0 ms)
+12-20 05:01:37 basalt serve: prompt 292 tokens = 0 reused + 292 read in 39 ms (7432.2 tok/s), net read in 39 ms (7436.1 tok/s), 196 generated in 1399 ms (140.1 tok/s), drafts accepted 147 of 167, 1 checkpoints
+12-20 05:01:37 basalt batch: slot 0 takes 550 tokens (copied in 0.0 ms)
+12-20 05:01:38 basalt serve: prompt 310 tokens = 0 reused + 310 read in 40 ms (7833.6 tok/s), net read in 39 ms (7850.6 tok/s), 405 generated in 3489 ms (116.1 tok/s), drafts accepted 284 of 361, 1 checkpoints
+12-20 05:01:38 basalt serve: prompt 330 tokens = 0 reused + 330 read in 40 ms (8298.7 tok/s), net read in 40 ms (8312.9 tok/s), 286 generated in 2384 ms (120.0 tok/s), drafts accepted 204 of 257, 1 checkpoints
+12-20 05:01:38 basalt batch: slot 5 takes 474 tokens (copied in 0.0 ms)
+12-20 05:01:38 basalt batch: slot 7 takes 286 tokens (copied in 0.0 ms)
+12-20 05:01:39 basalt serve: prompt 321 tokens = 0 reused + 321 read in 40 ms (8096.0 tok/s), net read in 39 ms (8128.9 tok/s), 237 generated in 1864 ms (127.1 tok/s), drafts accepted 174 of 205, 1 checkpoints
+12-20 05:01:39 basalt batch: slot 1 takes 310 tokens (copied in 0.0 ms)
+12-20 05:01:39 basalt serve: prompt 341 tokens = 0 reused + 341 read in 40 ms (8511.4 tok/s), net read in 40 ms (8532.8 tok/s), 396 generated in 3430 ms (115.4 tok/s), drafts accepted 282 of 348, 1 checkpoints
+12-20 05:01:39 basalt batch: slot 3 takes 321 tokens (copied in 0.0 ms)
+12-20 05:01:39 basalt serve: prompt 364 tokens = 0 reused + 364 read in 41 ms (8962.2 tok/s), net read in 40 ms (8996.8 tok/s), 323 generated in 3309 ms (97.6 tok/s), drafts accepted 215 of 299, 1 checkpoints
+12-20 05:01:39 basalt batch: slot 6 takes 394 tokens (copied in 0.0 ms)
+12-20 05:01:39 basalt serve: prompt 399 tokens = 0 reused + 399 read in 41 ms (9684.9 tok/s), net read in 41 ms (9727.0 tok/s), 364 generated in 3096 ms (117.6 tok/s), drafts accepted 261 of 323, 1 checkpoints
+12-20 05:01:39 basalt batch: slot 2 takes 360 tokens (copied in 0.0 ms)
+12-20 05:01:39 basalt serve: prompt 550 tokens = 0 reused + 550 read in 52 ms (10647.8 tok/s), net read in 52 ms (10652.8 tok/s), 291 generated in 2234 ms (130.2 tok/s), drafts accepted 216 of 246, 1 checkpoints
+12-20 05:01:40 basalt batch: slot 0 takes 303 tokens (copied in 0.0 ms)
+12-20 05:01:41 basalt serve: prompt 311 tokens = 0 reused + 311 read in 40 ms (7846.7 tok/s), net read in 40 ms (7863.9 tok/s), 189 generated in 1931 ms (97.9 tok/s), drafts accepted 125 of 184, 1 checkpoints
+12-20 05:01:41 basalt batch: slot 1 takes 736 tokens (copied in 0.1 ms)
+12-20 05:01:41 basalt serve: prompt 361 tokens = 0 reused + 361 read in 41 ms (8874.8 tok/s), net read in 40 ms (8924.3 tok/s), 197 generated in 1362 ms (144.7 tok/s), drafts accepted 148 of 168, 1 checkpoints
+12-20 05:01:41 basalt batch: slot 2 takes 630 tokens (copied in 0.0 ms)
+12-20 05:01:41 basalt serve: prompt 287 tokens = 0 reused + 287 read in 39 ms (7319.6 tok/s), net read in 39 ms (7349.5 tok/s), 286 generated in 3053 ms (93.7 tok/s), drafts accepted 182 of 279, 1 checkpoints
+12-20 05:01:41 basalt batch: slot 7 takes 335 tokens (copied in 0.0 ms)
+12-20 05:01:42 basalt serve: prompt 395 tokens = 0 reused + 395 read in 41 ms (9559.5 tok/s), net read in 41 ms (9609.7 tok/s), 280 generated in 2206 ms (126.9 tok/s), drafts accepted 205 of 247, 1 checkpoints
+12-20 05:01:42 basalt batch: slot 6 takes 284 tokens (copied in 0.0 ms)
+12-20 05:01:42 basalt serve: prompt 322 tokens = 0 reused + 322 read in 40 ms (8104.8 tok/s), net read in 40 ms (8140.3 tok/s), 376 generated in 2942 ms (127.8 tok/s), drafts accepted 275 of 332, 1 checkpoints
+12-20 05:01:42 basalt batch: slot 3 takes 372 tokens (copied in 0.0 ms)
+12-20 05:01:42 basalt serve: prompt 303 tokens = 0 reused + 303 read in 40 ms (7649.1 tok/s), net read in 39 ms (7696.0 tok/s), 226 generated in 2740 ms (82.5 tok/s), drafts accepted 131 of 240, 1 checkpoints
+12-20 05:01:42 basalt batch: slot 0 takes 746 tokens (copied in 0.1 ms)
+12-20 05:01:43 basalt serve: prompt 737 tokens = 0 reused + 737 read in 55 ms (13520.2 tok/s), net read in 54 ms (13526.9 tok/s), 339 generated in 2651 ms (127.9 tok/s), drafts accepted 255 of 295, 1 checkpoints
+12-20 05:01:43 basalt batch: slot 1 takes 433 tokens (copied in 0.0 ms)
+12-20 05:01:44 basalt serve: prompt 285 tokens = 0 reused + 285 read in 39 ms (7238.2 tok/s), net read in 39 ms (7276.1 tok/s), 261 generated in 2120 ms (123.1 tok/s), drafts accepted 194 of 225, 1 checkpoints
+12-20 05:01:44 basalt batch: slot 6 takes 328 tokens (copied in 0.0 ms)
+12-20 05:01:44 basalt serve: prompt 631 tokens = 0 reused + 631 read in 53 ms (11837.8 tok/s), net read in 53 ms (11843.1 tok/s), 437 generated in 3207 ms (136.3 tok/s), drafts accepted 335 of 368, 1 checkpoints
+12-20 05:01:44 basalt batch: slot 2 takes 234 tokens (copied in 0.0 ms)
+12-20 05:01:44 basalt serve: prompt 336 tokens = 0 reused + 336 read in 40 ms (8404.2 tok/s), net read in 40 ms (8441.6 tok/s), 419 generated in 3295 ms (127.2 tok/s), drafts accepted 316 of 379, 1 checkpoints
+12-20 05:01:45 basalt batch: slot 7 takes 494 tokens (copied in 0.0 ms)
+12-20 05:01:45 basalt serve: prompt 922 tokens = 0 reused + 922 read in 69 ms (13381.8 tok/s), net read in 69 ms (13385.0 tok/s), 1364 generated in 13238 ms (103.0 tok/s), drafts accepted 916 of 1295, 1 checkpoints
+12-20 05:01:45 basalt batch: slot 4 takes 349 tokens (copied in 0.0 ms)
+12-20 05:01:46 basalt serve: prompt 373 tokens = 0 reused + 373 read in 41 ms (9144.0 tok/s), net read in 41 ms (9185.3 tok/s), 468 generated in 4179 ms (112.0 tok/s), drafts accepted 331 of 433, 1 checkpoints
+12-20 05:01:46 basalt batch: slot 3 takes 373 tokens (copied in 0.0 ms)
+12-20 05:01:46 basalt serve: prompt 235 tokens = 0 reused + 235 read in 34 ms (6819.5 tok/s), net read in 34 ms (6889.3 tok/s), 292 generated in 2263 ms (129.0 tok/s), drafts accepted 213 of 262, 1 checkpoints
+12-20 05:01:47 basalt batch: slot 2 takes 484 tokens (copied in 0.0 ms)
+12-20 05:01:47 basalt serve: prompt 746 tokens = 0 reused + 746 read in 56 ms (13277.6 tok/s), net read in 56 ms (13283.5 tok/s), 560 generated in 4248 ms (131.8 tok/s), drafts accepted 418 of 489, 1 checkpoints
+12-20 05:01:47 basalt batch: slot 0 takes 392 tokens (copied in 0.0 ms)
+12-20 05:01:47 basalt serve: prompt 475 tokens = 0 reused + 475 read in 43 ms (11158.8 tok/s), net read in 42 ms (11198.2 tok/s), 834 generated in 9434 ms (88.4 tok/s), drafts accepted 517 of 813, 1 checkpoints
+12-20 05:01:47 basalt serve: prompt 495 tokens = 0 reused + 495 read in 44 ms (11290.2 tok/s), net read in 44 ms (11335.7 tok/s), 254 generated in 2823 ms (90.0 tok/s), drafts accepted 152 of 257, 1 checkpoints
+12-20 05:01:47 basalt serve: prompt 329 tokens = 0 reused + 329 read in 40 ms (8247.4 tok/s), net read in 40 ms (8273.3 tok/s), 319 generated in 3590 ms (88.9 tok/s), drafts accepted 192 of 308, 1 checkpoints
+12-20 05:01:47 basalt batch: slot 7 takes 651 tokens (copied in 0.0 ms)
+12-20 05:01:48 basalt batch: slot 5 takes 333 tokens (copied in 0.0 ms)
+12-20 05:01:48 basalt batch: slot 6 takes 262 tokens (copied in 0.0 ms)
+12-20 05:01:48 basalt serve: prompt 374 tokens = 0 reused + 374 read in 41 ms (9133.9 tok/s), net read in 41 ms (9188.5 tok/s), 287 generated in 2200 ms (130.5 tok/s), drafts accepted 207 of 247, 1 checkpoints
+12-20 05:01:48 basalt batch: slot 3 takes 449 tokens (copied in 0.0 ms)
+12-20 05:01:50 basalt serve: prompt 392 tokens = 0 reused + 392 read in 42 ms (9443.5 tok/s), net read in 41 ms (9538.5 tok/s), 404 generated in 2954 ms (136.8 tok/s), drafts accepted 293 of 354, 1 checkpoints
+12-20 05:01:50 basalt batch: slot 0 takes 319 tokens (copied in 0.0 ms)
+12-20 05:01:50 basalt serve: prompt 263 tokens = 0 reused + 263 read in 39 ms (6717.1 tok/s), net read in 39 ms (6749.9 tok/s), 219 generated in 2285 ms (95.8 tok/s), drafts accepted 134 of 198, 1 checkpoints
+12-20 05:01:50 basalt batch: slot 6 takes 474 tokens (copied in 0.0 ms)
+12-20 05:01:50 basalt serve: prompt 450 tokens = 0 reused + 450 read in 42 ms (10657.9 tok/s), net read in 42 ms (10695.9 tok/s), 155 generated in 1630 ms (95.1 tok/s), drafts accepted 97 of 149, 1 checkpoints
+12-20 05:01:50 basalt batch: slot 3 takes 308 tokens (copied in 0.0 ms)
+12-20 05:01:51 basalt serve: prompt 334 tokens = 0 reused + 334 read in 40 ms (8281.2 tok/s), net read in 40 ms (8389.2 tok/s), 288 generated in 2986 ms (96.5 tok/s), drafts accepted 180 of 281, 1 checkpoints
+12-20 05:01:51 basalt batch: slot 5 takes 312 tokens (copied in 0.0 ms)
+12-20 05:01:51 basalt serve: prompt 350 tokens = 0 reused + 350 read in 41 ms (8486.3 tok/s), net read in 40 ms (8657.1 tok/s), 714 generated in 5480 ms (130.3 tok/s), drafts accepted 518 of 636, 1 checkpoints
+12-20 05:01:51 basalt batch: slot 4 takes 378 tokens (copied in 0.0 ms)
+12-20 05:01:52 basalt serve: prompt 319 tokens = 0 reused + 319 read in 40 ms (7994.2 tok/s), net read in 40 ms (8045.7 tok/s), 196 generated in 2334 ms (84.0 tok/s), drafts accepted 115 of 196, 1 checkpoints
+12-20 05:01:52 basalt batch: slot 0 takes 356 tokens (copied in 0.0 ms)
+12-20 05:01:52 basalt serve: prompt 434 tokens = 0 reused + 434 read in 42 ms (10387.5 tok/s), net read in 42 ms (10454.4 tok/s), 982 generated in 8765 ms (112.0 tok/s), drafts accepted 678 of 901, 1 checkpoints
+12-20 05:01:52 basalt batch: slot 1 takes 293 tokens (copied in 0.0 ms)
+12-20 05:01:54 basalt serve: prompt 475 tokens = 0 reused + 475 read in 42 ms (11216.2 tok/s), net read in 42 ms (11221.3 tok/s), 471 generated in 3987 ms (118.1 tok/s), drafts accepted 329 of 428, 1 checkpoints
+12-20 05:01:54 basalt batch: slot 6 takes 344 tokens (copied in 0.0 ms)
+12-20 05:01:54 basalt serve: prompt 294 tokens = 0 reused + 294 read in 40 ms (7361.4 tok/s), net read in 39 ms (7454.1 tok/s), 216 generated in 1729 ms (124.9 tok/s), drafts accepted 152 of 194, 1 checkpoints
+12-20 05:01:54 basalt serve: prompt 379 tokens = 0 reused + 379 read in 41 ms (9239.6 tok/s), net read in 41 ms (9323.1 tok/s), 419 generated in 3162 ms (132.5 tok/s), drafts accepted 305 of 355, 1 checkpoints
+12-20 05:01:54 basalt batch: slot 1 takes 271 tokens (copied in 0.0 ms)
+12-20 05:01:54 basalt batch: slot 4 takes 334 tokens (copied in 0.0 ms)
+12-20 05:01:54 basalt serve: prompt 309 tokens = 0 reused + 309 read in 40 ms (7776.2 tok/s), net read in 40 ms (7798.7 tok/s), 482 generated in 4186 ms (115.1 tok/s), drafts accepted 335 of 420, 1 checkpoints
+12-20 05:01:54 basalt batch: slot 3 takes 258 tokens (copied in 0.0 ms)
+12-20 05:01:55 basalt serve: prompt 652 tokens = 0 reused + 652 read in 53 ms (12380.1 tok/s), net read in 53 ms (12407.7 tok/s), 832 generated in 7229 ms (115.1 tok/s), drafts accepted 580 of 747, 1 checkpoints
+12-20 05:01:55 basalt batch: slot 7 takes 248 tokens (copied in 0.0 ms)
+12-20 05:01:55 basalt serve: prompt 356 tokens = 0 reused + 356 read in 41 ms (8780.3 tok/s), net read in 40 ms (8801.5 tok/s), 267 generated in 2997 ms (89.1 tok/s), drafts accepted 161 of 264, 1 checkpoints
+12-20 05:01:55 basalt batch: slot 0 takes 283 tokens (copied in 0.0 ms)
+12-20 05:01:55 basalt serve: prompt 272 tokens = 0 reused + 272 read in 39 ms (6940.3 tok/s), net read in 39 ms (6943.2 tok/s), 112 generated in 1212 ms (92.4 tok/s), drafts accepted 73 of 112, 1 checkpoints
+12-20 05:01:55 basalt batch: slot 1 takes 311 tokens (copied in 0.0 ms)
+12-20 05:01:56 basalt serve: prompt 313 tokens = 0 reused + 313 read in 40 ms (7848.8 tok/s), net read in 40 ms (7891.2 tok/s), 498 generated in 5096 ms (97.7 tok/s), drafts accepted 321 of 470, 1 checkpoints
+12-20 05:01:56 basalt serve: prompt 335 tokens = 0 reused + 335 read in 40 ms (8360.0 tok/s), net read in 40 ms (8415.1 tok/s), 180 generated in 1507 ms (119.5 tok/s), drafts accepted 132 of 167, 1 checkpoints
+12-20 05:01:56 basalt batch: slot 5 takes 271 tokens (copied in 0.0 ms)
+12-20 05:01:56 basalt batch: slot 4 takes 300 tokens (copied in 0.0 ms)
+12-20 05:01:56 basalt serve: prompt 345 tokens = 0 reused + 345 read in 41 ms (8430.4 tok/s), net read in 41 ms (8502.5 tok/s), 284 generated in 2267 ms (125.3 tok/s), drafts accepted 206 of 249, 1 checkpoints
+12-20 05:01:56 basalt batch: slot 6 takes 340 tokens (copied in 0.0 ms)
+12-20 05:01:57 basalt serve: prompt 283 tokens = 0 reused + 283 read in 39 ms (7205.1 tok/s), net read in 39 ms (7236.3 tok/s), 140 generated in 1557 ms (89.9 tok/s), drafts accepted 84 of 150, 1 checkpoints
+12-20 05:01:57 basalt batch: slot 0 takes 317 tokens (copied in 0.0 ms)
+12-20 05:01:57 basalt serve: prompt 249 tokens = 0 reused + 249 read in 35 ms (7113.6 tok/s), net read in 34 ms (7230.1 tok/s), 237 generated in 2256 ms (105.0 tok/s), drafts accepted 158 of 223, 1 checkpoints
+12-20 05:01:57 basalt batch: slot 7 takes 532 tokens (copied in 0.0 ms)
+12-20 05:01:57 basalt serve: prompt 272 tokens = 0 reused + 272 read in 39 ms (6888.1 tok/s), net read in 39 ms (6942.5 tok/s), 140 generated in 1394 ms (100.4 tok/s), drafts accepted 89 of 132, 1 checkpoints
+12-20 05:01:57 basalt batch: slot 5 takes 368 tokens (copied in 0.0 ms)
+12-20 05:01:58 basalt serve: prompt 301 tokens = 0 reused + 301 read in 40 ms (7605.1 tok/s), net read in 39 ms (7626.1 tok/s), 228 generated in 1916 ms (119.0 tok/s), drafts accepted 156 of 214, 1 checkpoints
+12-20 05:01:58 basalt batch: slot 4 takes 281 tokens (copied in 0.0 ms)
+12-20 05:01:58 basalt serve: prompt 317 tokens = 0 reused + 317 read in 40 ms (7992.9 tok/s), net read in 40 ms (7997.7 tok/s), 127 generated in 1322 ms (96.0 tok/s), drafts accepted 78 of 129, 1 checkpoints
+12-20 05:01:58 basalt batch: slot 0 takes 269 tokens (copied in 0.0 ms)
+12-20 05:01:58 basalt serve: prompt 259 tokens = 0 reused + 259 read in 39 ms (6629.6 tok/s), net read in 39 ms (6667.1 tok/s), 376 generated in 3816 ms (98.5 tok/s), drafts accepted 242 of 361, 1 checkpoints
+12-20 05:01:58 basalt batch: slot 3 takes 331 tokens (copied in 0.0 ms)
+12-20 05:01:58 basalt serve: prompt 369 tokens = 0 reused + 369 read in 41 ms (9080.0 tok/s), net read in 41 ms (9098.1 tok/s), 123 generated in 1227 ms (100.2 tok/s), drafts accepted 79 of 118, 1 checkpoints
+12-20 05:01:59 basalt batch: slot 5 takes 249 tokens (copied in 0.0 ms)
+12-20 05:01:59 basalt serve: prompt 341 tokens = 0 reused + 341 read in 40 ms (8476.1 tok/s), net read in 40 ms (8512.6 tok/s), 252 generated in 2460 ms (102.4 tok/s), drafts accepted 164 of 238, 1 checkpoints
+12-20 05:01:59 basalt serve: prompt 533 tokens = 0 reused + 533 read in 50 ms (10570.8 tok/s), net read in 50 ms (10575.2 tok/s), 165 generated in 1724 ms (95.7 tok/s), drafts accepted 103 of 158, 1 checkpoints
+12-20 05:01:59 basalt batch: slot 6 takes 264 tokens (copied in 0.0 ms)
+12-20 05:01:59 basalt batch: slot 7 takes 269 tokens (copied in 0.0 ms)
+12-20 05:01:59 basalt serve: prompt 485 tokens = 0 reused + 485 read in 43 ms (11369.6 tok/s), net read in 43 ms (11388.9 tok/s), 1378 generated in 12649 ms (108.9 tok/s), drafts accepted 932 of 1296, 1 checkpoints
+12-20 05:01:59 basalt batch: slot 2 takes 394 tokens (copied in 0.0 ms)
+12-20 05:01:59 basalt serve: prompt 312 tokens = 0 reused + 312 read in 40 ms (7867.9 tok/s), net read in 40 ms (7872.0 tok/s), 343 generated in 3888 ms (88.2 tok/s), drafts accepted 205 of 348, 1 checkpoints
+12-20 05:01:59 basalt batch: slot 1 takes 324 tokens (copied in 0.0 ms)
+12-20 05:02:00 basalt serve: prompt 332 tokens = 0 reused + 332 read in 40 ms (8324.6 tok/s), net read in 40 ms (8354.8 tok/s), 162 generated in 1367 ms (118.5 tok/s), drafts accepted 115 of 142, 1 checkpoints
+12-20 05:02:00 basalt batch: slot 3 takes 415 tokens (copied in 0.0 ms)
+12-20 05:02:01 basalt serve: prompt 269 tokens = 0 reused + 269 read in 39 ms (6880.7 tok/s), net read in 39 ms (6884.8 tok/s), 216 generated in 2369 ms (91.2 tok/s), drafts accepted 129 of 215, 1 checkpoints
+12-20 05:02:01 basalt batch: slot 0 takes 298 tokens (copied in 0.0 ms)
+12-20 05:02:01 basalt serve: prompt 395 tokens = 0 reused + 395 read in 42 ms (9437.1 tok/s), net read in 41 ms (9616.0 tok/s), 157 generated in 1541 ms (101.9 tok/s), drafts accepted 98 of 148, 1 checkpoints
+12-20 05:02:01 basalt batch: slot 2 takes 318 tokens (copied in 0.0 ms)
+12-20 05:02:01 basalt serve: prompt 282 tokens = 0 reused + 282 read in 39 ms (7178.9 tok/s), net read in 39 ms (7201.0 tok/s), 290 generated in 3118 ms (93.0 tok/s), drafts accepted 179 of 294, 1 checkpoints
+12-20 05:02:01 basalt batch: slot 4 takes 465 tokens (copied in 0.0 ms)
+12-20 05:02:02 basalt serve: prompt 270 tokens = 0 reused + 270 read in 39 ms (6863.3 tok/s), net read in 39 ms (6901.8 tok/s), 302 generated in 2816 ms (107.2 tok/s), drafts accepted 195 of 287, 1 checkpoints
+12-20 05:02:02 basalt batch: slot 7 takes 448 tokens (copied in 0.0 ms)
+12-20 05:02:02 basalt serve: prompt 250 tokens = 0 reused + 250 read in 35 ms (7219.2 tok/s), net read in 34 ms (7247.9 tok/s), 355 generated in 3495 ms (101.6 tok/s), drafts accepted 228 of 342, 1 checkpoints
+12-20 05:02:02 basalt serve: prompt 298 tokens = 0 reused + 298 read in 40 ms (7505.0 tok/s), net read in 40 ms (7541.3 tok/s), 142 generated in 1471 ms (96.6 tok/s), drafts accepted 85 of 139, 1 checkpoints
+12-20 05:02:02 basalt batch: slot 5 takes 237 tokens (copied in 0.0 ms)
+12-20 05:02:02 basalt batch: slot 0 takes 622 tokens (copied in 0.0 ms)
+12-20 05:02:03 basalt serve: prompt 325 tokens = 0 reused + 325 read in 40 ms (8172.2 tok/s), net read in 40 ms (8200.2 tok/s), 491 generated in 3240 ms (151.6 tok/s), drafts accepted 371 of 419, 1 checkpoints
+12-20 05:02:03 basalt batch: slot 1 takes 352 tokens (copied in 0.0 ms)
+12-20 05:02:03 basalt serve: prompt 265 tokens = 0 reused + 265 read in 39 ms (6732.8 tok/s), net read in 39 ms (6766.9 tok/s), 379 generated in 4224 ms (89.7 tok/s), drafts accepted 226 of 374, 1 checkpoints
+12-20 05:02:03 basalt batch: slot 6 takes 410 tokens (copied in 0.1 ms)
+12-20 05:02:03 basalt serve: prompt 238 tokens = 0 reused + 238 read in 34 ms (6920.0 tok/s), net read in 34 ms (6962.7 tok/s), 118 generated in 1200 ms (98.3 tok/s), drafts accepted 76 of 115, 1 checkpoints
+12-20 05:02:03 basalt batch: slot 5 takes 423 tokens (copied in 0.0 ms)
+12-20 05:02:05 basalt serve: prompt 622 tokens = 0 reused + 622 read in 53 ms (11662.1 tok/s), net read in 53 ms (11666.5 tok/s), 278 generated in 2434 ms (114.2 tok/s), drafts accepted 187 of 249, 1 checkpoints
+12-20 05:02:05 basalt batch: slot 0 takes 488 tokens (copied in 0.1 ms)
+12-20 05:02:06 basalt serve: prompt 411 tokens = 0 reused + 411 read in 41 ms (9910.2 tok/s), net read in 41 ms (9958.5 tok/s), 404 generated in 2812 ms (143.6 tok/s), drafts accepted 303 of 347, 1 checkpoints
+12-20 05:02:06 basalt batch: slot 6 takes 799 tokens (copied in 0.1 ms)
+12-20 05:02:07 basalt serve: prompt 319 tokens = 0 reused + 319 read in 40 ms (8021.8 tok/s), net read in 40 ms (8051.6 tok/s), 675 generated in 5798 ms (116.4 tok/s), drafts accepted 465 of 624, 1 checkpoints
+12-20 05:02:07 basalt batch: slot 2 takes 411 tokens (copied in 0.1 ms)
+12-20 05:02:07 basalt serve: prompt 416 tokens = 0 reused + 416 read in 41 ms (10073.1 tok/s), net read in 41 ms (10079.7 tok/s), 783 generated in 7266 ms (107.8 tok/s), drafts accepted 518 of 757, 1 checkpoints
+12-20 05:02:07 basalt batch: slot 3 takes 334 tokens (copied in 0.0 ms)
+12-20 05:02:08 basalt serve: prompt 488 tokens = 0 reused + 488 read in 43 ms (11337.8 tok/s), net read in 43 ms (11395.6 tok/s), 421 generated in 3032 ms (138.8 tok/s), drafts accepted 311 of 361, 1 checkpoints
+12-20 05:02:08 basalt batch: slot 0 takes 257 tokens (copied in 0.0 ms)
+12-20 05:02:08 basalt serve: prompt 353 tokens = 0 reused + 353 read in 41 ms (8693.2 tok/s), net read in 40 ms (8737.8 tok/s), 745 generated in 5348 ms (139.3 tok/s), drafts accepted 551 of 648, 1 checkpoints
+12-20 05:02:08 basalt batch: slot 1 takes 269 tokens (copied in 0.0 ms)
+12-20 05:02:09 basalt serve: prompt 270 tokens = 0 reused + 270 read in 40 ms (6833.5 tok/s), net read in 39 ms (6894.5 tok/s), 107 generated in 997 ms (107.3 tok/s), drafts accepted 68 of 103, 1 checkpoints
+12-20 05:02:09 basalt batch: slot 1 takes 238 tokens (copied in 0.0 ms)
+12-20 05:02:10 basalt serve: prompt 800 tokens = 0 reused + 800 read in 66 ms (12183.6 tok/s), net read in 66 ms (12189.9 tok/s), 458 generated in 3454 ms (132.6 tok/s), drafts accepted 334 of 415, 1 checkpoints
+12-20 05:02:10 basalt batch: slot 6 takes 564 tokens (copied in 0.1 ms)
+12-20 05:02:10 basalt serve: prompt 257 tokens = 0 reused + 257 read in 35 ms (7402.3 tok/s), net read in 34 ms (7449.5 tok/s), 176 generated in 1931 ms (91.1 tok/s), drafts accepted 106 of 169, 1 checkpoints
+12-20 05:02:10 basalt batch: slot 0 takes 275 tokens (copied in 0.0 ms)
+12-20 05:02:10 basalt serve: prompt 466 tokens = 0 reused + 466 read in 42 ms (10991.2 tok/s), net read in 42 ms (11020.7 tok/s), 996 generated in 8809 ms (113.1 tok/s), drafts accepted 680 of 888, 1 checkpoints
+12-20 05:02:10 basalt batch: slot 4 takes 347 tokens (copied in 0.0 ms)
+12-20 05:02:10 basalt serve: prompt 449 tokens = 0 reused + 449 read in 42 ms (10611.4 tok/s), net read in 42 ms (10653.2 tok/s), 776 generated in 8410 ms (92.3 tok/s), drafts accepted 477 of 763, 1 checkpoints
+12-20 05:02:10 basalt batch: slot 7 takes 473 tokens (copied in 0.0 ms)
+12-20 05:02:11 basalt serve: prompt 275 tokens = 0 reused + 275 read in 39 ms (7027.1 tok/s), net read in 39 ms (7031.5 tok/s), 118 generated in 1054 ms (111.9 tok/s), drafts accepted 77 of 115, 1 checkpoints
+12-20 05:02:11 basalt batch: slot 0 takes 292 tokens (copied in 0.0 ms)
+12-20 05:02:12 basalt serve: prompt 348 tokens = 0 reused + 348 read in 41 ms (8499.0 tok/s), net read in 40 ms (8618.0 tok/s), 229 generated in 2000 ms (114.5 tok/s), drafts accepted 150 of 225, 1 checkpoints
+12-20 05:02:12 basalt batch: slot 4 takes 430 tokens (copied in 0.0 ms)
+12-20 05:02:13 basalt serve: prompt 474 tokens = 0 reused + 474 read in 43 ms (11061.6 tok/s), net read in 42 ms (11173.5 tok/s), 213 generated in 2122 ms (100.4 tok/s), drafts accepted 127 of 208, 1 checkpoints
+12-20 05:02:13 basalt batch: slot 7 takes 257 tokens (copied in 0.0 ms)
+12-20 05:02:13 basalt serve: prompt 239 tokens = 0 reused + 239 read in 34 ms (6967.8 tok/s), net read in 34 ms (6974.0 tok/s), 341 generated in 3612 ms (94.4 tok/s), drafts accepted 207 of 340, 1 checkpoints
+12-20 05:02:13 basalt batch: slot 1 takes 345 tokens (copied in 0.0 ms)
+12-20 05:02:13 basalt serve: prompt 412 tokens = 0 reused + 412 read in 42 ms (9894.4 tok/s), net read in 41 ms (9987.6 tok/s), 716 generated in 6155 ms (116.3 tok/s), drafts accepted 490 of 675, 1 checkpoints
+12-20 05:02:13 basalt batch: slot 2 takes 364 tokens (copied in 0.0 ms)
+12-20 05:02:13 basalt serve: prompt 292 tokens = 0 reused + 292 read in 39 ms (7397.0 tok/s), net read in 39 ms (7400.8 tok/s), 219 generated in 2138 ms (102.4 tok/s), drafts accepted 139 of 218, 1 checkpoints
+12-20 05:02:13 basalt batch: slot 0 takes 374 tokens (copied in 0.0 ms)
+12-20 05:02:14 basalt serve: prompt 565 tokens = 0 reused + 565 read in 52 ms (10954.6 tok/s), net read in 51 ms (11044.9 tok/s), 421 generated in 4186 ms (100.6 tok/s), drafts accepted 262 of 399, 1 checkpoints
+12-20 05:02:14 basalt batch: slot 6 takes 370 tokens (copied in 0.0 ms)
+12-20 05:02:15 basalt serve: prompt 365 tokens = 0 reused + 365 read in 41 ms (8912.5 tok/s), net read in 41 ms (9002.6 tok/s), 184 generated in 1788 ms (102.9 tok/s), drafts accepted 112 of 171, 1 checkpoints
+12-20 05:02:15 basalt batch: slot 2 takes 399 tokens (copied in 0.0 ms)
+12-20 05:02:15 basalt serve: prompt 374 tokens = 0 reused + 374 read in 41 ms (9168.5 tok/s), net read in 41 ms (9194.5 tok/s), 200 generated in 1828 ms (109.4 tok/s), drafts accepted 125 of 189, 1 checkpoints
+12-20 05:02:15 basalt batch: slot 0 takes 734 tokens (copied in 0.1 ms)
+12-20 05:02:16 basalt serve: prompt 258 tokens = 0 reused + 258 read in 35 ms (7440.0 tok/s), net read in 34 ms (7491.4 tok/s), 242 generated in 2967 ms (81.6 tok/s), drafts accepted 129 of 253, 1 checkpoints
+12-20 05:02:16 basalt batch: slot 7 takes 487 tokens (copied in 0.0 ms)
+12-20 05:02:16 basalt serve: prompt 431 tokens = 0 reused + 431 read in 42 ms (10348.8 tok/s), net read in 41 ms (10391.0 tok/s), 394 generated in 4018 ms (98.1 tok/s), drafts accepted 240 of 372, 1 checkpoints
+12-20 05:02:16 basalt batch: slot 4 takes 252 tokens (copied in 0.0 ms)
+12-20 05:02:17 basalt serve: prompt 371 tokens = 0 reused + 371 read in 41 ms (9036.0 tok/s), net read in 41 ms (9116.8 tok/s), 285 generated in 2710 ms (105.2 tok/s), drafts accepted 179 of 268, 1 checkpoints
+12-20 05:02:17 basalt batch: slot 6 takes 887 tokens (copied in 0.1 ms)
+12-20 05:02:17 basalt serve: prompt 346 tokens = 0 reused + 346 read in 41 ms (8523.5 tok/s), net read in 40 ms (8550.4 tok/s), 383 generated in 4033 ms (95.0 tok/s), drafts accepted 229 of 376, 1 checkpoints
+12-20 05:02:17 basalt batch: slot 1 takes 518 tokens (copied in 0.0 ms)
+12-20 05:02:17 basalt serve: prompt 734 tokens = 0 reused + 734 read in 55 ms (13432.6 tok/s), net read in 55 ms (13438.3 tok/s), 242 generated in 2275 ms (106.4 tok/s), drafts accepted 154 of 223, 1 checkpoints
+12-20 05:02:17 basalt batch: slot 0 takes 243 tokens (copied in 0.0 ms)
+12-20 05:02:18 basalt serve: prompt 400 tokens = 0 reused + 400 read in 41 ms (9674.5 tok/s), net read in 41 ms (9708.9 tok/s), 292 generated in 2664 ms (109.6 tok/s), drafts accepted 193 of 277, 1 checkpoints
+12-20 05:02:18 basalt batch: slot 2 takes 577 tokens (copied in 0.1 ms)
+12-20 05:02:18 basalt serve: prompt 253 tokens = 0 reused + 253 read in 35 ms (7293.3 tok/s), net read in 34 ms (7356.7 tok/s), 182 generated in 1759 ms (103.5 tok/s), drafts accepted 118 of 175, 1 checkpoints
+12-20 05:02:18 basalt batch: slot 4 takes 283 tokens (copied in 0.0 ms)
+12-20 05:02:19 basalt serve: prompt 519 tokens = 0 reused + 519 read in 50 ms (10351.4 tok/s), net read in 50 ms (10392.4 tok/s), 189 generated in 1765 ms (107.1 tok/s), drafts accepted 120 of 174, 1 checkpoints
+12-20 05:02:19 basalt batch: slot 1 takes 227 tokens (copied in 0.0 ms)
+12-20 05:02:19 basalt serve: prompt 578 tokens = 0 reused + 578 read in 51 ms (11259.9 tok/s), net read in 51 ms (11285.0 tok/s), 148 generated in 1418 ms (104.4 tok/s), drafts accepted 91 of 153, 1 checkpoints
+12-20 05:02:19 basalt serve: prompt 284 tokens = 0 reused + 284 read in 39 ms (7240.0 tok/s), net read in 39 ms (7253.7 tok/s), 110 generated in 1120 ms (98.2 tok/s), drafts accepted 64 of 111, 1 checkpoints
+12-20 05:02:19 basalt batch: slot 2 takes 301 tokens (copied in 0.0 ms)
+12-20 05:02:19 basalt batch: slot 4 takes 306 tokens (copied in 0.0 ms)
+12-20 05:02:20 basalt serve: prompt 888 tokens = 0 reused + 888 read in 68 ms (13094.3 tok/s), net read in 68 ms (13098.9 tok/s), 284 generated in 3316 ms (85.7 tok/s), drafts accepted 156 of 283, 1 checkpoints
+12-20 05:02:20 basalt serve: prompt 488 tokens = 0 reused + 488 read in 43 ms (11406.0 tok/s), net read in 43 ms (11411.5 tok/s), 387 generated in 4498 ms (86.0 tok/s), drafts accepted 215 of 393, 1 checkpoints
+12-20 05:02:20 basalt batch: slot 6 takes 458 tokens (copied in 0.1 ms)
+12-20 05:02:20 basalt batch: slot 7 takes 261 tokens (copied in 0.0 ms)
+12-20 05:02:21 basalt serve: prompt 243 tokens = 0 reused + 243 read in 35 ms (7035.4 tok/s), net read in 34 ms (7092.5 tok/s), 282 generated in 3135 ms (90.0 tok/s), drafts accepted 161 of 290, 1 checkpoints
+12-20 05:02:21 basalt batch: slot 0 takes 522 tokens (copied in 0.0 ms)
+12-20 05:02:21 basalt serve: prompt 228 tokens = 0 reused + 228 read in 34 ms (6628.6 tok/s), net read in 34 ms (6665.3 tok/s), 240 generated in 2149 ms (111.7 tok/s), drafts accepted 158 of 216, 1 checkpoints
+12-20 05:02:21 basalt batch: slot 1 takes 488 tokens (copied in 0.0 ms)
+12-20 05:02:21 basalt serve: prompt 302 tokens = 0 reused + 302 read in 40 ms (7601.4 tok/s), net read in 39 ms (7646.8 tok/s), 220 generated in 2181 ms (100.9 tok/s), drafts accepted 137 of 212, 1 checkpoints
+12-20 05:02:21 basalt batch: slot 2 takes 343 tokens (copied in 0.0 ms)
+12-20 05:02:22 basalt serve: prompt 262 tokens = 0 reused + 262 read in 39 ms (6669.1 tok/s), net read in 39 ms (6719.2 tok/s), 220 generated in 2037 ms (108.0 tok/s), drafts accepted 140 of 212, 1 checkpoints
+12-20 05:02:22 basalt batch: slot 7 takes 772 tokens (copied in 0.1 ms)
+12-20 05:02:23 basalt serve: prompt 522 tokens = 0 reused + 522 read in 50 ms (10417.1 tok/s), net read in 50 ms (10421.9 tok/s), 201 generated in 2119 ms (94.8 tok/s), drafts accepted 117 of 193, 1 checkpoints
+12-20 05:02:23 basalt serve: prompt 307 tokens = 0 reused + 307 read in 40 ms (7762.7 tok/s), net read in 40 ms (7767.2 tok/s), 307 generated in 3550 ms (86.5 tok/s), drafts accepted 169 of 333, 1 checkpoints
+12-20 05:02:23 basalt batch: slot 0 takes 549 tokens (copied in 0.0 ms)
+12-20 05:02:23 basalt serve: prompt 489 tokens = 0 reused + 489 read in 43 ms (11418.3 tok/s), net read in 43 ms (11425.0 tok/s), 166 generated in 1730 ms (96.0 tok/s), drafts accepted 102 of 155, 1 checkpoints
+12-20 05:02:23 basalt batch: slot 4 takes 505 tokens (copied in 0.0 ms)
+12-20 05:02:23 basalt batch: slot 1 takes 478 tokens (copied in 0.0 ms)
+12-20 05:02:23 basalt serve: prompt 344 tokens = 0 reused + 344 read in 41 ms (8470.4 tok/s), net read in 40 ms (8500.1 tok/s), 173 generated in 1837 ms (94.2 tok/s), drafts accepted 106 of 163, 1 checkpoints
+12-20 05:02:23 basalt batch: slot 2 takes 504 tokens (copied in 0.0 ms)
+12-20 05:02:26 basalt serve: prompt 459 tokens = 0 reused + 459 read in 43 ms (10738.5 tok/s), net read in 42 ms (10834.5 tok/s), 466 generated in 5695 ms (81.8 tok/s), drafts accepted 246 of 496, 1 checkpoints
+12-20 05:02:26 basalt serve: prompt 479 tokens = 0 reused + 479 read in 43 ms (11241.3 tok/s), net read in 42 ms (11280.4 tok/s), 259 generated in 2876 ms (90.0 tok/s), drafts accepted 141 of 264, 1 checkpoints
+12-20 05:02:26 basalt batch: slot 6 takes 451 tokens (copied in 0.0 ms)
+12-20 05:02:26 basalt batch: slot 1 takes 536 tokens (copied in 0.0 ms)
+12-20 05:02:26 basalt serve: prompt 773 tokens = 0 reused + 773 read in 65 ms (11893.5 tok/s), net read in 65 ms (11897.9 tok/s), 365 generated in 3671 ms (99.4 tok/s), drafts accepted 224 of 361, 1 checkpoints
+12-20 05:02:26 basalt batch: slot 7 takes 316 tokens (copied in 0.0 ms)
+12-20 05:02:27 basalt serve: prompt 424 tokens = 0 reused + 424 read in 41 ms (10241.8 tok/s), net read in 41 ms (10247.9 tok/s), 2227 generated in 23432 ms (95.0 tok/s), drafts accepted 1350 of 2202, 1 checkpoints
+12-20 05:02:27 basalt batch: slot 5 takes 494 tokens (copied in 0.1 ms)
+12-20 05:02:27 basalt serve: prompt 549 tokens = 0 reused + 549 read in 51 ms (10788.1 tok/s), net read in 51 ms (10822.6 tok/s), 364 generated in 4605 ms (79.0 tok/s), drafts accepted 188 of 386, 1 checkpoints
+12-20 05:02:28 basalt batch: slot 0 takes 510 tokens (copied in 0.0 ms)
+12-20 05:02:28 basalt serve: prompt 505 tokens = 0 reused + 505 read in 43 ms (11717.8 tok/s), net read in 43 ms (11738.3 tok/s), 401 generated in 4446 ms (90.2 tok/s), drafts accepted 228 of 402, 1 checkpoints
+12-20 05:02:28 basalt batch: slot 2 takes 574 tokens (copied in 0.0 ms)
+12-20 05:02:29 basalt serve: prompt 335 tokens = 0 reused + 335 read in 40 ms (8316.6 tok/s), net read in 40 ms (8407.2 tok/s), 2036 generated in 22003 ms (92.5 tok/s), drafts accepted 1203 of 2002, 1 checkpoints
+12-20 05:02:29 basalt serve: prompt 506 tokens = 0 reused + 506 read in 54 ms (9309.2 tok/s), net read in 54 ms (9333.6 tok/s), 577 generated in 6197 ms (93.1 tok/s), drafts accepted 336 of 577, 1 checkpoints
+12-20 05:02:29 basalt batch: slot 3 takes 228 tokens (copied in 0.0 ms)
+12-20 05:02:29 basalt batch: slot 4 takes 450 tokens (copied in 0.0 ms)
+12-20 05:02:30 basalt serve: prompt 537 tokens = 0 reused + 537 read in 51 ms (10567.1 tok/s), net read in 51 ms (10605.6 tok/s), 358 generated in 4042 ms (88.6 tok/s), drafts accepted 202 of 352, 1 checkpoints
+12-20 05:02:30 basalt serve: prompt 510 tokens = 0 reused + 510 read in 43 ms (11789.3 tok/s), net read in 43 ms (11860.1 tok/s), 258 generated in 2642 ms (97.7 tok/s), drafts accepted 152 of 247, 1 checkpoints
+12-20 05:02:30 basalt batch: slot 1 takes 453 tokens (copied in 0.0 ms)
+12-20 05:02:30 basalt batch: slot 0 takes 266 tokens (copied in 0.0 ms)
+12-20 05:02:30 basalt serve: prompt 317 tokens = 0 reused + 317 read in 40 ms (7928.4 tok/s), net read in 40 ms (7992.4 tok/s), 379 generated in 4159 ms (91.1 tok/s), drafts accepted 220 of 387, 1 checkpoints
+12-20 05:02:30 basalt batch: slot 7 takes 320 tokens (copied in 0.0 ms)
+12-20 05:02:31 basalt serve: prompt 452 tokens = 0 reused + 452 read in 43 ms (10596.7 tok/s), net read in 42 ms (10679.3 tok/s), 426 generated in 4744 ms (89.8 tok/s), drafts accepted 249 of 426, 1 checkpoints
+12-20 05:02:31 basalt batch: slot 6 takes 385 tokens (copied in 0.0 ms)
+12-20 05:02:31 basalt serve: prompt 495 tokens = 0 reused + 495 read in 44 ms (11261.4 tok/s), net read in 43 ms (11546.6 tok/s), 401 generated in 3907 ms (102.6 tok/s), drafts accepted 251 of 372, 1 checkpoints
+12-20 05:02:31 basalt batch: slot 5 takes 280 tokens (copied in 0.0 ms)
+12-20 05:02:31 basalt serve: prompt 266 tokens = 0 reused + 266 read in 39 ms (6741.9 tok/s), net read in 39 ms (6786.3 tok/s), 89 generated in 783 ms (113.7 tok/s), drafts accepted 60 of 83, 1 checkpoints
+12-20 05:02:31 basalt batch: slot 0 takes 283 tokens (copied in 0.0 ms)
+12-20 05:02:31 basalt serve: prompt 575 tokens = 0 reused + 575 read in 51 ms (11180.3 tok/s), net read in 51 ms (11224.2 tok/s), 314 generated in 3400 ms (92.4 tok/s), drafts accepted 185 of 311, 1 checkpoints
+12-20 05:02:31 basalt batch: slot 2 takes 283 tokens (copied in 0.0 ms)
+12-20 05:02:32 basalt serve: prompt 229 tokens = 0 reused + 229 read in 35 ms (6512.8 tok/s), net read in 34 ms (6701.5 tok/s), 310 generated in 3228 ms (96.0 tok/s), drafts accepted 192 of 312, 1 checkpoints
+12-20 05:02:32 basalt serve: prompt 281 tokens = 0 reused + 281 read in 40 ms (7101.6 tok/s), net read in 39 ms (7166.9 tok/s), 239 generated in 1530 ms (156.2 tok/s), drafts accepted 181 of 198, 1 checkpoints
+12-20 05:02:33 basalt batch: slot 3 takes 323 tokens (copied in 0.0 ms)
+12-20 05:02:33 basalt serve: prompt 321 tokens = 0 reused + 321 read in 40 ms (8047.7 tok/s), net read in 40 ms (8092.8 tok/s), 255 generated in 2122 ms (120.2 tok/s), drafts accepted 181 of 225, 1 checkpoints
+12-20 05:02:33 basalt batch: slot 5 takes 248 tokens (copied in 0.0 ms)
+12-20 05:02:33 basalt batch: slot 7 takes 299 tokens (copied in 0.0 ms)
+12-20 05:02:33 basalt serve: prompt 249 tokens = 0 reused + 249 read in 35 ms (7201.8 tok/s), net read in 34 ms (7236.7 tok/s), 88 generated in 660 ms (133.3 tok/s), drafts accepted 64 of 84, 1 checkpoints
+12-20 05:02:33 basalt batch: slot 5 takes 347 tokens (copied in 0.0 ms)
+12-20 05:02:33 basalt serve: prompt 283 tokens = 0 reused + 283 read in 39 ms (7228.0 tok/s), net read in 39 ms (7231.4 tok/s), 333 generated in 2256 ms (147.6 tok/s), drafts accepted 249 of 278, 1 checkpoints
+12-20 05:02:33 basalt batch: slot 0 takes 329 tokens (copied in 0.0 ms)
+12-20 05:02:34 basalt serve: prompt 284 tokens = 0 reused + 284 read in 39 ms (7199.1 tok/s), net read in 39 ms (7253.4 tok/s), 246 generated in 2185 ms (112.6 tok/s), drafts accepted 167 of 221, 1 checkpoints
+12-20 05:02:34 basalt batch: slot 2 takes 276 tokens (copied in 0.0 ms)
+12-20 05:02:34 basalt serve: prompt 454 tokens = 0 reused + 454 read in 43 ms (10660.8 tok/s), net read in 42 ms (10748.2 tok/s), 319 generated in 4110 ms (77.6 tok/s), drafts accepted 171 of 332, 1 checkpoints
+12-20 05:02:34 basalt batch: slot 1 takes 288 tokens (copied in 0.0 ms)
+12-20 05:02:35 basalt serve: prompt 324 tokens = 0 reused + 324 read in 40 ms (8126.4 tok/s), net read in 40 ms (8145.2 tok/s), 316 generated in 2361 ms (133.9 tok/s), drafts accepted 230 of 284, 1 checkpoints
+12-20 05:02:35 basalt batch: slot 3 takes 280 tokens (copied in 0.0 ms)
+12-20 05:02:36 basalt serve: prompt 277 tokens = 0 reused + 277 read in 39 ms (7050.2 tok/s), net read in 39 ms (7073.0 tok/s), 240 generated in 2027 ms (118.4 tok/s), drafts accepted 164 of 225, 1 checkpoints
+12-20 05:02:36 basalt serve: prompt 451 tokens = 0 reused + 451 read in 42 ms (10613.3 tok/s), net read in 42 ms (10703.8 tok/s), 503 generated in 6451 ms (78.0 tok/s), drafts accepted 267 of 541, 1 checkpoints
+12-20 05:02:36 basalt serve: prompt 300 tokens = 0 reused + 300 read in 40 ms (7570.2 tok/s), net read in 39 ms (7601.1 tok/s), 339 generated in 3042 ms (111.4 tok/s), drafts accepted 227 of 313, 1 checkpoints
+12-20 05:02:36 basalt serve: prompt 329 tokens = 0 reused + 329 read in 40 ms (8236.6 tok/s), net read in 40 ms (8268.4 tok/s), 290 generated in 2286 ms (126.8 tok/s), drafts accepted 205 of 256, 1 checkpoints
+12-20 05:02:36 basalt batch: slot 2 takes 331 tokens (copied in 0.0 ms)
+12-20 05:02:36 basalt batch: slot 4 takes 276 tokens (copied in 0.0 ms)
+12-20 05:02:36 basalt batch: slot 7 takes 269 tokens (copied in 0.0 ms)
+12-20 05:02:36 basalt batch: slot 0 takes 242 tokens (copied in 0.0 ms)
+12-20 05:02:37 basalt serve: prompt 281 tokens = 0 reused + 281 read in 39 ms (7129.2 tok/s), net read in 39 ms (7159.7 tok/s), 195 generated in 1530 ms (127.4 tok/s), drafts accepted 145 of 172, 1 checkpoints
+12-20 05:02:37 basalt batch: slot 3 takes 252 tokens (copied in 0.0 ms)
+12-20 05:02:37 basalt serve: prompt 348 tokens = 0 reused + 348 read in 40 ms (8605.0 tok/s), net read in 40 ms (8609.2 tok/s), 380 generated in 3556 ms (106.9 tok/s), drafts accepted 257 of 351, 1 checkpoints
+12-20 05:02:37 basalt batch: slot 5 takes 262 tokens (copied in 0.0 ms)
+12-20 05:02:37 basalt serve: prompt 289 tokens = 0 reused + 289 read in 40 ms (7312.0 tok/s), net read in 39 ms (7356.8 tok/s), 355 generated in 2759 ms (128.7 tok/s), drafts accepted 264 of 311, 1 checkpoints
+12-20 05:02:37 basalt batch: slot 1 takes 272 tokens (copied in 0.0 ms)
+12-20 05:02:38 basalt serve: prompt 253 tokens = 0 reused + 253 read in 34 ms (7344.7 tok/s), net read in 34 ms (7349.5 tok/s), 129 generated in 1124 ms (114.8 tok/s), drafts accepted 87 of 118, 1 checkpoints
+12-20 05:02:38 basalt serve: prompt 270 tokens = 0 reused + 270 read in 39 ms (6867.2 tok/s), net read in 39 ms (6900.8 tok/s), 172 generated in 1833 ms (93.9 tok/s), drafts accepted 107 of 163, 1 checkpoints
+12-20 05:02:38 basalt batch: slot 3 takes 246 tokens (copied in 0.0 ms)
+12-20 05:02:38 basalt serve: prompt 242 tokens = 0 reused + 242 read in 34 ms (7019.9 tok/s), net read in 34 ms (7054.4 tok/s), 172 generated in 1892 ms (90.9 tok/s), drafts accepted 104 of 191, 1 checkpoints
+12-20 05:02:38 basalt batch: slot 7 takes 236 tokens (copied in 0.0 ms)
+12-20 05:02:38 basalt batch: slot 0 takes 247 tokens (copied in 0.0 ms)
+12-20 05:02:38 basalt serve: prompt 386 tokens = 0 reused + 386 read in 41 ms (9405.0 tok/s), net read in 41 ms (9468.9 tok/s), 845 generated in 7369 ms (114.7 tok/s), drafts accepted 584 of 777, 1 checkpoints
+12-20 05:02:38 basalt batch: slot 6 takes 255 tokens (copied in 0.0 ms)
+12-20 05:02:39 basalt serve: prompt 237 tokens = 0 reused + 237 read in 34 ms (6923.5 tok/s), net read in 34 ms (6940.2 tok/s), 124 generated in 1074 ms (115.4 tok/s), drafts accepted 81 of 113, 1 checkpoints
+12-20 05:02:39 basalt batch: slot 7 takes 301 tokens (copied in 0.0 ms)
+12-20 05:02:39 basalt serve: prompt 332 tokens = 0 reused + 332 read in 40 ms (8333.3 tok/s), net read in 40 ms (8361.9 tok/s), 357 generated in 3274 ms (109.0 tok/s), drafts accepted 242 of 331, 1 checkpoints
+12-20 05:02:39 basalt batch: slot 2 takes 245 tokens (copied in 0.0 ms)
+12-20 05:02:39 basalt serve: prompt 263 tokens = 0 reused + 263 read in 39 ms (6681.0 tok/s), net read in 39 ms (6730.9 tok/s), 214 generated in 2421 ms (88.4 tok/s), drafts accepted 122 of 217, 1 checkpoints
+12-20 05:02:40 basalt batch: slot 5 takes 248 tokens (copied in 0.0 ms)
+12-20 05:02:40 basalt serve: prompt 256 tokens = 0 reused + 256 read in 35 ms (7327.1 tok/s), net read in 34 ms (7423.2 tok/s), 177 generated in 1426 ms (124.2 tok/s), drafts accepted 120 of 172, 1 checkpoints
+12-20 05:02:40 basalt batch: slot 6 takes 277 tokens (copied in 0.0 ms)
+12-20 05:02:40 basalt serve: prompt 277 tokens = 0 reused + 277 read in 40 ms (7010.0 tok/s), net read in 39 ms (7077.1 tok/s), 406 generated in 4288 ms (94.7 tok/s), drafts accepted 249 of 384, 1 checkpoints
+12-20 05:02:40 basalt batch: slot 4 takes 323 tokens (copied in 0.0 ms)
+12-20 05:02:40 basalt serve: prompt 273 tokens = 0 reused + 273 read in 39 ms (6934.0 tok/s), net read in 39 ms (6958.5 tok/s), 302 generated in 3036 ms (99.5 tok/s), drafts accepted 186 of 292, 1 checkpoints
+12-20 05:02:40 basalt batch: slot 1 takes 399 tokens (copied in 0.0 ms)
+12-20 05:02:40 basalt serve: prompt 249 tokens = 0 reused + 249 read in 35 ms (7212.9 tok/s), net read in 34 ms (7246.7 tok/s), 144 generated in 971 ms (148.3 tok/s), drafts accepted 107 of 118, 1 checkpoints
+12-20 05:02:41 basalt batch: slot 5 takes 303 tokens (copied in 0.0 ms)
+12-20 05:02:41 basalt serve: prompt 246 tokens = 0 reused + 246 read in 35 ms (7119.1 tok/s), net read in 34 ms (7170.8 tok/s), 253 generated in 2295 ms (110.2 tok/s), drafts accepted 162 of 244, 1 checkpoints
+12-20 05:02:42 basalt batch: slot 2 takes 389 tokens (copied in 0.0 ms)
+12-20 05:02:42 basalt serve: prompt 247 tokens = 0 reused + 247 read in 34 ms (7194.9 tok/s), net read in 34 ms (7199.0 tok/s), 375 generated in 3766 ms (99.6 tok/s), drafts accepted 227 of 358, 1 checkpoints
+12-20 05:02:42 basalt batch: slot 0 takes 250 tokens (copied in 0.0 ms)
+12-20 05:02:42 basalt serve: prompt 247 tokens = 0 reused + 247 read in 34 ms (7191.8 tok/s), net read in 34 ms (7196.0 tok/s), 408 generated in 4067 ms (100.3 tok/s), drafts accepted 252 of 396, 1 checkpoints
+12-20 05:02:42 basalt serve: prompt 324 tokens = 0 reused + 324 read in 40 ms (8121.7 tok/s), net read in 40 ms (8166.1 tok/s), 136 generated in 1622 ms (83.8 tok/s), drafts accepted 73 of 155, 1 checkpoints
+12-20 05:02:42 basalt batch: slot 4 takes 366 tokens (copied in 0.0 ms)
+12-20 05:02:42 basalt batch: slot 3 takes 338 tokens (copied in 0.0 ms)
+12-20 05:02:43 basalt serve: prompt 400 tokens = 0 reused + 400 read in 41 ms (9681.4 tok/s), net read in 41 ms (9708.2 tok/s), 303 generated in 2425 ms (125.0 tok/s), drafts accepted 209 of 269, 1 checkpoints
+12-20 05:02:43 basalt batch: slot 1 takes 269 tokens (copied in 0.0 ms)
+12-20 05:02:43 basalt serve: prompt 302 tokens = 0 reused + 302 read in 40 ms (7615.0 tok/s), net read in 40 ms (7620.2 tok/s), 380 generated in 4017 ms (94.6 tok/s), drafts accepted 227 of 378, 1 checkpoints
+12-20 05:02:43 basalt batch: slot 7 takes 247 tokens (copied in 0.0 ms)
+12-20 05:02:43 basalt serve: prompt 250 tokens = 0 reused + 250 read in 35 ms (7209.0 tok/s), net read in 34 ms (7250.8 tok/s), 136 generated in 1480 ms (91.9 tok/s), drafts accepted 80 of 139, 1 checkpoints
+12-20 05:02:43 basalt batch: slot 0 takes 250 tokens (copied in 0.0 ms)
+12-20 05:02:44 basalt serve: prompt 390 tokens = 0 reused + 390 read in 41 ms (9433.1 tok/s), net read in 41 ms (9462.9 tok/s), 263 generated in 2026 ms (129.8 tok/s), drafts accepted 190 of 222, 1 checkpoints
+12-20 05:02:44 basalt batch: slot 2 takes 301 tokens (copied in 0.0 ms)
+12-20 05:02:44 basalt serve: prompt 278 tokens = 0 reused + 278 read in 39 ms (7084.6 tok/s), net read in 39 ms (7097.9 tok/s), 383 generated in 4101 ms (93.4 tok/s), drafts accepted 230 of 373, 1 checkpoints
+12-20 05:02:44 basalt batch: slot 6 takes 312 tokens (copied in 0.0 ms)
+12-20 05:02:44 basalt serve: prompt 339 tokens = 0 reused + 339 read in 40 ms (8441.3 tok/s), net read in 40 ms (8471.7 tok/s), 188 generated in 2382 ms (78.9 tok/s), drafts accepted 98 of 208, 1 checkpoints
+12-20 05:02:44 basalt serve: prompt 367 tokens = 0 reused + 367 read in 41 ms (9011.8 tok/s), net read in 41 ms (9028.9 tok/s), 355 generated in 2423 ms (146.5 tok/s), drafts accepted 269 of 300, 1 checkpoints
+12-20 05:02:44 basalt batch: slot 3 takes 327 tokens (copied in 0.0 ms)
+12-20 05:02:45 basalt batch: slot 4 takes 244 tokens (copied in 0.0 ms)
+12-20 05:02:45 basalt serve: prompt 304 tokens = 0 reused + 304 read in 40 ms (7659.7 tok/s), net read in 40 ms (7674.1 tok/s), 331 generated in 3958 ms (83.6 tok/s), drafts accepted 185 of 344, 1 checkpoints
+12-20 05:02:45 basalt batch: slot 5 takes 304 tokens (copied in 0.0 ms)
+12-20 05:02:45 basalt serve: prompt 248 tokens = 0 reused + 248 read in 35 ms (7170.4 tok/s), net read in 34 ms (7213.6 tok/s), 172 generated in 1677 ms (102.6 tok/s), drafts accepted 114 of 155, 1 checkpoints
+12-20 05:02:45 basalt batch: slot 7 takes 264 tokens (copied in 0.0 ms)
+12-20 05:02:46 basalt serve: prompt 245 tokens = 0 reused + 245 read in 35 ms (7093.6 tok/s), net read in 34 ms (7141.2 tok/s), 141 generated in 1316 ms (107.2 tok/s), drafts accepted 88 of 135, 1 checkpoints
+12-20 05:02:46 basalt batch: slot 4 takes 290 tokens (copied in 0.0 ms)
+12-20 05:02:46 basalt serve: prompt 250 tokens = 0 reused + 250 read in 35 ms (7234.7 tok/s), net read in 35 ms (7240.9 tok/s), 258 generated in 2621 ms (98.4 tok/s), drafts accepted 159 of 248, 1 checkpoints
+12-20 05:02:46 basalt batch: slot 0 takes 393 tokens (copied in 0.0 ms)
+12-20 05:02:46 basalt serve: prompt 313 tokens = 0 reused + 313 read in 40 ms (7850.7 tok/s), net read in 40 ms (7892.1 tok/s), 211 generated in 2265 ms (93.2 tok/s), drafts accepted 124 of 221, 1 checkpoints
+12-20 05:02:46 basalt batch: slot 6 takes 333 tokens (copied in 0.0 ms)
+12-20 05:02:46 basalt serve: prompt 328 tokens = 0 reused + 328 read in 40 ms (8216.8 tok/s), net read in 40 ms (8236.3 tok/s), 232 generated in 1897 ms (122.3 tok/s), drafts accepted 165 of 216, 1 checkpoints
+12-20 05:02:46 basalt batch: slot 3 takes 357 tokens (copied in 0.0 ms)
+12-20 05:02:47 basalt serve: prompt 265 tokens = 0 reused + 265 read in 39 ms (6767.8 tok/s), net read in 39 ms (6780.8 tok/s), 261 generated in 1979 ms (131.9 tok/s), drafts accepted 185 of 231, 1 checkpoints
+12-20 05:02:47 basalt batch: slot 7 takes 415 tokens (copied in 0.0 ms)
+12-20 05:02:47 basalt serve: prompt 302 tokens = 0 reused + 302 read in 40 ms (7588.6 tok/s), net read in 40 ms (7636.3 tok/s), 298 generated in 3491 ms (85.4 tok/s), drafts accepted 167 of 307, 1 checkpoints
+12-20 05:02:47 basalt batch: slot 2 takes 302 tokens (copied in 0.0 ms)
+12-20 05:02:48 basalt serve: prompt 270 tokens = 0 reused + 270 read in 39 ms (6848.0 tok/s), net read in 39 ms (6880.6 tok/s), 412 generated in 4793 ms (86.0 tok/s), drafts accepted 236 of 413, 1 checkpoints
+12-20 05:02:48 basalt batch: slot 1 takes 359 tokens (copied in 0.0 ms)
+12-20 05:02:48 basalt serve: prompt 305 tokens = 0 reused + 305 read in 40 ms (7675.0 tok/s), net read in 40 ms (7716.1 tok/s), 301 generated in 3297 ms (91.3 tok/s), drafts accepted 176 of 295, 1 checkpoints
+12-20 05:02:48 basalt batch: slot 5 takes 414 tokens (copied in 0.0 ms)
+12-20 05:02:49 basalt serve: prompt 303 tokens = 0 reused + 303 read in 40 ms (7618.4 tok/s), net read in 40 ms (7654.0 tok/s), 192 generated in 1375 ms (139.7 tok/s), drafts accepted 143 of 158, 1 checkpoints
+12-20 05:02:49 basalt batch: slot 2 takes 267 tokens (copied in 0.0 ms)
+12-20 05:02:49 basalt serve: prompt 291 tokens = 0 reused + 291 read in 40 ms (7365.6 tok/s), net read in 39 ms (7370.3 tok/s), 402 generated in 3248 ms (123.8 tok/s), drafts accepted 288 of 357, 1 checkpoints
+12-20 05:02:49 basalt batch: slot 4 takes 314 tokens (copied in 0.0 ms)
+12-20 05:02:49 basalt serve: prompt 334 tokens = 0 reused + 334 read in 40 ms (8351.6 tok/s), net read in 40 ms (8379.2 tok/s), 377 generated in 2999 ms (125.7 tok/s), drafts accepted 272 of 343, 1 checkpoints
+12-20 05:02:49 basalt batch: slot 6 takes 296 tokens (copied in 0.0 ms)
+12-20 05:02:50 basalt serve: prompt 297 tokens = 0 reused + 297 read in 40 ms (7481.6 tok/s), net read in 39 ms (7528.5 tok/s), 134 generated in 913 ms (146.7 tok/s), drafts accepted 105 of 121, 1 checkpoints
+12-20 05:02:50 basalt serve: prompt 393 tokens = 0 reused + 393 read in 41 ms (9533.3 tok/s), net read in 41 ms (9555.7 tok/s), 559 generated in 4319 ms (129.4 tok/s), drafts accepted 406 of 498, 1 checkpoints
+12-20 05:02:50 basalt batch: slot 6 takes 347 tokens (copied in 0.0 ms)
+12-20 05:02:51 basalt batch: slot 0 takes 427 tokens (copied in 0.0 ms)
+12-20 05:02:51 basalt serve: prompt 268 tokens = 0 reused + 268 read in 39 ms (6831.1 tok/s), net read in 39 ms (6848.9 tok/s), 153 generated in 1912 ms (80.0 tok/s), drafts accepted 89 of 155, 1 checkpoints
+12-20 05:02:51 basalt batch: slot 2 takes 354 tokens (copied in 0.0 ms)
+12-20 05:02:51 basalt serve: prompt 358 tokens = 0 reused + 358 read in 41 ms (8816.5 tok/s), net read in 41 ms (8837.8 tok/s), 632 generated in 4980 ms (126.9 tok/s), drafts accepted 461 of 548, 1 checkpoints
+12-20 05:02:52 basalt batch: slot 3 takes 379 tokens (copied in 0.0 ms)
+12-20 05:02:52 basalt serve: prompt 348 tokens = 0 reused + 348 read in 41 ms (8574.6 tok/s), net read in 40 ms (8595.9 tok/s), 180 generated in 1370 ms (131.4 tok/s), drafts accepted 134 of 157, 1 checkpoints
+12-20 05:02:52 basalt batch: slot 6 takes 454 tokens (copied in 0.0 ms)
+12-20 05:02:53 basalt serve: prompt 416 tokens = 0 reused + 416 read in 41 ms (10056.4 tok/s), net read in 41 ms (10079.8 tok/s), 807 generated in 6436 ms (125.4 tok/s), drafts accepted 587 of 720, 1 checkpoints
+12-20 05:02:53 basalt serve: prompt 380 tokens = 0 reused + 380 read in 41 ms (9236.5 tok/s), net read in 41 ms (9312.4 tok/s), 268 generated in 1914 ms (140.0 tok/s), drafts accepted 201 of 235, 1 checkpoints
+12-20 05:02:53 basalt batch: slot 7 takes 279 tokens (copied in 0.0 ms)
+12-20 05:02:54 basalt batch: slot 3 takes 263 tokens (copied in 0.0 ms)
+12-20 05:02:54 basalt serve: prompt 360 tokens = 0 reused + 360 read in 41 ms (8826.3 tok/s), net read in 41 ms (8863.8 tok/s), 462 generated in 5990 ms (77.1 tok/s), drafts accepted 262 of 468, 1 checkpoints
+12-20 05:02:54 basalt serve: prompt 415 tokens = 0 reused + 415 read in 41 ms (10024.6 tok/s), net read in 41 ms (10058.8 tok/s), 603 generated in 5776 ms (104.4 tok/s), drafts accepted 409 of 552, 1 checkpoints
+12-20 05:02:54 basalt batch: slot 1 takes 270 tokens (copied in 0.0 ms)
+12-20 05:02:54 basalt batch: slot 5 takes 264 tokens (copied in 0.0 ms)
+12-20 05:02:54 basalt serve: prompt 427 tokens = 0 reused + 427 read in 42 ms (10240.5 tok/s), net read in 41 ms (10322.4 tok/s), 426 generated in 3476 ms (122.6 tok/s), drafts accepted 309 of 388, 1 checkpoints
+12-20 05:02:54 basalt batch: slot 0 takes 319 tokens (copied in 0.0 ms)
+12-20 05:02:54 basalt serve: prompt 455 tokens = 0 reused + 455 read in 42 ms (10737.0 tok/s), net read in 42 ms (10760.3 tok/s), 202 generated in 2464 ms (82.0 tok/s), drafts accepted 120 of 211, 1 checkpoints
+12-20 05:02:54 basalt batch: slot 6 takes 261 tokens (copied in 0.0 ms)
+12-20 05:02:55 basalt serve: prompt 264 tokens = 0 reused + 264 read in 39 ms (6732.1 tok/s), net read in 39 ms (6757.9 tok/s), 129 generated in 1318 ms (97.9 tok/s), drafts accepted 81 of 128, 1 checkpoints
+12-20 05:02:55 basalt serve: prompt 315 tokens = 0 reused + 315 read in 40 ms (7902.2 tok/s), net read in 40 ms (7951.6 tok/s), 582 generated in 5682 ms (102.4 tok/s), drafts accepted 387 of 561, 1 checkpoints
+12-20 05:02:55 basalt batch: slot 3 takes 391 tokens (copied in 0.0 ms)
+12-20 05:02:55 basalt batch: slot 4 takes 277 tokens (copied in 0.0 ms)
+12-20 05:02:55 basalt serve: prompt 271 tokens = 0 reused + 271 read in 39 ms (6871.6 tok/s), net read in 39 ms (6911.9 tok/s), 133 generated in 1419 ms (93.7 tok/s), drafts accepted 82 of 125, 1 checkpoints
+12-20 05:02:55 basalt batch: slot 1 takes 264 tokens (copied in 0.0 ms)
+12-20 05:02:56 basalt serve: prompt 265 tokens = 0 reused + 265 read in 39 ms (6714.7 tok/s), net read in 39 ms (6781.2 tok/s), 180 generated in 2068 ms (87.0 tok/s), drafts accepted 100 of 181, 1 checkpoints
+12-20 05:02:56 basalt batch: slot 5 takes 308 tokens (copied in 0.0 ms)
+12-20 05:02:56 basalt serve: prompt 278 tokens = 0 reused + 278 read in 40 ms (7033.3 tok/s), net read in 39 ms (7095.8 tok/s), 126 generated in 1142 ms (110.3 tok/s), drafts accepted 81 of 116, 1 checkpoints
+12-20 05:02:56 basalt serve: prompt 280 tokens = 0 reused + 280 read in 40 ms (7039.9 tok/s), net read in 39 ms (7131.2 tok/s), 225 generated in 2690 ms (83.6 tok/s), drafts accepted 126 of 233, 1 checkpoints
+12-20 05:02:56 basalt serve: prompt 262 tokens = 0 reused + 262 read in 39 ms (6676.0 tok/s), net read in 39 ms (6708.4 tok/s), 156 generated in 1817 ms (85.8 tok/s), drafts accepted 85 of 162, 1 checkpoints
+12-20 05:02:56 basalt batch: slot 4 takes 251 tokens (copied in 0.0 ms)
+12-20 05:02:56 basalt batch: slot 7 takes 355 tokens (copied in 0.0 ms)
+12-20 05:02:56 basalt batch: slot 6 takes 231 tokens (copied in 0.0 ms)
+12-20 05:02:57 basalt serve: prompt 319 tokens = 0 reused + 319 read in 40 ms (7989.8 tok/s), net read in 40 ms (8040.7 tok/s), 221 generated in 2668 ms (82.8 tok/s), drafts accepted 119 of 229, 1 checkpoints
+12-20 05:02:57 basalt batch: slot 0 takes 370 tokens (copied in 0.0 ms)
+12-20 05:02:57 basalt serve: prompt 355 tokens = 0 reused + 355 read in 41 ms (8761.1 tok/s), net read in 40 ms (8775.7 tok/s), 730 generated in 6272 ms (116.4 tok/s), drafts accepted 510 of 672, 1 checkpoints
+12-20 05:02:57 basalt serve: prompt 392 tokens = 0 reused + 392 read in 41 ms (9523.6 tok/s), net read in 41 ms (9528.5 tok/s), 234 generated in 2354 ms (99.4 tok/s), drafts accepted 145 of 219, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 356 tokens = 0 reused + 356 read in 41 ms (8777.0 tok/s), net read in 40 ms (8800.6 tok/s), 130 generated in 1286 ms (101.1 tok/s), drafts accepted 82 of 135, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 265 tokens = 0 reused + 265 read in 39 ms (6768.4 tok/s), net read in 39 ms (6771.9 tok/s), 210 generated in 2310 ms (90.9 tok/s), drafts accepted 118 of 219, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 309 tokens = 0 reused + 309 read in 40 ms (7772.5 tok/s), net read in 40 ms (7795.7 tok/s), 181 generated in 1689 ms (107.2 tok/s), drafts accepted 113 of 165, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 370 tokens = 0 reused + 370 read in 41 ms (9021.0 tok/s), net read in 41 ms (9045.0 tok/s), 112 generated in 990 ms (113.1 tok/s), drafts accepted 65 of 109, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 232 tokens = 0 reused + 232 read in 34 ms (6773.4 tok/s), net read in 34 ms (6787.1 tok/s), 195 generated in 1495 ms (130.5 tok/s), drafts accepted 129 of 198, 1 checkpoints
+12-20 05:02:58 basalt serve: prompt 252 tokens = 0 reused + 252 read in 34 ms (7335.0 tok/s), net read in 34 ms (7338.2 tok/s), 254 generated in 1819 ms (139.7 tok/s), drafts accepted 171 of 473, 1 checkpoints
+12-20 05:02:58 basalt batch: slot 2 takes 230 tokens (copied in 0.0 ms)
+12-20 05:03:06 basalt serve: prompt 231 tokens = 0 reused + 231 read in 36 ms (6434.9 tok/s), net read in 35 ms (6527.4 tok/s), 2813 generated in 8236 ms (341.5 tok/s), drafts accepted 2245 of 8442, 1 checkpoints
+12-20 05:03:07 basalt batch: slot 3 takes 726 tokens (copied in 0.1 ms)
+12-20 05:03:18 basalt serve: prompt 727 tokens = 0 reused + 727 read in 56 ms (12958.5 tok/s), net read in 56 ms (12966.4 tok/s), 3644 generated in 11137 ms (327.2 tok/s), drafts accepted 2894 of 11125, 1 checkpoints
+12-20 05:03:18 basalt batch: slot 7 takes 1444 tokens (copied in 0.1 ms)
+12-20 05:03:48 basalt serve: prompt 1445 tokens = 0 reused + 1445 read in 94 ms (15395.9 tok/s), net read in 94 ms (15401.5 tok/s), 10256 generated in 29225 ms (350.9 tok/s), drafts accepted 8366 of 27840, 1 checkpoints
+12-20 05:03:48 basalt batch: slot 7 takes 2837 tokens (copied in 0.2 ms)
+12-20 05:04:09 basalt serve: prompt 2838 tokens = 1443 reused + 1395 read in 124 ms (11295.4 tok/s), net read in 121 ms (11510.0 tok/s), 7027 generated in 21308 ms (329.8 tok/s), drafts accepted 5649 of 20333, 2 checkpoints
+12-20 05:04:10 basalt batch: slot 1 takes 227 tokens (copied in 0.0 ms)
+12-20 05:04:13 basalt serve: prompt 228 tokens = 0 reused + 228 read in 36 ms (6386.7 tok/s), net read in 36 ms (6392.2 tok/s), 1201 generated in 2687 ms (447.0 tok/s), drafts accepted 1009 of 2859, 1 checkpoints
+12-20 05:04:13 basalt batch: slot 5 takes 525 tokens (copied in 0.0 ms)
+12-20 05:04:24 basalt serve: prompt 526 tokens = 0 reused + 526 read in 51 ms (10221.3 tok/s), net read in 51 ms (10227.8 tok/s), 3838 generated in 11565 ms (331.9 tok/s), drafts accepted 3059 of 11530, 1 checkpoints
+12-20 05:04:25 basalt batch: slot 0 takes 942 tokens (copied in 0.1 ms)
+12-20 05:04:37 basalt serve: prompt 942 tokens = 0 reused + 942 read in 72 ms (13129.2 tok/s), net read in 72 ms (13137.6 tok/s), 4349 generated in 12338 ms (352.5 tok/s), drafts accepted 3527 of 12085, 1 checkpoints
+12-20 05:04:38 basalt batch: slot 6 takes 1548 tokens (copied in 0.1 ms)
+12-20 05:04:50 basalt serve: prompt 1549 tokens = 0 reused + 1549 read in 105 ms (14740.5 tok/s), net read in 105 ms (14745.1 tok/s), 5077 generated in 12686 ms (400.2 tok/s), drafts accepted 4241 of 12410, 1 checkpoints

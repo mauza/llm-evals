@@ -1,0 +1,30 @@
+21:51:05 speed round 1: nano
+21:53:29 speed round 1: glimmer
+21:54:51 speed round 2: nano
+21:56:36 speed round 2: glimmer
+21:57:59 speed round 3: nano
+21:59:36 speed round 3: glimmer
+22:00:58 speed done
+22:00:58 quality: starting glimmer
+22:01:28 vision_check glimmer (max_tokens=512)
+22:01:31 vision_check: sign     want='4819'     got='4819' tok=72 PASS vision 5/5 
+22:01:31 mmlu glimmer_low
+22:02:58 mmlu glimmer_low: accuracy 177/210 = 84.3%  errors=0 no_answer=0 truncated=0  completion_tokens=70045 wall=87s   biology:14/15  business:14/15  chemistry:14/15  computer science:15/15  economics:13/15  engineering:11/15  health:11/15  history:12/15  law:13/15  math:15/15  other:9/15  philosophy:9/15  physics:15/15  psychology:12/15 
+22:02:58 coding glimmer
+22:04:51 coding glimmer: 8/8 turns passed
+22:04:51 limiter: glimmer no-drafter (--spec 0)
+22:05:54 quality done
+22:05:54 jarvis nano 1
+22:07:42 jarvis nano 1: 47 / 48
+22:07:45 jarvis glimmer 1
+22:08:41 jarvis glimmer 1: 45 / 48
+22:08:42 jarvis nano 2
+22:10:30 jarvis nano 2: 45 / 48
+22:10:32 jarvis glimmer 2
+22:11:28 jarvis glimmer 2: 45 / 48
+22:11:28 jarvis nano 3
+22:13:17 jarvis nano 3: 46 / 48
+22:13:19 jarvis glimmer 3
+22:14:15 jarvis glimmer 3: 45 / 48
+22:14:16 jarvis done
+22:14:16 ALL COMPLETE
